@@ -34,12 +34,12 @@ function ModuleCard({ module, index }: { module: LearningModule; index: number }
     <article className="resource-module-card resource-module-card--enhanced">
       <ModuleCover module={module} index={index} />
       <div className="resource-module-card__body resource-module-card__body--enhanced">
-        <div className="resource-module-card__meta"><span>{module.topic}</span><span>•</span><span>{module.level}</span></div>
+        <div className="resource-module-card__meta"><span>{module.topic}</span>{module.level && <><span>•</span><span>{module.level}</span></>}</div>
         <h3>{module.title}</h3>
         <p>{module.description}</p>
         <div className="resource-module-stats">
-          <span><FileText size={14} /> {module.pages} halaman</span>
-          <span><Clock3 size={14} /> {module.readingTime}</span>
+          {module.pages != null && <span><FileText size={14} /> {module.pages} halaman</span>}
+          {module.readingTime && <span><Clock3 size={14} /> {module.readingTime}</span>}
           <span>{module.fileSize}</span>
         </div>
         {module.outcomes && <div className="resource-module-outcome"><CheckCircle2 size={14} /> {module.outcomes}</div>}
@@ -65,14 +65,14 @@ export default function ModuleLibraryPage() {
     const normalizedQuery = query.trim().toLocaleLowerCase('id-ID');
     return modules.filter((module) => {
       const matchesCategory = category === 'Semua' || module.topic === category;
-      const searchable = `${module.title} ${module.description} ${module.topic} ${module.level} ${module.outcomes ?? ''}`.toLocaleLowerCase('id-ID');
+      const searchable = `${module.title} ${module.description} ${module.topic} ${module.level ?? ''} ${module.outcomes ?? ''}`.toLocaleLowerCase('id-ID');
       return matchesCategory && (!normalizedQuery || searchable.includes(normalizedQuery));
     });
   }, [modules, category, query]);
 
   const featuredModule = filteredModules[0];
   const supportingModules = filteredModules.slice(1);
-  const totalPages = modules.reduce((total, module) => total + module.pages, 0);
+  const totalPages = modules.reduce((total, module) => total + (module.pages ?? 0), 0);
 
   return (
     <div className="resource-page resource-page--library">
@@ -136,10 +136,10 @@ export default function ModuleLibraryPage() {
               <div className="resource-featured-module__stamp"><CheckCircle2 size={13} /> PILIHAN MATERI</div>
             </div>
             <div className="resource-featured-module__content">
-              <span className="resource-featured-module__eyebrow">MULAI DARI SINI · {featuredModule.level.toUpperCase()}</span>
+              <span className="resource-featured-module__eyebrow">MULAI DARI SINI{featuredModule.level ? ` · ${featuredModule.level.toUpperCase()}` : ''}</span>
               <h3>{featuredModule.title}</h3>
               <p>{featuredModule.description}</p>
-              <div className="resource-featured-module__facts"><span><FileText size={15} /> {featuredModule.pages} halaman</span><span><Clock3 size={15} /> {featuredModule.readingTime}</span><span>{featuredModule.fileSize}</span></div>
+              <div className="resource-featured-module__facts">{featuredModule.pages != null && <span><FileText size={15} /> {featuredModule.pages} halaman</span>}{featuredModule.readingTime && <span><Clock3 size={15} /> {featuredModule.readingTime}</span>}<span>{featuredModule.fileSize}</span></div>
               <div className="resource-featured-module__outcome"><strong>Setelah mempelajari modul ini</strong><span>{featuredModule.outcomes ?? 'Memahami konsep inti dan istilah penting pada topik.'}</span></div>
               <div className="resource-featured-module__actions"><a href={featuredModule.file} target="_blank" rel="noopener noreferrer" className="resource-featured-module__primary">Buka materi PDF <ArrowUpRight size={15} /></a><a href={featuredModule.file} download className="resource-featured-module__secondary"><ArrowDownToLine size={15} /> Unduh</a></div>
             </div>
