@@ -1,18 +1,30 @@
+import { handleAuth } from "./auth.js";
+import { json, fail } from "./http.js";
+
 export default {
-  async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const { pathname } = url;
 
-    // Cek koneksi ke D1
-    if (pathname === "/api/health") {
-      await env.DB.prepare("SELECT 1").first();
-      return Response.json({ ok: true });
+    if (!pathname.startsWith("/api/") && !pathname.startsWith("/uploads/")) {
+      return env.ASSETS.fetch(request);
     }
 
-    // Endpoint lain belum dipindahkan
-    if (pathname.startsWith("/api/") || pathname.startsWith("/uploads/")) {
-      return Response.json({ error: "Endpoint belum tersedia" }, { status: 404 });
+    try {
+      if (pathname === "/api/health") {
+        await env.DB.prepare("SELECT 1").first();
+        return json({ ok: true });
+      }
+      if (pathname.startsWith("/api/auth/")) {
+        const response = await handleAuth(request, env, ctx, url);
+        if (response) return response;
+      }
+      // Endpoint lain belum dipindahkan
+      return fail(404, "Endpoint belum tersedia");
+    } catch (error) {
+      if (error.status && error.status < 500) return fail(error.status, error.message);
+      console.error("[server]", error?.stack || error);
+      return fail(500, "Terjadi kesalahan pada server.");
     }
-
-    return env.ASSETS.fetch(request);
   },
 };
