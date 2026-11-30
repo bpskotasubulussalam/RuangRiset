@@ -1,0 +1,1045 @@
+{
+  "phase": "C",
+  "id": "quizC",
+  "title": "Kuis Akhir Fase C — Analisis & Penulisan",
+  "intro": "Uji penguasaan Anda atas pengolahan data, statistika deskriptif, uji hipotesis, korelasi–regresi, interpretasi, dan penulisan hasil. Kuis tanpa batas waktu ini menjadi syarat sertifikat Fase C.",
+  "passingScore": 0.7,
+  "items": [
+    {
+      "id": "m8q1",
+      "skill": "deskriptif",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Ketika menemukan outlier, langkah pertama yang benar adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Periksa lebih dahulu apakah nilai tersebut kesalahan input atau nilai nyata yang ekstrem",
+          "correct": true,
+          "explain": "Outlier yang nyata dapat menjadi temuan penting; menghapusnya secara otomatis berarti menghilangkan informasi."
+        },
+        {
+          "id": "b",
+          "text": "Langsung menghapusnya agar hasil terlihat baik",
+          "explain": "Menghapus data demi hasil yang menguntungkan merupakan manipulasi, bukan pembersihan data."
+        },
+        {
+          "id": "c",
+          "text": "Menggantinya dengan nilai mean",
+          "explain": "Mengganti nilai nyata dengan mean akan memalsukan data; periksa terlebih dahulu kondisinya."
+        }
+      ],
+      "explain": "Outlier diperiksa, tidak serta-merta diputus. Kesalahan ketik dikoreksi; nilai nyata dipertahankan atau ditangani dengan metode yang robust."
+    },
+    {
+      "id": "m8q2",
+      "skill": "deskriptif",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Kolom 'pendapatan' kosong pada 20% responden yang memilih 'tidak ingin menjawab'. Penanganan yang paling dapat dipertanggungjawabkan adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Biarkan tetap tidak lengkap, laporkan polanya, dan pertimbangkan analisis sensitivitas",
+          "correct": true,
+          "explain": "Kondisi 'tidak ingin menjawab' mengandung informasi karena pendapatan merupakan hal yang sensitif; pengisian dengan mean dapat menyesatkan."
+        },
+        {
+          "id": "b",
+          "text": "Mengisi dengan mean seluruh responden",
+          "explain": "Langkah ini mengasumsikan bahwa responden yang menolak menjawab sama dengan rata-rata, yaitu asumsi kuat yang berpotensi menimbulkan bias."
+        },
+        {
+          "id": "c",
+          "text": "Menghapus seluruh baris yang tidak lengkap tanpa catatan",
+          "explain": "Cara listwise dapat digunakan, namun harus dicatat dan disadari bahwa ukuran sampel menyusut dan berpotensi menimbulkan bias."
+        }
+      ],
+      "explain": "Nilai tidak lengkap memiliki mekanisme penyebab. Penanganan terbaik bergantung pada alasan kekosongan tersebut dan wajib dicatat."
+    },
+    {
+      "id": "m8q3",
+      "skill": "deskriptif",
+      "type": "tf",
+      "difficulty": 1,
+      "prompt": "Langkah pembersihan data harus dicatat agar dapat diulang dan dipertanggungjawabkan.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "correct": true,
+          "explain": "Catatan langkah pembersihan menjamin reprodusibilitas. Inilah pembeda antara praktik ilmiah dan prosedur yang tidak terlacak."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "explain": "Tanpa catatan, tidak ada pihak yang dapat memeriksa ulang langkah tersebut, termasuk Anda sendiri pada kemudian hari."
+        }
+      ],
+      "explain": "Reprodusibilitas berarti pihak lain, termasuk Anda pada waktu berikutnya, dapat mengulang langkah yang persis sama."
+    },
+    {
+      "id": "m8q4",
+      "skill": "deskriptif",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Kolom mana yang paling mungkin mengandung PII?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nomor_hp",
+          "correct": true,
+          "explain": "Nomor telepon merupakan data pribadi langsung dan perlu dianonimisasi atau dihapus apabila tidak diperlukan."
+        },
+        {
+          "id": "b",
+          "text": "jam_tidurn",
+          "explain": "Durasi tidur bukan merupakan identitas pribadi."
+        },
+        {
+          "id": "c",
+          "text": "skor_konsentrasi",
+          "explain": "Skor tes bukan PII langsung, namun kerahasiaannya tetap harus dijaga."
+        }
+      ],
+      "explain": "PII mencakup NIK, nama beserta kontak, nomor telepon, surel, dan alamat. Fitur Olah & Analisis Data membantu mendeteksinya secara otomatis."
+    },
+    {
+      "id": "m8q5",
+      "skill": "deskriptif",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Mengisi nilai tidak lengkap pada data numerik dengan median (bukan mean) paling tepat ketika…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Distribusinya miring atau terdapat outlier",
+          "correct": true,
+          "explain": "Median tidak terpengaruh outlier, sehingga nilai imputasi tidak tertarik oleh nilai ekstrem."
+        },
+        {
+          "id": "b",
+          "text": "Data selalu berdistribusi normal",
+          "explain": "Pada distribusi normal yang simetris, nilai mean dan median hampir sama; median justru lebih berguna pada distribusi miring."
+        },
+        {
+          "id": "c",
+          "text": "Ingin memperoleh hasil yang lebih mencolok",
+          "explain": "Pemilihan metode imputasi didasarkan pada asumsi yang wajar, bukan pada keinginan memperoleh selisih hasil yang besar."
+        }
+      ],
+      "explain": "Median digunakan untuk data miring atau beroutlier, sedangkan mean untuk data yang simetris. Selalu catat asumsi imputasi yang Anda gunakan."
+    },
+    {
+      "id": "m9q1",
+      "skill": "deskriptif",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Data gaji memuat satu outlier yang sangat besar. Pasangan ukuran yang paling tepat untuk dilaporkan adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Median + IQR",
+          "correct": true,
+          "explain": "Keduanya tahan terhadap outlier, sehingga gambaran data tidak tertarik oleh satu nilai ekstrem."
+        },
+        {
+          "id": "b",
+          "text": "Mean + SD",
+          "explain": "Mean dan simpangan baku terpengaruh outlier; angkanya dapat benar, namun kesimpulannya menyesatkan."
+        },
+        {
+          "id": "c",
+          "text": "Modus saja",
+          "explain": "Modus pada data kontinu umumnya kurang informatif; median dan IQR memberikan gambaran yang lebih lengkap."
+        }
+      ],
+      "explain": "Untuk data miring atau beroutlier gunakan median dan IQR; untuk data simetris gunakan mean dan simpangan baku."
+    },
+    {
+      "id": "m9q2",
+      "skill": "deskriptif",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Distribusi miring kanan (positif) berarti…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ekor memanjang ke kanan; mean lebih besar daripada median",
+          "correct": true,
+          "explain": "Nilai ekstrem di sisi kanan menarik mean berada di atas median. Contohnya data gaji."
+        },
+        {
+          "id": "b",
+          "text": "Ekor memanjang ke kiri; mean lebih kecil daripada median",
+          "explain": "Kondisi tersebut merupakan ciri distribusi miring kiri (negatif)."
+        },
+        {
+          "id": "c",
+          "text": "Mean selalu sama dengan median",
+          "explain": "Kondisi tersebut merupakan ciri distribusi simetris, bukan distribusi miring."
+        }
+      ],
+      "explain": "Arah kemiringan mengikuti arah ekor. Pada kemiringan kanan, mean > median; pada kemiringan kiri, mean < median."
+    },
+    {
+      "id": "m9q3",
+      "skill": "distribusi",
+      "type": "estimate",
+      "difficulty": 2,
+      "prompt": "Pada distribusi normal, berapa persen data yang terletak dalam ±2σ dari mean? (geser perkiraan Anda)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "answer": 95,
+      "tolerance": 2,
+      "unit": "%",
+      "explain": "Aturan 68–95–99,7: rentang ±2σ mencakup sekitar 95% data."
+    },
+    {
+      "id": "m9q4",
+      "skill": "deskriptif",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Simpangan baku (SD) mengukur…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rata-rata jarak data terhadap mean (dalam satuan data)",
+          "correct": true,
+          "explain": "SD menyatakan sebaran khas di sekitar mean dan bersatuan sama dengan datanya, sehingga mudah diinterpretasikan."
+        },
+        {
+          "id": "b",
+          "text": "Selisih nilai terbesar dan terkecil",
+          "explain": "Pengertian tersebut merujuk pada range, bukan SD."
+        },
+        {
+          "id": "c",
+          "text": "Nilai yang paling sering muncul",
+          "explain": "Pengertian tersebut merujuk pada modus."
+        }
+      ],
+      "explain": "SD bersatuan sama dengan datanya; varians merupakan kuadrat SD sehingga bersatuan kuadrat dan lebih abstrak."
+    },
+    {
+      "id": "m9q5",
+      "skill": "deskriptif",
+      "type": "tf",
+      "difficulty": 2,
+      "prompt": "Dua dataset dengan mean yang sama pasti memiliki gambaran yang sama.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "explain": "Mean yang sama dapat menyimpan sebaran yang sangat berbeda, misalnya kelas yang merata dibandingkan kelas yang terpolarisasi."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "correct": true,
+          "explain": "Ukuran pusat yang sama tidak menjamin sebaran dan bentuk distribusi yang serupa; keduanya dapat berbeda sepenuhnya."
+        }
+      ],
+      "explain": "Laporkan ukuran pusat, sebaran, dan bentuk secara bersamaan; mean saja hanya menyajikan sebagian kebenaran."
+    },
+    {
+      "id": "m9q6",
+      "skill": "deskriptif",
+      "type": "match",
+      "difficulty": 2,
+      "prompt": "Jodohkan situasi berikut dengan ukuran yang paling tepat:",
+      "pairs": [
+        {
+          "left": "Gaji (miring, beroutlier)",
+          "right": "Median + IQR"
+        },
+        {
+          "left": "Tinggi badan (simetris)",
+          "right": "Mean + SD"
+        },
+        {
+          "left": "Jurusan (kategorik)",
+          "right": "Modus + proporsi"
+        }
+      ],
+      "explain": "Bentuk dan skala data menentukan ukuran ringkas yang paling tepat digunakan."
+    },
+    {
+      "id": "m10q1",
+      "skill": "ujihipotesis",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Membandingkan mean dua kelompok independen dengan data numerik yang berdistribusi normal. Uji yang tepat adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Independent t-test (Welch)",
+          "correct": true,
+          "explain": "Dua kelompok independen dengan data numerik yang normal menggunakan t-test. Varian Welch lebih aman apabila varians kedua kelompok tidak sama."
+        },
+        {
+          "id": "b",
+          "text": "Paired t-test",
+          "explain": "Paired t-test digunakan untuk pengukuran berulang pada orang yang sama, bukan untuk kelompok yang berbeda."
+        },
+        {
+          "id": "c",
+          "text": "Chi-square",
+          "explain": "Chi-square digunakan untuk data kategorik, bukan untuk membandingkan mean numerik."
+        }
+      ],
+      "explain": "Dua kelompok independen dengan data numerik menggunakan t-test; data berpasangan menggunakan paired t-test; tiga kelompok ke atas menggunakan ANOVA."
+    },
+    {
+      "id": "m10q2",
+      "skill": "ujihipotesis",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Pengukuran pre-test dan post-test dilakukan pada orang yang sama. Uji yang tepat adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Paired t-test (atau Wilcoxon apabila tidak normal)",
+          "correct": true,
+          "explain": "Pengukuran dua kali pada orang yang sama bersifat berpasangan; analisis dilakukan terhadap selisih nilainya."
+        },
+        {
+          "id": "b",
+          "text": "Independent t-test",
+          "explain": "Uji independen mengasumsikan kelompok yang berbeda. Data pre-test dan post-test pada orang yang sama bersifat berpasangan, sehingga paired t-test memiliki daya uji yang lebih besar."
+        },
+        {
+          "id": "c",
+          "text": "ANOVA satu arah",
+          "explain": "ANOVA digunakan untuk tiga kelompok ke atas; dua pengukuran berpasangan menggunakan paired t-test."
+        }
+      ],
+      "explain": "Petunjuk 'orang yang sama' menandakan data berpasangan. Mengabaikan sifat pasangan tersebut mengurangi kekuatan inferensi statistik."
+    },
+    {
+      "id": "m10q3",
+      "skill": "ujihipotesis",
+      "type": "match",
+      "difficulty": 2,
+      "prompt": "Jodohkan setiap uji parametrik dengan alternatif nonparametriknya:",
+      "pairs": [
+        {
+          "left": "Independent t-test",
+          "right": "Mann-Whitney U"
+        },
+        {
+          "left": "Paired t-test",
+          "right": "Wilcoxon signed-rank"
+        },
+        {
+          "left": "One-way ANOVA",
+          "right": "Kruskal-Wallis"
+        },
+        {
+          "left": "Pearson",
+          "right": "Spearman"
+        }
+      ],
+      "explain": "Uji nonparametrik menjadi alternatif ketika asumsi parametrik tidak terpenuhi, misalnya data ordinal, adanya outlier, atau sampel kecil yang miring."
+    },
+    {
+      "id": "m10q4",
+      "skill": "ujihipotesis",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Membandingkan nilai mahasiswa pada tiga jurusan dengan data numerik yang berdistribusi normal. Uji yang tepat adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "One-way ANOVA",
+          "correct": true,
+          "explain": "Tiga kelompok independen dengan data numerik menggunakan ANOVA. Apabila hasilnya signifikan, lanjutkan dengan uji post-hoc untuk mengetahui pasangan kelompok yang berbeda."
+        },
+        {
+          "id": "b",
+          "text": "Tiga kali t-test berpasangan",
+          "explain": "Menjalankan beberapa t-test secara berulang meningkatkan peluang galat tipe I (false positive); ANOVA menguji seluruh kelompok sekaligus."
+        },
+        {
+          "id": "c",
+          "text": "Korelasi Pearson",
+          "explain": "Jurusan merupakan variabel kategorik, sehingga korelasi Pearson tidak dapat digunakan."
+        }
+      ],
+      "explain": "Untuk tiga kelompok ke atas gunakan ANOVA, atau Kruskal-Wallis apabila asumsinya tidak terpenuhi. Hindari t-test berulang tanpa koreksi."
+    },
+    {
+      "id": "m10q5",
+      "skill": "ujihipotesis",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Mengapa Navigator selalu menampilkan asumsi dan alternatif, bukan satu jawaban tunggal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Karena pemilihan uji merupakan keputusan beralasan yang harus dapat dipertanggungjawabkan",
+          "correct": true,
+          "explain": "Statistik bukan sekadar mesin pemberi jawaban. Konteks data menjadi penentu, dan Anda perlu mampu menjelaskan dasar pemilihan uji tersebut."
+        },
+        {
+          "id": "b",
+          "text": "Karena sistem tidak yakin dengan hasilnya",
+          "explain": "Bukan karena keraguan. Satu kasus memang dapat memiliki beberapa kandidat yang sah, bergantung pada kondisi dan asumsinya."
+        },
+        {
+          "id": "c",
+          "text": "Agar tampilannya terlihat lengkap",
+          "explain": "Alasannya bersifat pedagogis: melatih pertimbangan statistik, bukan menghafal nama uji."
+        }
+      ],
+      "explain": "Navigator melatih alur berpikir: kandidat, alasan, dan asumsi bermuara pada keputusan yang Anda tuliskan."
+    },
+    {
+      "id": "m10q6",
+      "skill": "variabel",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Variabel luaran bersifat ordinal (peringkat 1–5) dan terdapat dua kelompok independen. Pilihan yang paling aman adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mann-Whitney U",
+          "correct": true,
+          "explain": "Data ordinal menggunakan uji nonparametrik. Mann-Whitney U membandingkan distribusi peringkat antara dua kelompok."
+        },
+        {
+          "id": "b",
+          "text": "Independent t-test",
+          "explain": "t-test mengasumsikan data numerik berskala interval; data ordinal tidak memenuhi asumsi jarak yang setara."
+        },
+        {
+          "id": "c",
+          "text": "Pearson",
+          "explain": "Pearson digunakan untuk hubungan antara dua variabel numerik, bukan untuk membandingkan dua kelompok ordinal."
+        }
+      ],
+      "explain": "Skala pengukuran menentukan keluarga uji; data ordinal mengarah pada uji nonparametrik. Karena itu Navigator menanyakan skala terlebih dahulu."
+    },
+    {
+      "id": "m11q1",
+      "skill": "korelasi",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Nilai r = −0,7 berarti…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hubungan linear negatif yang cukup kuat",
+          "correct": true,
+          "explain": "Tanda negatif berarti berlawanan arah, sedangkan 0,7 tergolong cukup kuat. Namun hal ini bukan hubungan sebab-akibat."
+        },
+        {
+          "id": "b",
+          "text": "Tidak ada hubungan",
+          "explain": "Justru terdapat hubungan dan tergolong kuat. Tanda negatif hanya menyatakan arah hubungan."
+        },
+        {
+          "id": "c",
+          "text": "X menyebabkan Y turun 70%",
+          "explain": "r bukan persentase, dan korelasi tidak menyatakan hubungan kausal."
+        }
+      ],
+      "explain": "Tanda menyatakan arah, nilai absolut menyatakan kekuatan. Interpretasi selalu berada pada tataran 'hubungan', bukan 'penyebab'."
+    },
+    {
+      "id": "m11q2",
+      "skill": "korelasi",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Hubungan yang melengkung (bentuk U) dapat menghasilkan r ≈ 0. Artinya…",
+      "options": [
+        {
+          "id": "a",
+          "text": "r hanya menangkap hubungan linear, sehingga sajikan tampilan sebaran lebih dahulu sebelum menyimpulkan tidak ada hubungan",
+          "correct": true,
+          "explain": "r = 0 berarti tidak ada hubungan LINEAR. Hubungan non-linear tetap dapat tergolong kuat. Scatterplot perlu selalu disajikan."
+        },
+        {
+          "id": "b",
+          "text": "Uji Pearson tidak dapat diandalkan",
+          "explain": "Pearson tidak keliru — uji ini memang mengukur linearitas. Gunakanlah sesuai konteksnya."
+        },
+        {
+          "id": "c",
+          "text": "Data yang digunakan salah",
+          "explain": "Data dapat saja benar; yang keliru adalah menyimpulkan 'tidak ada hubungan' hanya berdasarkan nilai r."
+        }
+      ],
+      "explain": "Selalu sajikan tampilan sebaran. r tidak menangkap pola non-linear."
+    },
+    {
+      "id": "m11q3",
+      "skill": "regresi",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "ŷ = 10 + 2,5x. Interpretasi slope 2,5 adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Setiap x naik 1 satuan, y diperkirakan naik 2,5",
+          "correct": true,
+          "explain": "Slope adalah perubahan y yang diperkirakan untuk setiap kenaikan satu satuan x. Kata 'diperkirakan' penting."
+        },
+        {
+          "id": "b",
+          "text": "y selalu 2,5 lebih besar daripada x",
+          "explain": "Bukan itu makna slope. Slope menyatakan laju perubahan, bukan selisih tetap."
+        },
+        {
+          "id": "c",
+          "text": "2,5% variasi y terjelaskan",
+          "explain": "Yang menjelaskan proporsi variasi adalah R², bukan slope."
+        }
+      ],
+      "explain": "Slope = laju perubahan; intercept = titik potong; R² = proporsi variasi yang terjelaskan."
+    },
+    {
+      "id": "m11q4",
+      "skill": "regresi",
+      "type": "estimate",
+      "difficulty": 2,
+      "prompt": "Jika r = 0,8, berapa nilai R² regresi linear sederhana tersebut? (Geser posisi estimasi Anda, dalam %)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "answer": 64,
+      "tolerance": 2,
+      "unit": "%",
+      "explain": "R² = r² = 0,64, sehingga 64% variasi y terjelaskan oleh x."
+    },
+    {
+      "id": "m11q5",
+      "skill": "korelasi",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Ingin melihat hubungan antara dua variabel ordinal (peringkat)? Pilihan yang tepat adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Spearman",
+          "correct": true,
+          "explain": "Spearman bekerja pada peringkat — sesuai untuk data ordinal dan hubungan monoton yang tidak linear."
+        },
+        {
+          "id": "b",
+          "text": "Pearson",
+          "explain": "Pearson mengasumsikan data numerik berskala interval dan hubungan linear. Data ordinal tidak memenuhi asumsi tersebut."
+        },
+        {
+          "id": "c",
+          "text": "Chi-square",
+          "explain": "Chi-square digunakan untuk asosiasi kategorik, bukan untuk hubungan berperingkat."
+        }
+      ],
+      "explain": "Data ordinal, pencilan, atau hubungan monoton non-linear → Spearman. Data numerik dengan hubungan linear → Pearson."
+    },
+    {
+      "id": "m11q6",
+      "skill": "regresi",
+      "type": "tf",
+      "difficulty": 2,
+      "prompt": "Garis regresi OLS meminimalkan jumlah kuadrat jarak vertikal titik data ke garis.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "correct": true,
+          "explain": "Itulah definisi ordinary least squares. Aktifkan tampilan residual pada Simulasi Statistik untuk melihat jarak tersebut."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "explain": "OLS memang meminimalkan Σ(y − ŷ)², yaitu kuadrat residual vertikal."
+        }
+      ],
+      "explain": "OLS meminimalkan kuadrat residual vertikal. Pengkuadratan memberi bobot lebih besar pada galat yang besar."
+    },
+    {
+      "id": "m12q1",
+      "skill": "ujihipotesis",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Nilai p adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Peluang memperoleh data seekstrem ini, seandainya H0 benar",
+          "correct": true,
+          "explain": "P(data | H0), bukan P(H0 | data). Perbedaan kecil pada pilihan kata, besar pada makna."
+        },
+        {
+          "id": "b",
+          "text": "Peluang H0 benar",
+          "explain": "Ini miskonsepsi yang paling umum. Nilai p mengasumsikan H0 benar, bukan menghitung peluangnya."
+        },
+        {
+          "id": "c",
+          "text": "Peluang hasil dapat diulang",
+          "explain": "Hal tersebut berkaitan dengan kemampuan replikasi hasil, bukan definisi nilai p."
+        }
+      ],
+      "explain": "p = P(data seekstrem ini | H0 benar). Nilai kecil berarti data mengejutkan apabila H0 benar."
+    },
+    {
+      "id": "m12q2",
+      "skill": "ujihipotesis",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "p = 0,20 dengan α = 0,05. Kesimpulan yang tepat adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gagal menolak H0 — data tidak cukup mengejutkan; bukan berarti H0 terbukti benar",
+          "correct": true,
+          "explain": "'Gagal menolak' berbeda dengan 'menerima'. Efek mungkin ada tetapi ukuran sampel kurang, atau memang tidak ada."
+        },
+        {
+          "id": "b",
+          "text": "H0 terbukti benar",
+          "explain": "Uji hipotesis tidak pernah 'membuktikan H0'. Ketiadaan bukti bukan berarti bukti ketiadaan."
+        },
+        {
+          "id": "c",
+          "text": "Penelitian gagal dan harus diulang",
+          "explain": "Penelitian tidak gagal. Hasil null tetap merupakan informasi. Laporkan bersama selang kepercayaan dan ukuran efek."
+        }
+      ],
+      "explain": "Bahasa yang tepat: 'gagal menolak H0', bukan 'menerima H0' atau 'terbukti tidak ada efek'."
+    },
+    {
+      "id": "m12q3",
+      "skill": "ujihipotesis",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Selang kepercayaan 95% untuk perbedaan rata-rata: [−0,5; 8,5]. Interpretasi terbaik adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rentang nilai yang masuk akal bagi perbedaan mencakup 0 — belum dapat disimpulkan adanya perbedaan; ukuran efek dapat berkisar dari kecil hingga cukup besar",
+          "correct": true,
+          "explain": "CI yang memuat 0 setara dengan hasil yang tidak signifikan. Lebar CI menunjukkan tingkat ketidakpastian — laporkan apa adanya."
+        },
+        {
+          "id": "b",
+          "text": "Pasti ada perbedaan positif karena batas atasnya 8,5",
+          "explain": "Batas bawah −0,5 berarti 'tidak ada perbedaan' masih masuk akal. Jangan memilih sisi yang sesuai dengan keinginan Anda."
+        },
+        {
+          "id": "c",
+          "text": "Peluang μ berada dalam selang ini 95%",
+          "explain": "Ini miskonsepsi CI: angka 95% merujuk pada prosedur jangka panjang, bukan peluang bagi selang yang spesifik ini."
+        }
+      ],
+      "explain": "CI memuat nol → belum signifikan. CI lebar → presisi rendah. Bacalah kedua batasnya."
+    },
+    {
+      "id": "m12q4",
+      "skill": "interpretasi",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "n = 20.000, perbedaan 0,02 poin, p = 0,01, d = 0,005. Pelaporan yang paling jujur adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Signifikan secara statistik, tetapi ukuran efek sangat kecil — kemungkinan tidak penting secara praktis",
+          "correct": true,
+          "explain": "Ukuran sampel yang sangat besar membuat efek yang sepele pun menjadi signifikan. Ukuran efek membuat interpretasi menjadi lebih tepat."
+        },
+        {
+          "id": "b",
+          "text": "Metode baru terbukti sangat efektif",
+          "explain": "p yang kecil bukan berarti efek yang besar. d = 0,005 secara praktis bernilai nol."
+        },
+        {
+          "id": "c",
+          "text": "Hasil tidak dapat dipercaya karena p kecil",
+          "explain": "p yang kecil dengan n yang besar adalah hal yang wajar — yang perlu dipertanyakan adalah arti pentingnya, bukan validitasnya."
+        }
+      ],
+      "explain": "Signifikansi statistik berbeda dari kepentingan praktis. Selalu sertakan ukuran efek."
+    },
+    {
+      "id": "m12q5",
+      "skill": "ujihipotesis",
+      "type": "tf",
+      "difficulty": 2,
+      "prompt": "α = 0,05 berarti: apabila H0 benar dan penelitian diulang berkali-kali, sekitar 5% penelitian akan keliru menolak H0.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "correct": true,
+          "explain": "Itulah definisi galat Tipe I yang dikendalikan oleh α. Angka tersebut bukan peluang bahwa hipotesis Anda salah."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "explain": "Pernyataan tersebut benar — α adalah tingkat positif semu (false positive) jangka panjang yang dapat ditoleransi."
+        }
+      ],
+      "explain": "α = toleransi galat Tipe I (positif semu). β = galat Tipe II (negatif semu); daya uji = 1 − β."
+    },
+    {
+      "id": "m12q6",
+      "skill": "ujihipotesis",
+      "type": "estimate",
+      "difficulty": 2,
+      "prompt": "Dari 20 sampel, berapa selang kepercayaan 95% yang HARUS menangkap μ? (Geser posisi estimasi Anda)",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "answer": 19,
+      "tolerance": 3,
+      "unit": "CI",
+      "explain": "Harapannya sekitar 19 dari 20, tetapi variasi acak membuat hasilnya bisa 17, 18, atau 20. Angka 95% adalah sifat prosedur jangka panjang, bukan jaminan untuk setiap kumpulan sampel."
+    },
+    {
+      "id": "m12q7",
+      "skill": "interpretasi",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Manakah laporan hasil yang paling lengkap dan jujur?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perbedaan rata-rata 5,2 (CI 95% [1,1; 9,3]), t(38) = 2,6, p = 0,013, d = 0,8 — efek besar, desain observasional, klaim kausalitas tidak diajukan",
+          "correct": true,
+          "explain": "Estimasi efek, selang kepercayaan, statistik uji, nilai p, ukuran efek, dan batasan desain dilaporkan bersama. Itulah laporan yang lengkap."
+        },
+        {
+          "id": "b",
+          "text": "p = 0,013 < 0,05 sehingga hipotesis terbukti",
+          "explain": "Kata 'terbukti' terlalu kuat, dan tanpa ukuran efek serta CI pembaca tidak mengetahui besarnya efek."
+        },
+        {
+          "id": "c",
+          "text": "Hasil signifikan, metode baru menyebabkan kenaikan",
+          "explain": "Klaim kausal tanpa desain eksperimen dan tanpa angka pendukung merupakan klaim berlebihan."
+        }
+      ],
+      "explain": "Laporkan: estimasi efek + CI + statistik uji + p + ukuran efek + keterbatasan. Itulah standar pelaporan yang dianjurkan."
+    },
+    {
+      "id": "m13q1",
+      "skill": "interpretasi",
+      "type": "order",
+      "difficulty": 2,
+      "prompt": "Urutkan struktur paragraf hasil yang baik:",
+      "items": [
+        "Sajikan tabel atau grafik",
+        "Deskripsikan temuan",
+        "Interpretasikan terhadap pertanyaan penelitian",
+        "Nyatakan keterbatasan"
+      ],
+      "explain": "Sajikan → deskripsi → interpretasi → batasan. Pembatasan dinyatakan paling akhir, tetapi selalu ada."
+    },
+    {
+      "id": "m13q2",
+      "skill": "interpretasi",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Frasa mana yang dapat digunakan untuk studi korelasional?",
+      "options": [
+        {
+          "id": "a",
+          "text": "'Terdapat hubungan positif antara X dan Y'",
+          "correct": true,
+          "explain": "Bahasa hubungan, bukan kausal. Tepat untuk desain observasional."
+        },
+        {
+          "id": "b",
+          "text": "'X terbukti menyebabkan Y'",
+          "explain": "Kata 'terbukti' yang dipadukan dengan 'menyebabkan' merupakan klaim berlebihan untuk desain korelasional."
+        },
+        {
+          "id": "c",
+          "text": "'Hasil sangat signifikan sehingga pasti penting'",
+          "explain": "'Sangat signifikan' bukan istilah yang tepat, dan signifikan berbeda dari penting."
+        }
+      ],
+      "explain": "Desain korelasional: 'berhubungan', 'berkaitan', 'cenderung'. Bahasa kausal hanya untuk desain yang mendukungnya."
+    },
+    {
+      "id": "m13q3",
+      "skill": "interpretasi",
+      "type": "tf",
+      "difficulty": 1,
+      "prompt": "Hasil yang tidak mendukung hipotesis sebaiknya disembunyikan agar skripsi terlihat baik.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "explain": "Hal tersebut merupakan pelanggaran integritas (selective reporting). Seluruh hasil yang direncanakan harus dilaporkan."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "correct": true,
+          "explain": "Laporkan apa adanya. Hasil null sering kali justru paling informatif."
+        }
+      ],
+      "explain": "Integritas: laporkan seluruh hasil, termasuk yang tidak sesuai harapan. Jejak revisi di Ruang Kerja menjaga kejujuran pelaporan Anda."
+    },
+    {
+      "id": "m13q4",
+      "skill": "interpretasi",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Penguji bertanya: 'Mengapa Anda tidak menyimpulkan hubungan sebab-akibat padahal nilai r kuat?' Jawaban terbaik adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Desain cross-sectional tidak mengontrol variabel perancu dan arah hubungan, sedangkan klaim kausalitas memerlukan eksperimen",
+          "correct": true,
+          "explain": "Jawaban tersebut menunjukkan pemahaman atas batasan desain, bukan sekadar hafalan aturan."
+        },
+        {
+          "id": "b",
+          "text": "Karena dosen melarang",
+          "explain": "Aturan tanpa pemahaman tidak akan bertahan di sidang. Jelaskan alasan metodologisnya."
+        },
+        {
+          "id": "c",
+          "text": "Sebenarnya diperbolehkan, selama r > 0,7",
+          "explain": "Tidak ada ambang nilai r yang mengubah korelasi menjadi kausalitas. Desain penelitian yang menentukan."
+        }
+      ],
+      "explain": "Sekuat apa pun korelasi, klaim kausal tidak dapat diajukan. Desain penelitian yang menentukan."
+    },
+    {
+      "id": "m13q5",
+      "skill": "interpretasi",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Elemen yang wajib ada pada laporan hasil uji hipotesis adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estimasi efek + selang kepercayaan + statistik uji + nilai p + ukuran efek + keterbatasan",
+          "correct": true,
+          "explain": "Kelengkapan yang memungkinkan pembaca menilai besar, presisi, dan arti penting suatu temuan."
+        },
+        {
+          "id": "b",
+          "text": "Cukup nilai p dan tanda bintang signifikansi",
+          "explain": "Nilai p saja menyembunyikan besar efek dan presisi. Standar pelaporan modern menuntut lebih."
+        },
+        {
+          "id": "c",
+          "text": "Cukup tangkapan layar output perangkat lunak",
+          "explain": "Tangkapan layar merupakan bahan mentah, bukan laporan. Anda tetap perlu menarasikannya."
+        }
+      ],
+      "explain": "Standar pelaporan modern: efek + presisi + signifikansi + konteks, bukan hanya nilai p."
+    },
+    {
+      "id": "m14q1",
+      "skill": "interpretasi",
+      "type": "match",
+      "difficulty": 1,
+      "prompt": "Jodohkan setiap artefak dengan bab skripsi yang sesuai:",
+      "pairs": [
+        {
+          "left": "Masalah + pertanyaan + tujuan",
+          "right": "BAB 1 Pendahuluan"
+        },
+        {
+          "left": "Desain + instrumen + rencana analisis",
+          "right": "BAB 3 Metode"
+        },
+        {
+          "left": "Hasil uji + interpretasi",
+          "right": "BAB 4 Hasil"
+        },
+        {
+          "left": "Jawaban pertanyaan + saran",
+          "right": "BAB 5 Penutup"
+        }
+      ],
+      "explain": "Artefak yang Anda susun sejak tahap awal merupakan bahan baku setiap bab. Menyusun naskah berarti merangkai, bukan menulis dari nol."
+    },
+    {
+      "id": "m14q2",
+      "skill": "interpretasi",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Kesimpulan yang baik harus…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menjawab pertanyaan penelitian secara langsung, dengan batasan yang jujur",
+          "correct": true,
+          "explain": "Kesimpulan merupakan jawaban atas pertanyaan penelitian Anda, bukan pengulangan teori yang bersifat umum."
+        },
+        {
+          "id": "b",
+          "text": "Mengulang seluruh teori di BAB 2",
+          "explain": "Cara tersebut tidak efisien. Kesimpulan memandang ke depan (jawaban dan saran), bukan ke belakang."
+        },
+        {
+          "id": "c",
+          "text": "Selalu menyatakan hipotesis terbukti",
+          "explain": "Apabila hipotesis ditolak, nyatakanlah ditolak. Kejujuran merupakan inti ilmu pengetahuan."
+        }
+      ],
+      "explain": "Pertanyaan → jawaban. Itulah komitmen penelitian Anda kepada pembaca."
+    },
+    {
+      "id": "m14q3",
+      "skill": "kesiapan",
+      "type": "tf",
+      "difficulty": 1,
+      "prompt": "Riwayat versi artefak berguna sebagai jejak revisi dan bukti perkembangan penelitian.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "correct": true,
+          "explain": "Jejak revisi memperlihatkan proses berpikir, sekaligus melindungi Anda dari tuduhan menulis secara instan."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "explain": "Justru berguna: pembimbing dapat melihat perkembangan, dan Anda dapat kembali ke versi sebelumnya."
+        }
+      ],
+      "explain": "Versi yang hanya bertambah (append-only) menjaga integritas dan memungkinkan pemulihan ke kondisi sebelumnya. Revisi menjadi terarah, bukan hilang."
+    },
+    {
+      "id": "m14q4",
+      "skill": "kesiapan",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Pembimbing memberi banyak catatan revisi. Sikap yang paling produktif adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mencatat masukannya, memetakannya ke artefak terkait, merevisi secara bertahap, lalu menyimpan versi baru",
+          "correct": true,
+          "explain": "Umpan balik adalah data: dicatat secara terstruktur, terlacak, dan tidak membebani."
+        },
+        {
+          "id": "b",
+          "text": "Merevisi semuanya sekaligus dalam satu malam",
+          "explain": "Cara tersebut menimbulkan kelelahan dan menurunkan mutu. Bekerja bertahap dengan jejak versi lebih sehat dan lebih baik."
+        },
+        {
+          "id": "c",
+          "text": "Mengabaikan catatan yang tidak disetujui",
+          "explain": "Mengabaikan umpan balik tanpa dialog merugikan Anda pada saat sidang. Diskusikan setiap catatan yang belum Anda pahami."
+        }
+      ],
+      "explain": "Siklus umpan balik bersama pembimbing merupakan bagian terpenting dari penyelesaian skripsi. Kelola dengan sistem yang tertib."
+    },
+    {
+      "id": "fq-c1",
+      "skill": "regresi",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Hasil regresi linear berganda menampilkan nilai VIF sebesar 12 pada salah satu prediktor. Tindak lanjut yang paling tepat adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengecek hubungan linear prediktor tersebut dengan prediktor lain, lalu mempertimbangkan membuang atau menggabungkan variabel yang tumpang tindih",
+          "correct": true,
+          "explain": "VIF jauh di atas 10 menandakan multikolinearitas kuat. Koefisien prediktor menjadi tidak stabil sehingga perlu penyederhanaan model."
+        },
+        {
+          "id": "b",
+          "text": "Menyimpulkan residual tidak berdistribusi normal",
+          "explain": "VIF mengukur kolinearitas antarprediktor, bukan normalitas residual. Normalitas diperiksa dengan uji lain seperti Shapiro-Wilk."
+        },
+        {
+          "id": "c",
+          "text": "Mengabaikan karena selama model signifikan tidak ada masalah",
+          "explain": "Multikolinearitas tidak merusak signifikansi model, tetapi membuat interpretasi koefisien per variabel menjadi menyesatkan."
+        }
+      ],
+      "explain": "VIF tinggi berarti prediktor saling menjelaskan; kontribusi masing-masing menjadi kabur."
+    },
+    {
+      "id": "fq-c2",
+      "skill": "distribusi",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Anda perlu menguji normalitas residual regresi dengan n = 45. Uji yang paling sesuai adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shapiro-Wilk",
+          "correct": true,
+          "explain": "Shapiro-Wilk bertenaga baik pada sampel kecil–sedang (umumnya n ≤ 50) dan lazim dipakai untuk residual."
+        },
+        {
+          "id": "b",
+          "text": "Levene",
+          "explain": "Levene menguji homogenitas varians antarkelompok, bukan normalitas."
+        },
+        {
+          "id": "c",
+          "text": "Durbin-Watson",
+          "explain": "Durbin-Watson menguji autokorelasi residual, khususnya pada data deret waktu."
+        }
+      ],
+      "explain": "Setiap uji asumsi punya sasaran: Shapiro-Wilk untuk normalitas, Levene untuk homogenitas varians, Durbin-Watson untuk autokorelasi."
+    },
+    {
+      "id": "fq-c3",
+      "skill": "interpretasi",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Model regresi Anda menghasilkan R² = 0,64 dengan n = 120. Kalimat laporan yang paling tepat adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Variabel-variabel dalam model menjelaskan 64% variasi variabel terikat; sisanya dipengaruhi faktor di luar model",
+          "correct": true,
+          "explain": "R² adalah proporsi keragaman Y yang terjelaskan oleh model. Menyebut sisanya jujur dan mengingatkan keterbatasan model."
+        },
+        {
+          "id": "b",
+          "text": "Terdapat peluang 64% bahwa Hipotesis alternatif benar",
+          "explain": "R² bukan probabilitas hipotesis. Ia mengukur daya jelas model terhadap variasi data."
+        },
+        {
+          "id": "c",
+          "text": "Kemiringan garis regresi adalah 0,64",
+          "explain": "Kemiringan (slope) adalah koefisien regresi, bukan R². Nilai 0,64 di sini adalah proporsi keragaman terjelaskan."
+        }
+      ],
+      "explain": "Laporkan angka beserta maknanya: R² menyatakan proporsi variasi, bukan probabilitas maupun kemiringan."
+    },
+    {
+      "id": "fq-c4",
+      "skill": "ujihipotesis",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Uji beda dua kelompok menghasilkan p = 0,30 pada α = 0,05. Perumusan kesimpulan yang benar adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Belum terdapat bukti yang cukup untuk menyatakan adanya perbedaan; H0 tidak ditolak",
+          "correct": true,
+          "explain": "Uji hipotesis mencari bukti melawan H0. Tanpa bukti yang cukup, kesimpulan berhenti pada 'belum terbukti ada perbedaan', bukan membuktikan H0 benar."
+        },
+        {
+          "id": "b",
+          "text": "Terbukti kedua kelompok tidak berbeda",
+          "explain": "Gagal menolak H0 bukan bukti H0 benar. Bisa jadi sampel terlalu kecil atau efeknya halus."
+        },
+        {
+          "id": "c",
+          "text": "Hipotesis nol Anda dipastikan benar",
+          "explain": "Pengujian tidak 'menerima' H0 secara pasti; ia hanya melaporkan bahwa data tidak cukup mengejutkan untuk menolaknya."
+        }
+      ],
+      "explain": "Ingat prinsip 'fail to reject': artinya belum terbukti berbeda, bukan terbukti sama."
+    }
+  ]
+}

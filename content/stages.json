@@ -1,0 +1,423 @@
+[
+  {
+    "id": "s1",
+    "order": 1,
+    "phase": "A",
+    "title": "Kesiapan Meneliti",
+    "short": "Kesiapan Meneliti",
+    "outcome": "Profil kesiapan",
+    "description": "Mengenali proses penelitian dan memetakan pengetahuan awal sebagai bekal mengikuti pembelajaran.",
+    "artifactType": "refleksi",
+    "modules": [
+      "m1"
+    ],
+    "researchQuestion": "Apa yang ingin Anda pahami, dan bekal apa yang sudah tersedia untuk memulainya?",
+    "keyDecisions": [
+      "Menentukan alasan dan manfaat yang ingin dicapai dari penelitian.",
+      "Mengenali objek atau fenomena yang menarik untuk dipahami.",
+      "Memetakan akses awal terhadap data, responden, referensi, dan dukungan.",
+      "Menentukan kompetensi metodologis yang masih perlu diperkuat."
+    ],
+    "qualityEvidence": [
+      "Gagasan awal tentang fenomena atau topik yang ingin diteliti.",
+      "Gambaran sumber data atau pihak yang mungkin dapat memberi informasi.",
+      "Daftar kebutuhan belajar dan dukungan yang masih harus dipenuhi."
+    ],
+    "commonPitfalls": [
+      "Memilih topik hanya karena terlihat mudah, tanpa alasan ilmiah yang jelas.",
+      "Menganggap dugaan pribadi sebagai fakta yang sudah terbukti.",
+      "Mengabaikan keterbatasan waktu, akses data, izin, dan sumber daya."
+    ],
+    "qualityGate": "Anda dapat menjelaskan alasan penelitian, objek yang ingin dipahami, sumber daya awal, dan hal yang masih perlu disiapkan.",
+    "workedExample": "Contoh ilustratif yang berlanjut di semua tahap: seorang mahasiswa tertarik memahami apakah durasi tidur berkaitan dengan konsentrasi belajar. Pada tahap awal, ia belum menyimpulkan bahwa kurang tidur menyebabkan konsentrasi rendah. Ia memetakan minat, akses calon responden, waktu, izin, dan kemampuan mengukur kedua konsep secara layak.",
+    "advancedGuidance": [
+      {
+        "title": "Uji kelayakan topik sebelum berkomitmen",
+        "body": "Gunakan pertimbangan FINER sebagai penyaring awal: apakah topik layak (feasible), menarik, memberi kontribusi baru atau konteks baru (novel), etis, dan relevan? Turunkan setiap unsur menjadi bukti praktis: akses data, izin, waktu, kemampuan pengukuran, biaya, dan risiko bagi partisipan. Topik menarik belum tentu dapat diteliti dengan sumber daya yang tersedia."
+      },
+      {
+        "title": "Bedakan minat, fenomena, dan masalah ilmiah",
+        "body": "Minat adalah bidang yang ingin dipelajari; fenomena adalah gejala yang dapat diamati; masalah ilmiah adalah hal spesifik yang belum cukup dijelaskan oleh bukti. Hindari memulai dari kesimpulan yang sudah diyakini. Catat apa yang diketahui, apa yang belum diketahui, dan informasi apa yang diperlukan untuk memutuskan apakah penelitian layak dilanjutkan."
+      },
+      {
+        "title": "Buat peta sumber daya dan risiko",
+        "body": "Petakan unit yang akan diteliti, calon sumber data, pemegang izin, periode ketersediaan data, kebutuhan instrumen, kompetensi analisis, dan potensi risiko privasi. Bedakan data yang benar-benar dapat diakses dari data yang baru diasumsikan tersedia. Siapkan alternatif bila akses utama gagal."
+      }
+    ]
+  },
+  {
+    "id": "s2",
+    "order": 2,
+    "phase": "A",
+    "title": "Identifikasi Topik dan Masalah",
+    "short": "Identifikasi Topik",
+    "outcome": "Kandidat topik dan masalah",
+    "description": "Menemukan fenomena yang relevan, menelusuri informasi awal, lalu merumuskan masalah yang dapat diteliti.",
+    "artifactType": "masalah",
+    "modules": [
+      "m2"
+    ],
+    "researchQuestion": "Masalah spesifik apa yang belum terjawab, pada kelompok dan konteks yang mana?",
+    "keyDecisions": [
+      "Memilih fenomena yang dapat diamati atau didukung bukti awal.",
+      "Membatasi kelompok sasaran, lokasi, dan periode rujukan.",
+      "Menjelaskan kesenjangan pengetahuan berdasarkan penelitian atau data terdahulu.",
+      "Menunjukkan mengapa persoalan tersebut penting untuk diteliti."
+    ],
+    "qualityEvidence": [
+      "Data awal, laporan resmi, hasil observasi, atau sumber kredibel yang menggambarkan fenomena.",
+      "Penelitian terdahulu yang relevan dan perbandingan tentang hal yang sudah/belum diketahui.",
+      "Rumusan masalah yang spesifik, dapat diteliti, dan realistis dijawab dengan data."
+    ],
+    "commonPitfalls": [
+      "Menulis “belum pernah diteliti” tanpa penelusuran pustaka yang memadai.",
+      "Mengangkat topik terlalu luas sehingga populasi, variabel, dan konteks tidak jelas.",
+      "Menyusun latar belakang sebagai kumpulan opini tanpa bukti dan alur argumentasi."
+    ],
+    "qualityGate": "Pembaca dapat memahami apa masalahnya, siapa yang terdampak, bukti apa yang mendukungnya, celah apa yang ingin diisi, dan mengapa penelitian perlu dilakukan.",
+    "workedExample": "Contoh ilustratif: topik “tidur dan konsentrasi” masih terlalu luas. Peneliti membatasi konteks, misalnya mahasiswa aktif pada satu program studi dan periode akademik tertentu. Ia menelusuri teori dan penelitian terdahulu untuk menemukan celah yang spesifik, bukan mengklaim belum pernah ada penelitian hanya karena belum menemukan artikel.",
+    "advancedGuidance": [
+      {
+        "title": "Bangun latar belakang dengan alur corong berbasis bukti",
+        "body": "Susun argumen dari konteks luas menuju masalah khusus: (1) kondisi atau indikator umum, (2) bukti pada populasi/lokasi sasaran, (3) konsekuensi atau alasan penting, (4) apa yang sudah diketahui dari studi terdahulu, dan (5) celah yang hendak dijawab. Setiap klaim faktual harus memiliki sumber, definisi indikator, periode, dan cakupan yang jelas."
+      },
+      {
+        "title": "Kenali jenis celah penelitian",
+        "body": "Celah dapat berupa celah empiris (hasil penelitian terdahulu tidak konsisten atau belum tersedia), konseptual/teoretis (mekanisme belum dijelaskan), metodologis (pengukuran atau desain memiliki keterbatasan), kontekstual (populasi, lokasi, atau periode berbeda), maupun praktis (informasi yang dibutuhkan pengambil keputusan belum tersedia). Jangan menyebut penelitian “belum pernah dilakukan” hanya karena pencarian terbatas."
+      },
+      {
+        "title": "Tentukan batas masalah secara eksplisit",
+        "body": "Nyatakan siapa atau apa unit analisisnya, lokasi atau konteks, periode rujukan, konsep utama, serta batas fenomena yang tidak dibahas. Bedakan unit analisis (entitas yang menjadi sasaran kesimpulan) dari unit observasi (entitas tempat data dicatat). Pembatasan yang jelas membuat pertanyaan, sampling, dan analisis lebih realistis."
+      }
+    ]
+  },
+  {
+    "id": "s3",
+    "order": 3,
+    "phase": "B",
+    "title": "Pertanyaan, Tujuan, dan Hipotesis",
+    "short": "Pertanyaan & Tujuan",
+    "outcome": "Matriks keselarasan awal",
+    "description": "Mengubah rumusan masalah menjadi pertanyaan, tujuan, dan hipotesis yang saling berkaitan.",
+    "artifactType": "pertanyaan",
+    "modules": [
+      "m3"
+    ],
+    "researchQuestion": "Pertanyaan spesifik apa yang hendak dijawab, dan keluaran apa yang akan menunjukkan bahwa pertanyaan itu terjawab?",
+    "keyDecisions": [
+      "Menentukan apakah pertanyaan bersifat deskriptif, komparatif, asosiatif, prediktif, atau kausal/evaluatif.",
+      "Menetapkan unit analisis dan sasaran jawaban secara eksplisit.",
+      "Menurunkan tujuan penelitian dari setiap pertanyaan, bukan sebaliknya.",
+      "Menentukan apakah hipotesis statistik memang diperlukan oleh jenis pertanyaan."
+    ],
+    "qualityEvidence": [
+      "Pertanyaan penelitian yang jelas, terbatas, dan dapat dijawab dengan data.",
+      "Tujuan yang berpasangan langsung dengan pertanyaan penelitian.",
+      "Hipotesis yang memiliki dasar teori/bukti bila diperlukan, atau alasan eksplisit mengapa hipotesis tidak diperlukan."
+    ],
+    "commonPitfalls": [
+      "Menggunakan kata “pengaruh” untuk desain yang hanya mendukung deskripsi atau asosiasi.",
+      "Tujuan penelitian tidak menjawab pertanyaan yang dirumuskan.",
+      "Memaksakan H0 dan H1 pada penelitian deskriptif murni."
+    ],
+    "qualityGate": "Setiap pertanyaan memiliki tujuan, unit analisis, kebutuhan data, dan strategi jawaban yang masuk akal.",
+    "workedExample": "Contoh ilustratif: pertanyaan dapat dirumuskan menjadi “Apakah terdapat hubungan antara rata-rata durasi tidur per malam dan skor konsentrasi belajar pada mahasiswa aktif program studi X?” Tujuannya adalah mengukur hubungan. Bila penelitian hanya mendeskripsikan durasi tidur dan skor konsentrasi, hipotesis statistik tidak wajib; bila menguji hubungan, hipotesis dapat disusun dengan dasar teori dan bukti terdahulu.",
+    "advancedGuidance": [
+      {
+        "title": "Turunkan pertanyaan menjadi keluaran yang bisa diperiksa",
+        "body": "Untuk setiap pertanyaan, tentukan populasi sasaran, unit analisis, variabel/konsep, periode, dan bentuk jawaban yang diharapkan. Pertanyaan deskriptif menghasilkan estimasi atau gambaran; komparatif menghasilkan selisih/perbandingan; asosiatif menghasilkan ukuran hubungan; prediktif menilai kinerja prediksi; pertanyaan kausal membutuhkan strategi identifikasi yang lebih kuat. Kata kerja dalam pertanyaan membatasi jenis kesimpulan."
+      },
+      {
+        "title": "Selaraskan pertanyaan, tujuan, hipotesis, dan estimand",
+        "body": "Tujuan harus menjawab pertanyaan yang sama. Untuk pertanyaan kuantitatif, rumuskan parameter atau estimand yang ingin diperkirakan—misalnya proporsi, rata-rata, selisih rata-rata, rasio, atau koefisien hubungan. Hipotesis statistik hanya diperlukan bila ada pengujian inferensial yang relevan; hipotesis penelitian dan H0/H1 adalah dua bentuk pernyataan yang berbeda."
+      },
+      {
+        "title": "Hindari janji kausal tanpa desain yang mendukung",
+        "body": "Istilah “pengaruh”, “dampak”, atau “menyebabkan” menyiratkan klaim kausal. Survei potong lintang yang hanya mengukur asosiasi biasanya tidak cukup untuk membuktikan sebab-akibat karena urutan waktu, perancu, dan seleksi dapat menjelaskan hubungan. Bila desain tidak mendukung kausalitas, gunakan rumusan seperti “hubungan”, “asosiasi”, atau “perbedaan” dan batasi kesimpulannya."
+      }
+    ]
+  },
+  {
+    "id": "s4",
+    "order": 4,
+    "phase": "B",
+    "title": "Metodologi dan Desain Penelitian",
+    "short": "Merancang Metode",
+    "outcome": "Desain dan peta variabel",
+    "description": "Memilih desain penelitian serta menetapkan variabel dan skala pengukurannya.",
+    "artifactType": "desain",
+    "modules": [
+      "m4",
+      "m5"
+    ],
+    "researchQuestion": "Rancangan apa yang memungkinkan pertanyaan penelitian dijawab dengan bukti yang sahih?",
+    "keyDecisions": [
+      "Memilih pendekatan yang sesuai dengan jenis bukti: kuantitatif, kualitatif, atau campuran.",
+      "Menetapkan desain observasional/eksperimental, potong lintang/longitudinal, serta struktur waktu pengukuran.",
+      "Menetapkan variabel, peran variabel, definisi operasional, indikator, dan skala pengukuran.",
+      "Mengidentifikasi faktor perancu dan ancaman validitas yang relevan."
+    ],
+    "qualityEvidence": [
+      "Diagram atau uraian alur desain, unit observasi, waktu, kelompok pembanding, dan perlakuan jika ada.",
+      "Tabel operasionalisasi variabel: konstruk, indikator, definisi, cara ukur, dan skala.",
+      "Penjelasan tentang kesimpulan yang dapat dan tidak dapat dibuat berdasarkan desain."
+    ],
+    "commonPitfalls": [
+      "Menganggap hubungan statistik sebagai bukti sebab-akibat.",
+      "Menuliskan nama variabel tanpa menjelaskan bagaimana variabel diukur.",
+      "Mengabaikan perancu, pengukuran berulang, atau pengelompokan unit."
+    ],
+    "qualityGate": "Desain, variabel, waktu pengukuran, dan jenis kesimpulan saling sesuai serta dapat dilaksanakan di lapangan.",
+    "workedExample": "Contoh ilustratif: jika tidur dan konsentrasi diukur satu kali pada setiap mahasiswa, rancangan potong lintang observasional mungkin sesuai untuk pertanyaan asosiasi. Durasi tidur perlu definisi operasional (misalnya rata-rata jam tidur pada periode rujukan yang ditentukan), sedangkan konsentrasi harus diukur dengan instrumen yang memiliki dasar validitas. Rancangan ini tidak cukup untuk menyatakan tidur menyebabkan perubahan konsentrasi.",
+    "advancedGuidance": [
+      {
+        "title": "Pilih desain berdasarkan pertanyaan dan struktur waktu",
+        "body": "Tentukan apakah pengamatan bersifat observasional atau ada intervensi; apakah data dikumpulkan sekali (potong lintang) atau berulang (longitudinal); apakah unit diikuti dari waktu ke waktu atau dibandingkan pada kelompok berbeda. Tuliskan urutan waktu paparan dan hasil. Desain harus ditetapkan sebelum analisis, karena teknik statistik tidak dapat memperbaiki ketidakcocokan desain."
+      },
+      {
+        "title": "Operasionalisasikan konstruk, bukan hanya memberi nama variabel",
+        "body": "Untuk setiap konstruk, jelaskan definisi konseptual, dimensi, indikator, sumber instrumen, prosedur pengukuran, satuan/kategori, skala, dan cara membentuk skor. Periksa validitas isi dan konstruk serta reliabilitas sesuai sifat instrumen. Instrumen yang konsisten belum tentu mengukur konsep yang tepat; reliabilitas tidak menggantikan validitas."
+      },
+      {
+        "title": "Petakan bias, perancu, dan batas inferensi",
+        "body": "Identifikasi faktor yang dapat memengaruhi paparan dan hasil sekaligus, bias seleksi, kesalahan pengukuran, perubahan sepanjang waktu, dan kehilangan unit pengamatan. Tentukan bagaimana desain atau analisis akan menanganinya. Jangan memasukkan semua variabel kontrol secara otomatis: penyesuaian yang keliru, terutama pada mediator atau collider, juga dapat menimbulkan bias."
+      }
+    ]
+  },
+  {
+    "id": "s5",
+    "order": 5,
+    "phase": "B",
+    "title": "Pengumpulan Data",
+    "short": "Mengumpulkan Data",
+    "outcome": "Instrumen dan rencana sampling",
+    "description": "Menentukan populasi dan sampel, menyusun instrumen, serta menyiapkan prosedur pengumpulan data yang etis.",
+    "artifactType": "instrumen",
+    "modules": [
+      "m6",
+      "m7"
+    ],
+    "researchQuestion": "Siapa yang akan diamati, bagaimana mereka dipilih, bagaimana data diukur, dan bagaimana hak mereka dilindungi?",
+    "keyDecisions": [
+      "Mendefinisikan populasi sasaran, unit sampling, unit observasi, dan kriteria inklusi/eksklusi.",
+      "Memastikan kerangka sampel tersedia dan sesuai dengan populasi sasaran.",
+      "Memilih teknik sampling dan dasar ukuran sampel sesuai desain serta parameter yang ingin diestimasi.",
+      "Menyusun instrumen, prosedur uji coba, pengendalian mutu, dan perlindungan etika."
+    ],
+    "qualityEvidence": [
+      "Definisi populasi dan kerangka sampel yang dapat ditelusuri.",
+      "Alasan teknik sampling dan perhitungan/pertimbangan ukuran sampel yang relevan dengan desain.",
+      "Kisi-kisi instrumen, definisi indikator, rencana uji coba, dan bukti kualitas pengukuran yang diperlukan.",
+      "Rencana persetujuan partisipan, kerahasiaan, keamanan data, izin, dan mitigasi risiko."
+    ],
+    "commonPitfalls": [
+      "Memilih rumus ukuran sampel secara otomatis tanpa menjelaskan parameter dan desain.",
+      "Menggunakan sampel kemudahan lalu mengklaim mewakili populasi tanpa batasan.",
+      "Menganggap validitas instrumen cukup dibuktikan dengan satu jenis pemeriksaan saja."
+    ],
+    "qualityGate": "Rencana sampling, ukuran sampel, instrumen, prosedur lapangan, dan aspek etika dapat dijelaskan serta dipertanggungjawabkan.",
+    "workedExample": "Contoh ilustratif: populasi sasaran harus dinyatakan jelas, misalnya mahasiswa aktif pada program studi dan periode tertentu. Peneliti memeriksa apakah daftar mahasiswa dapat digunakan sebagai kerangka sampel, lalu memilih teknik sampling yang sesuai. Ukuran sampel ditentukan berdasarkan tujuan estimasi/uji, desain, variasi atau efek yang diharapkan, tingkat kesalahan, daya, nonrespons, dan sumber daya—bukan otomatis memakai satu rumus.",
+    "advancedGuidance": [
+      {
+        "title": "Bedakan populasi sasaran, populasi sumber, dan kerangka sampel",
+        "body": "Populasi sasaran adalah kelompok yang ingin menjadi cakupan kesimpulan; populasi sumber adalah kelompok yang secara nyata dapat dijangkau; kerangka sampel adalah daftar atau mekanisme yang digunakan memilih unit. Jelaskan ketidaksesuaian cakupan, unit yang tidak tercakup, duplikasi, dan kemungkinan unit tidak memenuhi syarat. Definisikan unit sampling dan unit observasi secara terpisah bila berbeda."
+      },
+      {
+        "title": "Pilih teknik dan ukuran sampel sesuai tujuan estimasi",
+        "body": "Sampling probabilitas memungkinkan peluang pemilihan diketahui dan mendukung inferensi berbasis desain. Sampling nonprobabilitas dapat digunakan pada kondisi tertentu, tetapi generalisasi harus dibatasi dan mekanisme seleksinya dijelaskan. Ukuran sampel tidak ditentukan oleh satu rumus universal: pertimbangkan parameter/efek target, presisi atau daya, variasi, desain, ukuran populasi bila relevan, nonrespons, dan sumber daya. Pada desain berstrata/klaster, perhitungkan efek desain."
+      },
+      {
+        "title": "Rencanakan kualitas instrumen dan etika lapangan",
+        "body": "Buat kisi-kisi yang menghubungkan konstruk, indikator, butir, dan skala. Uji keterbacaan, uji coba lapangan, prosedur enumerator, serta konsistensi pengukuran. Tetapkan persetujuan partisipan, minimisasi data pribadi, pembatasan akses, pengamanan berkas, retensi/pemusnahan, dan prosedur penanganan insiden. Izin dan persetujuan etik mengikuti risiko serta ketentuan institusi."
+      }
+    ]
+  },
+  {
+    "id": "s6",
+    "order": 6,
+    "phase": "C",
+    "title": "Penyiapan Data",
+    "short": "Menyiapkan Data",
+    "outcome": "Dataset terprofil dan bersih",
+    "description": "Memeriksa, membersihkan, dan mendokumentasikan data sebelum digunakan dalam analisis.",
+    "artifactType": "laporan",
+    "modules": [
+      "m8"
+    ],
+    "researchQuestion": "Bagaimana memastikan data yang dianalisis akurat, konsisten, aman, dan dapat ditelusuri proses pengolahannya?",
+    "keyDecisions": [
+      "Menetapkan sumber data, periode rujukan, unit, definisi variabel, dan mekanisme ekstraksi/pengumpulan.",
+      "Memeriksa duplikasi, cakupan, rentang nilai, konsistensi, pencilan, dan nilai hilang.",
+      "Menentukan aturan pembersihan dan penanganan data hilang berdasarkan alasan substantif.",
+      "Menyimpan data mentah, dokumentasi perubahan, dan perlindungan informasi sensitif."
+    ],
+    "qualityEvidence": [
+      "Profil dataset dan kamus data yang menjelaskan nama, definisi, tipe, serta nilai yang diizinkan.",
+      "Ringkasan kualitas data sebelum dan sesudah pembersihan.",
+      "Log transformasi/pembersihan yang dapat diulang dan penjelasan keputusan pada data bermasalah."
+    ],
+    "commonPitfalls": [
+      "Menghapus observasi ekstrem atau data hilang tanpa alasan dan catatan.",
+      "Menimpa data mentah sehingga proses pembersihan tidak dapat ditelusuri.",
+      "Mengabaikan perlindungan identitas dan akses terhadap data sensitif."
+    ],
+    "qualityGate": "Orang lain dapat memahami asal data, memeriksa kualitasnya, dan menelusuri apa yang diubah sebelum analisis.",
+    "workedExample": "Contoh ilustratif: setelah data terkumpul, peneliti menyusun kamus data untuk durasi tidur dan skor konsentrasi, memeriksa duplikasi, rentang nilai, pola data hilang, serta konsistensi periode rujukan. Aturan koreksi dan eksklusi ditetapkan serta dicatat; berkas mentah disimpan terpisah agar setiap perubahan dapat ditelusuri.",
+    "advancedGuidance": [
+      {
+        "title": "Bangun kamus data dan jejak audit",
+        "body": "Sebelum mengolah data, dokumentasikan nama variabel, label, definisi, tipe, satuan, kode kategori, rentang yang diperbolehkan, sumber, dan transformasi. Simpan salinan data mentah sebagai read-only. Setiap koreksi, penggabungan, recoding, eksklusi, dan pembuatan variabel turunan perlu memiliki alasan dan catatan yang dapat diulang."
+      },
+      {
+        "title": "Bedakan kesalahan, pencilan, dan nilai yang sah",
+        "body": "Nilai ekstrem tidak otomatis salah. Periksa kesesuaian dengan definisi, sumber, unit, dan konteks. Gunakan pemeriksaan rentang, pola, duplikasi, konsistensi lintas-variabel, serta visualisasi distribusi. Koreksi hanya jika ada bukti kesalahan; bila nilai sah tetapi berpengaruh besar, pertimbangkan analisis sensitivitas dan laporkan keputusan."
+      },
+      {
+        "title": "Pahami mekanisme data hilang",
+        "body": "Proporsi data hilang saja tidak menjelaskan mekanismenya. MCAR berarti kehilangan tidak terkait data teramati maupun tidak teramati; MAR terkait variabel yang teramati; MNAR terkait nilai yang hilang itu sendiri atau faktor yang tidak teramati. Strategi penanganan bergantung pada mekanisme dan desain. Jangan otomatis mengisi dengan rata-rata atau menghapus semua baris tanpa menilai potensi bias."
+      }
+    ]
+  },
+  {
+    "id": "s7",
+    "order": 7,
+    "phase": "C",
+    "title": "Analisis Data",
+    "short": "Menganalisis",
+    "outcome": "Rencana analisis dan hasil analisis",
+    "description": "Menyajikan data secara deskriptif dan memilih metode analisis dengan mempertimbangkan tujuan serta karakter data.",
+    "artifactType": "analysis_plan",
+    "modules": [
+      "m9",
+      "m10",
+      "m11"
+    ],
+    "researchQuestion": "Analisis apa yang benar-benar menjawab setiap pertanyaan dengan mempertimbangkan desain dan struktur data?",
+    "keyDecisions": [
+      "Menentukan estimand/parameter atau keluaran analisis yang ingin diperoleh.",
+      "Menghubungkan pertanyaan, variabel, skala, unit, kelompok, dan struktur pengamatan.",
+      "Memilih metode utama serta alternatif yang sesuai dengan desain dan karakter data.",
+      "Merencanakan pemeriksaan asumsi, diagnostik, ukuran efek, dan ketidakpastian."
+    ],
+    "qualityEvidence": [
+      "Matriks pertanyaan → variabel → estimand → metode → keluaran yang dilaporkan.",
+      "Justifikasi metode dan asumsi yang relevan, termasuk penanganan data berpasangan/berkelompok bila ada.",
+      "Rencana pemeriksaan diagnostik dan cara melaporkan estimasi, interval kepercayaan, serta ukuran efek."
+    ],
+    "commonPitfalls": [
+      "Memilih uji hanya berdasarkan skala variabel tanpa melihat desain dan struktur observasi.",
+      "Mengandalkan satu uji normalitas tanpa memeriksa grafik, residual, dan konteks analisis.",
+      "Menganggap korelasi atau regresi otomatis membuktikan hubungan sebab-akibat."
+    ],
+    "qualityGate": "Setiap pertanyaan mempunyai rencana analisis yang jelas, alasan pemilihan metode, asumsi relevan, dan keluaran yang akan dilaporkan.",
+    "workedExample": "Contoh ilustratif: jika tujuan utamanya mengukur hubungan dua variabel numerik, korelasi atau regresi dapat dipertimbangkan. Pilihan akhir bergantung pada bentuk hubungan, distribusi dan pencilan, independensi observasi, desain sampling, serta perancu yang relevan. Jika mahasiswa mengelompok dalam kelas, struktur kelompok perlu dipertimbangkan; koefisien tidak otomatis ditafsirkan sebagai efek kausal.",
+    "advancedGuidance": [
+      {
+        "title": "Gunakan matriks pertanyaan–estimand–metode",
+        "body": "Untuk setiap pertanyaan, tuliskan variabel, unit analisis, populasi, parameter/estimand, metode utama, asumsi, diagnostik, dan keluaran pelaporan. Pemilihan uji tidak cukup hanya berdasarkan skala variabel. Perhatikan independensi, pasangan/berulang, pengelompokan, desain sampling, bentuk hubungan, ukuran sampel, serta tujuan inferensi."
+      },
+      {
+        "title": "Periksa desain survei dan ketidakpastian estimasi",
+        "body": "Pada data survei kompleks, bobot, strata, dan klaster dapat memengaruhi estimasi serta standard error. Mengabaikan desain dapat menghasilkan ketidakpastian yang keliru. Pastikan bobot yang dipakai sesuai tujuan analisis dan dokumentasikan penyesuaian nonrespons/kalibrasi bila relevan. Untuk data sederhana, tetap jelaskan asumsi dan cara memperoleh standard error atau interval kepercayaan."
+      },
+      {
+        "title": "Laporkan lebih dari sekadar nilai-p",
+        "body": "Rencanakan pelaporan estimasi titik, interval kepercayaan, ukuran efek, jumlah observasi, dan nilai-p bila relevan. Nilai-p tidak mengukur besar atau pentingnya efek dan bukan probabilitas hipotesis nol benar. Periksa asumsi melalui diagnostik yang sesuai, bukan satu uji mekanis. Pertimbangkan analisis sensitivitas dan metode alternatif bila hasil bergantung pada asumsi tertentu."
+      }
+    ]
+  },
+  {
+    "id": "s8",
+    "order": 8,
+    "phase": "C",
+    "title": "Interpretasi Hasil",
+    "short": "Memaknai Hasil",
+    "outcome": "Draf hasil dan interpretasi",
+    "description": "Membaca hasil analisis dengan mempertimbangkan nilai-p, ukuran efek, selang kepercayaan, dan keterbatasan penelitian.",
+    "artifactType": "draft",
+    "modules": [
+      "m12",
+      "m13"
+    ],
+    "researchQuestion": "Apa arti estimasi yang diperoleh, seberapa pasti hasilnya, dan sejauh mana hasil dapat digeneralisasi?",
+    "keyDecisions": [
+      "Membedakan hasil numerik, interpretasi substantif, dan penjelasan yang masih berupa dugaan.",
+      "Memilih informasi pelaporan yang sesuai: estimasi, ukuran efek, interval kepercayaan, nilai-p, dan jumlah observasi.",
+      "Menafsirkan hasil yang tidak sesuai dugaan tanpa menyembunyikan atau memaksakan kesimpulan.",
+      "Menjelaskan keterbatasan desain, pengukuran, sampling, data hilang, dan faktor perancu."
+    ],
+    "qualityEvidence": [
+      "Tabel/grafik yang menjawab pertanyaan penelitian secara langsung.",
+      "Pelaporan estimasi beserta ukuran ketidakpastian dan ukuran efek yang relevan.",
+      "Interpretasi dalam konteks penelitian dan uraian batas klaim/keterbatasan."
+    ],
+    "commonPitfalls": [
+      "Mengartikan nilai-p sebagai probabilitas hipotesis nol benar.",
+      "Menyimpulkan tidak ada efek hanya karena hasil tidak signifikan.",
+      "Menggeneralisasi di luar populasi atau mengklaim kausalitas yang tidak didukung desain."
+    ],
+    "qualityGate": "Interpretasi menjawab pertanyaan, mempertimbangkan ketidakpastian, dan tidak melampaui kekuatan bukti serta desain penelitian.",
+    "workedExample": "Contoh ilustratif: hasil kelak sebaiknya dilaporkan dengan estimasi hubungan, interval kepercayaan, ukuran sampel, dan nilai-p bila relevan. Besar dan arah hubungan dijelaskan dalam konteks, bukan hanya diberi label signifikan/tidak signifikan. Jika interval masih lebar atau desain memiliki keterbatasan, ketidakpastian dan batas generalisasi harus dinyatakan.",
+    "advancedGuidance": [
+      {
+        "title": "Pisahkan hasil, interpretasi, dan penjelasan",
+        "body": "Hasil menyatakan apa yang dihitung atau diamati; interpretasi menjelaskan maknanya dalam konteks pertanyaan; penjelasan teoretis mengusulkan mengapa pola tersebut mungkin muncul. Tandai mana yang didukung langsung oleh analisis dan mana yang masih berupa dugaan. Hasil yang tidak sesuai hipotesis tetap harus dilaporkan secara jujur."
+      },
+      {
+        "title": "Tafsirkan besaran dan ketidakpastian bersama-sama",
+        "body": "Nilai-p kecil tidak otomatis menunjukkan efek besar atau penting secara praktis. Nilai-p besar juga tidak membuktikan tidak ada efek. Periksa estimasi, interval kepercayaan, skala pengukuran, relevansi substantif, dan presisi. Bedakan “tidak menemukan bukti yang cukup” dari “membuktikan tidak ada efek”."
+      },
+      {
+        "title": "Batasi generalisasi dan klaim",
+        "body": "Generalisasi ditentukan oleh populasi, kerangka dan mekanisme sampling, cakupan respons, konteks, serta waktu. Validitas internal dan eksternal perlu dipertimbangkan terpisah. Pada studi observasional, nyatakan kemungkinan perancu dan keterbatasan temporal; pada studi eksperimental, perhatikan kepatuhan, attrition, kontaminasi, dan keterterapan hasil di konteks lain."
+      }
+    ]
+  },
+  {
+    "id": "s9",
+    "order": 9,
+    "phase": "C",
+    "title": "Penyusunan Naskah",
+    "short": "Naskah Utuh",
+    "outcome": "Naskah dan jejak revisi",
+    "description": "Merangkai hasil setiap tahap menjadi naskah ilmiah yang konsisten dan mudah ditelusuri.",
+    "artifactType": "draft",
+    "modules": [
+      "m14"
+    ],
+    "researchQuestion": "Dapatkah pembaca menelusuri hubungan antara masalah, teori, metode, analisis, dan keputusan penelitian Anda?",
+    "keyDecisions": [
+      "Menentukan struktur proposal sesuai pedoman institusi dan kebutuhan penelitian.",
+      "Memastikan alur latar belakang, kajian pustaka, pertanyaan, desain, sampling, instrumen, dan analisis saling mendukung.",
+      "Mencantumkan sumber dan membedakan rencana yang belum dilakukan dari hasil yang sudah diperoleh.",
+      "Menentukan prioritas revisi berdasarkan bukti, konsistensi, etika, dan masukan pembimbing."
+    ],
+    "qualityEvidence": [
+      "Draf proposal dengan bagian utama yang terisi serta sumber pustaka yang dapat diverifikasi.",
+      "Pemeriksaan ulang hubungan pertanyaan–tujuan–variabel–metode–analisis.",
+      "Jadwal kerja dan daftar keputusan yang masih perlu dikonsultasikan.",
+      "Catatan revisi dan keterbatasan yang dinyatakan secara jujur."
+    ],
+    "commonPitfalls": [
+      "Menganggap draf otomatis sebagai proposal final tanpa mengikuti pedoman kampus.",
+      "Mencampur rencana penelitian dengan hasil empiris yang belum dikumpulkan.",
+      "Menyajikan referensi yang tidak pernah dibaca atau tidak dapat diverifikasi."
+    ],
+    "qualityGate": "Draf dapat dibaca sebagai satu argumen penelitian yang koheren, memiliki sumber yang dapat ditelusuri, dan jelas membedakan rencana dari hasil.",
+    "workedExample": "Contoh ilustratif: naskah akhir harus menunjukkan jejak yang konsisten dari celah penelitian → pertanyaan → desain → pengukuran → sampel → analisis. Pada tahap proposal, gunakan bentuk rencana (“akan dikumpulkan”, “akan dianalisis”), bukan menulis hasil seolah-olah penelitian sudah dilakukan. Semua referensi perlu benar-benar ada, relevan, dan dapat diverifikasi.",
+    "advancedGuidance": [
+      {
+        "title": "Susun proposal sebagai rantai argumen",
+        "body": "Naskah yang kuat bukan kumpulan bab yang berdiri sendiri. Latar belakang harus mengantar pada masalah; pertanyaan dan tujuan harus konsisten; teori memberi alasan hubungan; desain menjelaskan bukti yang dibutuhkan; sampling dan instrumen menjelaskan bagaimana bukti diperoleh; analisis menjawab pertanyaan. Periksa rantai ini sebelum memperhalus bahasa."
+      },
+      {
+        "title": "Bedakan rencana penelitian dari laporan hasil",
+        "body": "Proposal menjelaskan apa yang akan dilakukan, sedangkan laporan hasil menjelaskan apa yang benar-benar dilakukan dan ditemukan. Gunakan bentuk waktu yang konsisten, hindari menulis hasil yang belum ada, dan jangan mengarang nilai statistik atau referensi. Perubahan dari rencana perlu didokumentasikan dan dijelaskan dalam laporan akhir."
+      },
+      {
+        "title": "Pastikan keterlacakan dan kepatuhan pedoman",
+        "body": "Setiap klaim penting harus dapat ditelusuri ke data atau pustaka. Cocokkan sitasi dan daftar pustaka, periksa metadata sumber, jelaskan versi instrumen dan data, dan simpan catatan revisi. Format bab, gaya sitasi, batas halaman, dan persyaratan etik mengikuti pedoman kampus/lembaga; kerangka aplikasi adalah titik awal, bukan pengganti pedoman tersebut."
+      }
+    ]
+  }
+]

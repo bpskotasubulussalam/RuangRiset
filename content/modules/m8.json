@@ -1,0 +1,103 @@
+{
+  "id": "m8",
+  "stageId": "s6",
+  "order": 1,
+  "title": "Pengolahan Data: dari Data Mentah ke Data Bersih",
+  "estMinutes": 25,
+  "skills": [
+    "deskriptif"
+  ],
+  "steps": [
+    {
+      "kind": "hook",
+      "title": "Data mentah perlu diperiksa sebelum dianalisis",
+      "body": "Data yang baru dikumpulkan sering masih berisi nilai kosong, catatan ganda, perbedaan format, atau kesalahan input. Karena itu, data perlu diperiksa dan disiapkan sebelum analisis dilakukan.\n\nTahap penyiapan data bukan pekerjaan administratif semata. Keputusan tentang nilai yang tidak lengkap, pencilan, dan pengkodean dapat memengaruhi hasil analisis. Setiap keputusan perlu memiliki alasan yang jelas."
+    },
+    {
+      "kind": "concept",
+      "title": "Masalah yang sering ditemukan pada data",
+      "body": "- **Nilai hilang:** ada informasi yang tidak tercatat. Cari tahu apakah responden tidak menjawab, pertanyaan tidak berlaku, atau terjadi kesalahan input.\n- **Duplikat:** satu unit tercatat lebih dari sekali. Periksa identitas atau kunci pencatatan sebelum menghapus baris.\n- **Pencilan:** nilai yang jauh dari sebagian besar pengamatan. Periksa apakah nilai tersebut merupakan kesalahan atau kondisi nyata; jangan langsung menghapusnya.\n\nPerhatikan juga informasi pribadi, seperti NIK, nomor telepon, atau alamat surel. Hapus atau lindungi informasi tersebut bila tidak dibutuhkan dalam analisis, sesuai tujuan dan ketentuan pengelolaan data."
+    },
+    {
+      "kind": "concept",
+      "title": "Catat langkah pembersihan agar dapat diulang",
+      "body": "Pembersihan data sebaiknya dilakukan dengan langkah yang jelas dan dapat dijalankan kembali. Contohnya: menandai nilai kosong pada kolom tertentu, memeriksa baris duplikat, atau membuat variabel baru dengan rumus yang terdokumentasi.\n\nCatat apa yang dilakukan, alasan pemilihannya, dan dampaknya terhadap data. Jika jumlah baris berubah dari 120 menjadi 95, Anda perlu dapat menjelaskan penyebabnya. Olah & Analisis Data menyimpan langkah pengolahan sebagai resep yang dapat ditinjau dan dijalankan kembali."
+    },
+    {
+      "kind": "concept",
+      "title": "Membuat jejak audit pembersihan data",
+      "body": "Dua peneliti dapat memperoleh hasil berbeda dari data yang sama jika mereka menerapkan aturan pembersihan yang berbeda. Karena itu, simpan **jejak audit** yang mencatat tindakan, alasan, dan dampak setiap langkah.\n\n**Catatan untuk setiap langkah dapat memuat:**\n- **Tindakan:** misalnya, menandai nilai IPS yang kosong.\n- **Alasan:** mengapa tindakan itu diperlukan dan dasar memilih cara penanganannya.\n- **Dampak:** jumlah baris atau nilai yang berubah, dihapus, atau diisi.\n- **Urutan:** posisi langkah tersebut dalam proses pengolahan.\n\n**Urutan pemeriksaan yang disarankan:**\n1. **Periksa struktur data:** jumlah baris dan kolom, tipe data, nilai unik, duplikat, dan konsistensi kode.\n2. **Periksa nilai hilang:** termasuk kode khusus seperti 'N/A', tanda strip, atau angka tertentu yang dipakai sebagai penanda. Jangan mengisi nilai sebelum memahami pola dan penyebabnya.\n3. **Tinjau pencilan:** gunakan ringkasan statistik atau rentang antarkuartil (IQR) untuk menandai nilai yang perlu diperiksa. Pastikan apakah nilai tersebut salah atau memang mungkin terjadi.\n4. **Dokumentasikan perubahan variabel:** catat aturan pengkodean ulang dan rumus pembentukan variabel baru, termasuk pembalikan skor pada butir tertentu.\n5. **Pertahankan salinan data mentah:** lakukan pembersihan pada salinan kerja agar data asli tetap tersedia untuk pemeriksaan.\n\nGunakan catatan di Olah & Analisis Data sebagai jejak proses. Data yang dapat ditelusuri akan lebih mudah diperiksa daripada data yang tampak rapi tetapi riwayat perubahannya tidak diketahui.",
+      "keyTerms": [
+        {
+          "term": "Jejak audit",
+          "def": "Catatan tindakan pengolahan data, alasan, dan dampaknya agar proses dapat ditelusuri."
+        },
+        {
+          "term": "Rentang antarkuartil (IQR)",
+          "def": "Selisih kuartil ketiga dan kuartil pertama yang merangkum sebaran 50% data bagian tengah."
+        },
+        {
+          "term": "Membalik skor (reverse scoring)",
+          "def": "Mengubah arah nilai pada butir negatif agar skornya sejalan dengan butir lain sebelum digabungkan."
+        },
+        {
+          "term": "Data mentah",
+          "def": "Berkas asli hasil pengumpulan data yang tidak boleh langsung diubah."
+        }
+      ],
+      "sources": [
+        {
+          "author": "Field, A.",
+          "year": "2018",
+          "title": "Discovering Statistics Using IBM SPSS Statistics (5th ed.)",
+          "note": "Pemeriksaan data serta penanganan nilai hilang dan pencilan."
+        },
+        {
+          "author": "Pallant, J.",
+          "year": "2020",
+          "title": "SPSS Survival Manual (7th ed.)",
+          "note": "Langkah persiapan data yang praktis dan sistematis."
+        },
+        {
+          "author": "Wilkinson, L., & Task Force on Statistical Inference",
+          "year": "1999",
+          "title": "Statistical methods in psychology journals: Guidelines and explanations",
+          "note": "American Psychologist, 54(8), 594–604. Panduan penalaran statistik dan pelaporan hasil dalam jurnal psikologi.",
+          "url": "https://doi.org/10.1037/0003-066X.54.8.594"
+        },
+        {
+          "author": "Little, R. J. A., & Rubin, D. B.",
+          "year": "2019",
+          "title": "Statistical Analysis with Missing Data (3rd ed.)",
+          "note": "Wiley. Rujukan metodologis untuk pola dan mekanisme data hilang serta pilihan analisis/penanganannya; tingkat lanjut, digunakan sebagai rujukan pendalaman.",
+          "url": "https://doi.org/10.1002/9781119482260"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "title": "Sebelum dan Sesudah Pembersihan",
+      "body": "Data 'jam belajar vs nilai' terdiri atas 120 baris.\n\n- 3 baris duplikat → dihapus (tersisa 117).\n- 5 nilai kosong pada kolom 'jam_belajar' → pola dan proporsi kehilangan diperiksa terlebih dahulu. Nilai tidak otomatis diisi dengan median; cara penanganan ditetapkan berdasarkan alasan data hilang, tujuan analisis, dan dampaknya.\n- 1 nilai 'jam_belajar' sebesar 90 (tidak wajar per minggu) → diperiksa: kesalahan ketik dari 9.0 → dikoreksi.\n- Kolom 'nama_lengkap' → dianonimisasi karena tidak digunakan dalam analisis.\n\nHasilnya: 117 baris data kerja (setelah memeriksa tiga duplikat), aturan penanganan data hilang yang dijelaskan, serta laporan pembersihan yang jujur, terlacak, dan dapat diulang. Jumlah baris yang dianalisis dapat berubah sesuai keputusan penanganan data hilang yang dapat dipertanggungjawabkan."
+    },
+    {
+      "kind": "try",
+      "title": "Praktik Langsung",
+      "body": "Buka menu Olah & Analisis Data. Gunakan data contoh atau unggah berkas CSV Anda sendiri; data diproses **di perangkat Anda** dan tidak diunggah ke server.\n\nIkuti alur berikut: Unggah → Profil → Bersihkan → Jelajahi. Perhatikan peringatan PII, pilih langkah pembersihan dari katalog yang tersedia, lalu simpan laporannya ke Ruang Kerja."
+    },
+    {
+      "kind": "summary",
+      "title": "Inti materi",
+      "body": "**Data yang siap dianalisis bukan sekadar data yang terlihat rapi. Setiap perubahan harus memiliki alasan, terdokumentasi, dan dapat diperiksa kembali.**"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-m8-lab",
+      "type": "lab",
+      "title": "Olah Data: Alur Pembersihan Data",
+      "ref": "datalab",
+      "skill": "deskriptif",
+      "offlineOk": true
+    }
+  ]
+}

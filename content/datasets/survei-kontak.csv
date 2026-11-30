@@ -1,0 +1,25 @@
+responden_id,nama_lengkap,no_hp,email,kepuasan,rekomendasi
+R01,Andi Pratama,081234567890,andi.pratama@contoh.id,4,ya
+R02,Siti Rahmawati,082198765432,siti.rahma@contoh.id,5,ya
+R03,Budi Santoso,085712345678,budi.s@contoh.id,3,tidak
+R04,Dewi Lestari,081377788899,dewi.lestari@contoh.id,4,ya
+R05,Eko Wijaya,089655544433,eko.w@contoh.id,2,tidak
+R06,Fitri Handayani,081299988877,fitri.h@contoh.id,5,ya
+R07,Gilang Ramadhan,082133344455,gilang.r@contoh.id,3,ya
+R08,Hana Safitri,085766677788,hana.s@contoh.id,4,ya
+R09,Indra Kusuma,081355566677,,2,tidak
+R10,Joko Susilo,089644433322,joko.s@contoh.id,3,tidak
+R11,Kirana Putri,081288899900,kirana.p@contoh.id,5,ya
+R12,Lukman Hakim,082122233344,lukman.h@contoh.id,4,ya
+R13,Maya Anggraini,,maya.a@contoh.id,3,ya
+R14,Nanda Pratama,085711122233,nanda.p@contoh.id,2,tidak
+R15,Olivia Susanti,081399900011,olivia.s@contoh.id,5,ya
+R16,Pandu Wibowo,089677788899,pandu.w@contoh.id,4,ya
+R17,Qori Amalia,081266655544,qori.a@contoh.id,3,tidak
+R18,Rizky Firmansyah,082144455566,rizky.f@contoh.id,4,ya
+R19,Salsa Bilqis,085733322211,salsa.b@contoh.id,5,ya
+R20,Tegar Prakoso,081322211100,tegarp@contoh.id,2,tidak
+R21,Ulfa Mariana,089611100099,ulfa.m@contoh.id,3,ya
+R22,Vino Bastian,081200099988,vino.b@contoh.id,4,ya
+R23,Wulan Sari,082177766655,wulan.s@contoh.id,5,ya
+R24,Yoga Aditya,085788899900,yoga.a@contoh.id,3,tidak

@@ -1,0 +1,111 @@
+{
+  "id": "m11",
+  "stageId": "s7",
+  "order": 3,
+  "title": "Korelasi dan Regresi: Dua Variabel yang Bergerak Bersama",
+  "estMinutes": 26,
+  "skills": [
+    "korelasi",
+    "regresi"
+  ],
+  "steps": [
+    {
+      "kind": "hook",
+      "title": "Korelasi tidak selalu berarti sebab-akibat",
+      "body": "Penjualan es krim dan jumlah kasus tenggelam di pantai dapat meningkat pada waktu yang sama. Namun, penjualan es krim bukan penyebab orang tenggelam. Keduanya mungkin meningkat karena faktor lain, seperti cuaca yang lebih panas.\n\nContoh ini menunjukkan bahwa korelasi menggambarkan hubungan antarvariabel, bukan membuktikan bahwa satu variabel menyebabkan perubahan pada variabel lain. Faktor yang berkaitan dengan keduanya dapat menjadi variabel perancu."
+    },
+    {
+      "kind": "concept",
+      "title": "Membaca koefisien korelasi",
+      "body": "Koefisien korelasi Pearson (r) berada pada rentang −1 sampai +1.\n- **Tanda positif (+):** kedua variabel cenderung meningkat atau menurun bersama.\n- **Tanda negatif (−):** ketika satu variabel meningkat, variabel lain cenderung menurun.\n- **Nilai absolut:** semakin dekat ke 1, semakin kuat hubungan linear yang terlihat pada data.\n\nNilai 0 menunjukkan tidak ada hubungan linear, tetapi hubungan nonlinier masih mungkin ada. Kategori lemah, sedang, atau kuat hanyalah pedoman; interpretasinya perlu mempertimbangkan bidang kajian dan konteks data.\n\nKorelasi Pearson digunakan untuk hubungan linear antarvariabel numerik dan peka terhadap pencilan. Korelasi Spearman menggunakan peringkat dan dapat dipertimbangkan untuk data ordinal atau hubungan monoton yang tidak harus linear."
+    },
+    {
+      "kind": "concept",
+      "title": "Regresi Linear: Menafsirkan Garis Hubungan",
+      "body": "Pada regresi linear sederhana, hubungan antara x dan nilai prediksi y dituliskan sebagai **ŷ = a + b·x**.\n- **b (kemiringan garis):** perubahan nilai prediksi y untuk setiap kenaikan x sebesar satu satuan. Tafsirkan dalam satuan variabel dan dalam rentang data yang diamati.\n- **a (konstanta):** nilai prediksi y ketika x = 0. Nilai ini belum tentu memiliki makna praktis jika x = 0 berada di luar konteks data.\n- **R²:** proporsi keragaman nilai y dalam data yang dapat diterangkan oleh model. Jika R² = 0,64, model menerangkan 64% keragaman y; sisanya belum diterangkan oleh model. Bagian yang belum diterangkan tidak otomatis berasal dari satu faktor tertentu.\n\nDalam regresi kuadrat terkecil, garis dipilih dengan meminimalkan jumlah kuadrat residual. Residual adalah selisih antara nilai yang diamati dan nilai yang diprediksi model."
+    },
+    {
+      "kind": "concept",
+      "title": "Hal yang Perlu Diperiksa pada Korelasi dan Regresi",
+      "body": "Koefisien korelasi dan garis regresi mudah dihitung, tetapi hasilnya perlu diperiksa sebelum ditafsirkan. Beberapa hal berikut sering terlewat.\n\n**1. Pencilan dan titik berpengaruh.** Satu pengamatan yang tidak biasa dapat mengubah korelasi atau kemiringan garis secara berarti. Periksa diagram pencar dan telusuri pengamatan yang tampak jauh dari pola umum sebelum memutuskan apakah data tersebut salah atau memang bagian dari populasi.\n**2. Rentang data yang terbatas.** Jika variasi salah satu variabel dalam sampel sangat sempit, korelasi yang teramati dapat berbeda dari hubungan pada populasi yang lebih luas. Misalnya, hubungan nilai masuk dan IPK di perguruan tinggi yang selektif belum tentu sama dengan hubungan di seluruh calon mahasiswa.\n**3. Hubungan tidak linear.** Pola berbentuk U dapat menghasilkan korelasi Pearson mendekati nol, meskipun kedua variabel memiliki hubungan yang jelas. Periksa diagram pencar, jangan hanya membaca satu koefisien.\n**4. Ekstrapolasi.** Model yang dibentuk dari data usia 18–25 tahun belum tentu dapat digunakan untuk memprediksi usia 50 tahun. Prediksi di luar rentang pengamatan perlu kehati-hatian karena pola hubungan dapat berubah.\n\nSaat melaporkan regresi sederhana, sajikan persamaan model, tafsir kemiringan garis dalam satuan yang relevan, nilai R², dan pemeriksaan asumsi yang sesuai. Periksa antara lain linearitas, pola residual, serta kesamaan varians residual. Normalitas residual terutama berkaitan dengan keabsahan inferensi pada model tertentu, bukan syarat agar garis regresi dapat dihitung.\n\nKorelasi yang tinggi sekalipun tidak dengan sendirinya membuktikan sebab-akibat. Periksa kemungkinan variabel perancu, arah hubungan yang terbalik, serta rancangan penelitian sebelum membuat kesimpulan.",
+      "keyTerms": [
+        {
+          "term": "Titik berpengaruh (leverage point)",
+          "def": "Pengamatan dengan nilai prediktor yang tidak biasa dan berpotensi memberi pengaruh besar pada garis regresi."
+        },
+        {
+          "term": "Rentang data terbatas",
+          "def": "Terpotongnya keragaman salah satu variabel sehingga korelasi tampak lebih kecil dari sebenarnya."
+        },
+        {
+          "term": "Ekstrapolasi",
+          "def": "Prediksi di luar rentang data yang melatih model; hasilnya tidak dapat dijamin."
+        },
+        {
+          "term": "Residual",
+          "def": "Selisih antara nilai yang diamati dan nilai yang diprediksi oleh model."
+        }
+      ],
+      "sources": [
+        {
+          "author": "Field, A.",
+          "year": "2018",
+          "title": "Discovering Statistics Using IBM SPSS (5th ed.)",
+          "note": "Visualisasi dan jebakan interpretasi korelasi-regresi."
+        },
+        {
+          "author": "Cohen, J., Cohen, P., West, S. G., & Aiken, L. S.",
+          "year": "2003",
+          "title": "Applied Multiple Regression/Correlation Analysis for the Behavioral Sciences (3rd ed.)",
+          "note": "Rujukan standar asumsi dan pelaporan regresi.",
+          "url": "https://www.routledge.com/Applied-Multiple-RegressionCorrelation-Analysis-for-the-Behavioral-Sc/Aiken-Cohen-Cohen-West/p/book/9780805822236"
+        },
+        {
+          "author": "Tabachnick, B. G., & Fidell, L. S.",
+          "year": "2019",
+          "title": "Using Multivariate Statistics (7th ed.)",
+          "note": "Checklist asumsi dan diagnostik regresi berganda."
+        },
+        {
+          "author": "NIST/SEMATECH",
+          "title": "e-Handbook of Statistical Methods: Are the Model Residuals Well-Behaved?",
+          "note": "Rujukan terbuka untuk memahami residual dan mengapa pemeriksaan diagnostik merupakan bagian penting pemodelan.",
+          "url": "https://www.itl.nist.gov/div898/handbook/pri/section2/pri24.htm"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "title": "Menyimpulkan Hasil Secara Jujur",
+      "body": "Sebuah studi mengenai jam belajar dan nilai menghasilkan r = 0,6, b = 2,5, dan R² = 0,36.\n\nPerumusan yang jujur: 'Terdapat hubungan positif yang sedang. Setiap tambahan 1 jam belajar berkaitan dengan kenaikan nilai sekitar 2,5 poin. Jam belajar menjelaskan 36% variasi nilai; sisanya dipengaruhi faktor lain. Desain penelitian ini observasional, sehingga hubungan sebab-akibat tidak dapat disimpulkan.'\n\nPerumusan yang tidak jujur: 'Belajar menyebabkan nilai naik 2,5 poin per jam.' Kata 'menyebabkan' tidak dapat digunakan tanpa desain eksperimen."
+    },
+    {
+      "kind": "try",
+      "title": "Latihan pada Simulasi Statistik",
+      "body": "Buka Simulasi Statistik → Estimasi Korelasi. Amati diagram pencar, perkirakan nilai r, lalu bandingkan perkiraan Anda dengan hasil perhitungan. Gunakan mode bebas untuk menggeser titik data dan melihat perubahan koefisien korelasi.\n\nSelanjutnya, buka Simulasi Statistik → Regresi Interaktif. Ubah posisi titik data dan amati perubahan garis regresi. Aktifkan tampilan residual untuk melihat selisih antara nilai pengamatan dan nilai prediksi. Sebelum mengubah titik, perkirakan lebih dahulu arah perubahan kemiringan garis."
+    },
+    {
+      "kind": "summary",
+      "title": "Inti materi",
+      "body": "**Korelasi menggambarkan arah dan kekuatan hubungan, bukan bukti sebab-akibat. Regresi digunakan untuk memodelkan hubungan dan membuat prediksi sesuai asumsi model.**"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-m11-sim-corr",
+      "type": "sim",
+      "title": "Simulasi Statistik: Estimasi Korelasi",
+      "ref": "correlation-guess",
+      "skill": "korelasi",
+      "offlineOk": true
+    },
+    {
+      "id": "a-m11-sim-reg",
+      "type": "sim",
+      "title": "Simulasi Statistik: Regresi Interaktif",
+      "ref": "regression-play",
+      "skill": "regresi",
+      "offlineOk": true
+    }
+  ]
+}

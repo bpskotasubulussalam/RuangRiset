@@ -1,0 +1,97 @@
+{
+  "id": "m5",
+  "stageId": "s4",
+  "order": 2,
+  "title": "Variabel dan Skala Pengukuran: Semua Harus Terukur",
+  "estMinutes": 25,
+  "skills": [
+    "variabel"
+  ],
+  "steps": [
+    {
+      "kind": "hook",
+      "title": "Variabel perlu didefinisikan agar dapat diukur",
+      "body": "Saat pembimbing bertanya, 'Bagaimana Anda mengukur motivasi?', jawaban seperti 'melihat seberapa bersemangat seseorang' masih terlalu umum. Anda perlu menjelaskan indikator dan cara pengukurannya.\n\nItulah fungsi **definisi operasional**: menjelaskan bagaimana konsep diterjemahkan menjadi ukuran yang dapat diamati. Contohnya, motivasi belajar diukur menggunakan skor dari kuesioner yang terdiri atas sejumlah butir dengan skala jawaban 1–5. Jumlah butir, cara penskoran, dan dasar penggunaan instrumen perlu dijelaskan."
+    },
+    {
+      "kind": "concept",
+      "title": "Mengenali peran variabel",
+      "body": "- **Variabel bebas (X):** variabel yang digunakan sebagai prediktor atau pembeda kelompok.\n- **Variabel terikat (Y):** variabel hasil yang diamati atau dijelaskan.\n- **Variabel kontrol atau perancu:** variabel lain yang perlu diperhitungkan karena dapat berkaitan dengan X maupun Y.\n\nContoh: penelitian mengkaji hubungan durasi tidur (X) dengan konsentrasi (Y). Konsumsi kafein dapat dicatat sebagai faktor lain yang mungkin berkaitan dengan keduanya."
+    },
+    {
+      "kind": "concept",
+      "title": "Memahami empat skala pengukuran",
+      "body": "Empat skala pengukuran sering diringkas dengan istilah **NOIR**.\n\n- **Nominal:** kategori tanpa urutan, misalnya program studi atau jenis layanan.\n- **Ordinal:** kategori yang memiliki urutan, tetapi jarak antarkategori belum tentu sama, misalnya tingkat kepuasan atau peringkat.\n- **Interval:** jarak antarnilai sama, tetapi tidak memiliki titik nol mutlak, misalnya suhu dalam °C.\n- **Rasio:** jarak antarnilai sama dan memiliki titik nol mutlak, misalnya durasi tidur, berat badan, atau jumlah kunjungan.\n\nSkala pengukuran membantu menentukan cara menyajikan dan menganalisis data. Namun, pemilihan metode tidak cukup hanya melihat skala: tujuan penelitian, bentuk distribusi, struktur kelompok, dan asumsi uji juga perlu diperiksa."
+    },
+    {
+      "kind": "concept",
+      "title": "Mengubah Konstruk Menjadi Variabel yang Terukur",
+      "body": "Konsep seperti kepuasan, motivasi, atau literasi digital tidak dapat diamati secara langsung. Peneliti perlu menentukan indikator yang dapat diukur. Proses ini disebut **operasionalisasi**. Keputusan pada tahap ini akan memengaruhi cara data dikumpulkan dan dianalisis.\n\n**Contoh operasionalisasi motivasi belajar.**\n- Definisi konseptual: dorongan yang membuat mahasiswa tekun belajar dan mengulang materi.\n- Indikator 1: frekuensi membuka materi kuliah di luar jadwal.\n- Indikator 2: skor dari beberapa butir pernyataan tentang ketekunan belajar.\n- Indikator 3 (opsional/proksi): jumlah SKS yang diambil dalam satu semester. Jumlah SKS bukan ukuran langsung motivasi; jika digunakan, jelaskan alasan teoritisnya dan pertimbangkan faktor lain yang memengaruhi beban studi.\n\n**Bagaimana memperlakukan skor skala Likert?** Satu butir Likert bersifat ordinal: jawabannya berurutan, tetapi jarak antara dua pilihan belum tentu sama. Skor gabungan dari beberapa butir kadang dianalisis sebagai data numerik, tetapi keputusan itu perlu didukung oleh rancangan skala, kesesuaian butir dengan konstruk, cara pembentukan skor, serta karakter data. Uji nonparametrik bukan pilihan otomatis hanya karena data berasal dari skala Likert; demikian pula uji parametrik tidak otomatis tepat untuk setiap skor gabungan.\n\nSebelum menetapkan cara analisis, periksa tiga hal berikut.\n1. Apakah indikator benar-benar mewakili konsep yang ingin diukur?\n2. Apakah petunjuk pengukuran cukup jelas agar orang lain dapat menerapkannya dengan cara yang sama?\n3. Apakah cara membentuk skor dan menafsirkan nilainya sudah dijelaskan?\n\nTuliskan keputusan tersebut dalam definisi operasional. Dengan begitu, pembaca dapat memahami dari mana angka diperoleh dan apa maknanya.",
+      "keyTerms": [
+        {
+          "term": "Konstruk",
+          "def": "Konsep abstrak yang ingin diukur, misalnya kepuasan atau motivasi."
+        },
+        {
+          "term": "Indikator",
+          "def": "Gejala nyata dari konstruk yang dapat diamati dan diberi angka."
+        },
+        {
+          "term": "Skor gabungan",
+          "def": "Skor yang dibentuk dari beberapa butir atau indikator untuk mewakili suatu konstruk."
+        },
+        {
+          "term": "NOIR",
+          "def": "Singkatan dari nominal, ordinal, interval, dan rasio; membantu mengenali sifat data, tetapi tidak menentukan uji statistik sendirian."
+        }
+      ],
+      "sources": [
+        {
+          "author": "Neuman, W. L.",
+          "year": "2014",
+          "title": "Social Research Methods (7th ed.)",
+          "note": "Alur dari konsep ke pengukuran, operasionalisasi, dan skala."
+        },
+        {
+          "author": "Azwar, S.",
+          "year": "2015",
+          "title": "Penyusunan Skala Psikologi (Edisi 2)",
+          "note": "Penyusunan indikator dan penskoran skala psikologi."
+        },
+        {
+          "author": "Jamieson, S.",
+          "year": "2004",
+          "title": "Likert scales: how to (ab)use them",
+          "note": "Medical Education, 38(12), 1217–1218. Artikel ringkas tentang kehati-hatian dalam memperlakukan skala Likert.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15566531/"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "title": "Salah skala, salah analisis",
+      "body": "Data: kelompok perlakuan (A/B, nominal) dan tingkat kepuasan (ordinal).\n\n- **Membandingkan distribusi tingkat kepuasan pada dua kelompok independen:** uji Mann–Whitney dapat dipertimbangkan untuk data ordinal. Namun, uji ini tidak otomatis merupakan uji perbedaan median. Interpretasi sebagai pergeseran lokasi/median memerlukan bentuk distribusi antarkelompok yang relatif sebanding. Bila bentuk distribusinya berbeda, hasil dapat mencerminkan perbedaan distribusi secara lebih umum.\n- **Menilai hubungan jurusan (nominal) dengan IPK (numerik):** korelasi Pearson tidak tepat karena kode jurusan bukan angka kuantitatif. ANOVA satu arah dapat dipertimbangkan untuk membandingkan rerata IPK antarkelompok bila rancangan dan asumsi relevannya terpenuhi; alternatif seperti Welch ANOVA atau metode lain mungkin lebih sesuai.\n\nUji statistik tidak dipilih hanya dari nama skala. Perhatikan tujuan analisis, struktur kelompok, cara pengambilan data, bentuk distribusi, dan asumsi masing-masing metode."
+    },
+    {
+      "kind": "try",
+      "title": "Peta variabel Anda",
+      "body": "Untuk setiap pertanyaan, daftarlah variabelnya: nama, peran (X/Y/kontrol), definisi operasional, skala, dan jumlah kelompok (untuk variabel kategorik).\n\nMasukkan ke Ruang Kerja, lalu buka Cek Hubungan Antarbagian untuk melihat hubungannya dengan pertanyaan dan metode. Pemeriksaan 'skala sesuai metode' menjaga rancangan Anda tetap konsisten."
+    },
+    {
+      "kind": "summary",
+      "title": "Inti materi",
+      "body": "**Definisi operasional menjelaskan apa yang diukur dan bagaimana mengukurnya. Skala pengukuran membantu menentukan cara menyajikan serta menganalisis variabel.**"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-m5-deliverable",
+      "type": "deliverable",
+      "title": "Artefak: peta variabel",
+      "ref": "variabel",
+      "skill": "variabel",
+      "prompt": "Daftarlah variabel penelitian Anda: nama, peran (X/Y/kontrol), definisi operasional, skala, dan jumlah kelompok bila termasuk variabel kategorik.",
+      "offlineOk": true
+    }
+  ]
+}

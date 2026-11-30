@@ -1,0 +1,106 @@
+{
+  "id": "m12",
+  "stageId": "s8",
+  "order": 1,
+  "title": "Nilai p, Selang Kepercayaan, dan Ukuran Efek",
+  "estMinutes": 28,
+  "skills": [
+    "ujihipotesis",
+    "interpretasi"
+  ],
+  "steps": [
+    {
+      "kind": "hook",
+      "title": "Nilai-p Bukan Penentu Tunggal",
+      "body": "Nilai p = 0,04 bukan berarti hipotesis penelitian memiliki peluang 96% untuk benar. Nilai p = 0,20 juga tidak berarti penelitian gagal.\n\nNilai-p menjawab pertanyaan yang lebih terbatas: **seberapa mungkin kita memperoleh statistik uji yang sama ekstremnya atau lebih ekstrem daripada hasil pengamatan, jika H0 benar dan asumsi model terpenuhi?** Nilai ini membantu menilai kesesuaian data dengan H0, tetapi tidak mengukur peluang H0 benar dan tidak menunjukkan besar atau pentingnya suatu efek."
+    },
+    {
+      "kind": "concept",
+      "title": "Memahami H0, H1, dan Nilai-p",
+      "body": "Pengujian hipotesis dimulai dengan menetapkan dua rumusan. **H0 (hipotesis nol)** menyatakan nilai acuan tertentu, misalnya tidak ada perbedaan atau hubungan. **H1 (hipotesis alternatif)** menyatakan pola yang ingin diuji, misalnya terdapat perbedaan atau hubungan. Rumusan tepatnya mengikuti pertanyaan dan metode penelitian.\n\n1. Tentukan H0, H1, dan taraf signifikansi (α) sebelum menilai hasil.\n2. Hitung statistik uji berdasarkan data dan metode yang dipilih.\n3. Hitung nilai-p, yaitu peluang memperoleh statistik uji yang sama ekstremnya atau lebih ekstrem jika H0 benar, dengan asumsi metode terpenuhi.\n4. Jika p lebih kecil daripada α, hasil disebut signifikan secara statistik dan H0 ditolak dalam kerangka pengujian tersebut. Ini bukan bukti mutlak bahwa H1 benar.\n5. Jika p sama dengan atau lebih besar daripada α, H0 gagal ditolak. Hasil ini tidak membuktikan bahwa H0 benar; data mungkin belum cukup informatif untuk membedakan kedua kemungkinan.\n\nNilai-p bukan peluang bahwa H0 benar setelah melihat data. Nilai-p juga bukan ukuran besar efek atau ukuran mutu penelitian."
+    },
+    {
+      "kind": "concept",
+      "title": "Selang Kepercayaan dan Ukuran Efek",
+      "body": "- **Selang kepercayaan 95%:** prosedur yang digunakan untuk membentuk selang dirancang agar, dalam pengambilan sampel berulang dengan kondisi yang sebanding, sekitar 95% selang yang dihasilkan mencakup parameter populasi. Untuk satu sampel tertentu, parameter tersebut tetap atau tidak diketahui; bukan berarti peluang parameter berada di dalam selang yang sudah dihitung adalah 95%.\n- **Ukuran efek:** menyatakan besarnya perbedaan atau hubungan dengan ukuran yang sesuai, misalnya Cohen's d, koefisien korelasi r, atau η². Pilih ukuran efek yang cocok dengan pertanyaan dan metode analisis.\n\nUntuk estimasi selisih, selang kepercayaan 95% yang tidak mencakup nol sejalan dengan hasil uji dua sisi pada α = 0,05 apabila keduanya menggunakan model dan asumsi yang sama. Hubungan ini tidak boleh dilepaskan dari metode yang digunakan.\n\nHasil yang signifikan secara statistik belum tentu penting secara praktis. Efek yang kecil dapat menghasilkan nilai-p kecil pada sampel besar. Sebaliknya, estimasi yang cukup besar dapat memiliki ketidakpastian tinggi pada sampel kecil. Karena itu, laporkan ukuran efek dan selang kepercayaannya bersama nilai-p, lalu jelaskan maknanya dalam konteks penelitian."
+    },
+    {
+      "kind": "concept",
+      "title": "Menyajikan Nilai-p, Ukuran Efek, dan Selang Kepercayaan",
+      "body": "Nilai-p, ukuran efek, dan selang kepercayaan menjawab pertanyaan yang berbeda. Ketiganya saling melengkapi, bukan saling menggantikan.\n\n**1. Nilai-p menunjukkan kesesuaian data dengan H0.** Contoh: p = 0,032 berarti, dengan mengandaikan H0 benar dan asumsi uji terpenuhi, peluang memperoleh statistik uji yang sama ekstremnya atau lebih ekstrem adalah 3,2%. Angka ini bukan peluang H0 benar.\n\n**2. Ukuran efek membantu menilai besarnya temuan.** Cohen's d sering digunakan untuk perbedaan rerata, r untuk hubungan, dan R² untuk proporsi keragaman yang diterangkan model. Pedoman seperti d = 0,2; 0,5; dan 0,8 atau r = 0,1; 0,3; dan 0,5 kadang dipakai sebagai acuan kasar. Batas tersebut bukan aturan universal: makna praktis bergantung pada bidang, skala pengukuran, dan konsekuensi temuan.\n\n**3. Selang kepercayaan memperlihatkan ketidakpastian estimasi.** Misalnya, perbedaan rerata diperkirakan 2,1 poin dengan selang kepercayaan 95% antara 0,3 dan 3,9. Selang yang lebar menunjukkan estimasi yang kurang presisi. Pelaporan ini memberi lebih banyak informasi daripada hanya menyebut p < 0,05.\n\n**Saat menulis hasil:** laporkan nilai-p secara konsisten, misalnya p = 0,032 atau p < 0,001; sebutkan taraf signifikansi yang digunakan; dan sertakan ukuran efek serta selang kepercayaan bila tersedia. Hindari istilah 'hampir signifikan' untuk hasil yang tidak melewati batas α. Nyatakan hasilnya apa adanya, lalu bahas ketidakpastian dan keterbatasan penelitian.\n\nUkuran sampel sebaiknya direncanakan sebelum data dikumpulkan. Analisis daya (power analysis) dapat digunakan untuk memperkirakan peluang mendeteksi efek tertentu, dengan mempertimbangkan ukuran efek yang ditargetkan, α, desain, dan metode uji. Daya 80% sering digunakan sebagai sasaran perencanaan, tetapi bukan ketentuan yang otomatis cocok untuk semua penelitian.",
+      "keyTerms": [
+        {
+          "term": "Ukuran efek (effect size)",
+          "def": "Ukuran yang menggambarkan besarnya perbedaan atau hubungan; pilih sesuai metode dan konteks penelitian."
+        },
+        {
+          "term": "Selang kepercayaan (confidence interval)",
+          "def": "Rentang yang dihasilkan prosedur estimasi; dalam pengambilan sampel berulang, sekitar 95% selang kepercayaan 95% akan mencakup parameter sebenarnya."
+        },
+        {
+          "term": "Kesalahan tipe M dan tipe S",
+          "def": "Tipe M berkaitan dengan estimasi besar efek yang berlebihan; tipe S berkaitan dengan kesalahan arah efek."
+        },
+        {
+          "term": "Daya uji (statistical power)",
+          "def": "Peluang menolak H0 ketika suatu alternatif tertentu benar, dengan asumsi desain dan model yang ditetapkan. Sering direncanakan sekitar 80%, tetapi targetnya bergantung pada konteks."
+        }
+      ],
+      "sources": [
+        {
+          "author": "Wasserstein, R. L., & Lazar, A.",
+          "year": "2016",
+          "title": "The ASA's Statement on p-Values: Context, Process, and Purpose",
+          "note": "The American Statistician, 70(2), 129–133. Menekankan bahwa nilai-p tidak boleh menggantikan penalaran ilmiah dan konteks penelitian.",
+          "url": "https://doi.org/10.1080/00031305.2016.1154108"
+        },
+        {
+          "author": "Cohen, J.",
+          "year": "1988",
+          "title": "Statistical Power Analysis for the Behavioral Sciences (2nd ed.)",
+          "note": "Ambang klasik kecil–sedang–besar untuk d, r, f²."
+        },
+        {
+          "author": "Greenland, S., Senn, S. J., Rothman, K. J., Carlin, J. B., Poole, C., Goodman, S. N., & Altman, D. G.",
+          "year": "2016",
+          "title": "Statistical tests, P values, confidence intervals, and power: A guide to misinterpretations",
+          "note": "European Journal of Epidemiology, 31, 337–350. Ulasan 25 kekeliruan umum dalam menafsirkan uji statistik, nilai-p, selang kepercayaan, dan power.",
+          "url": "https://doi.org/10.1007/s10654-016-0149-3"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "title": "Dua Studi dengan Kesimpulan Berbeda",
+      "body": "Perhatikan dua contoh berikut. Angka digunakan untuk ilustrasi; hasil aktual juga dipengaruhi desain penelitian, ragam data, dan metode uji.\n\n**Studi A:** sampel sangat besar menghasilkan nilai-p kecil, tetapi ukuran efeknya amat kecil. Temuan tersebut signifikan secara statistik, namun belum tentu membawa perubahan yang berarti dalam praktik.\n\n**Studi B:** sampel lebih kecil menghasilkan estimasi efek yang cukup besar, tetapi nilai-p belum melewati α = 0,05 dan selang kepercayaannya lebar. Hasil seperti ini belum memberikan bukti yang cukup kuat, tetapi bukan alasan untuk menyebut penelitian gagal. Ketidakpastian estimasi perlu dijelaskan.\n\nMembaca nilai-p saja dapat mengaburkan perbedaan kedua situasi. Perhatikan juga besarnya efek, selang kepercayaan, desain, dan konteks penelitian."
+    },
+    {
+      "kind": "try",
+      "title": "Amati Sendiri di Simulasi Statistik",
+      "body": "Buka Simulasi Statistik → Lab p-value. Ubah nilai statistik uji, taraf signifikansi α, dan pilihan uji satu atau dua arah. Sebelum menjalankan simulasi, perkirakan bagaimana nilai-p akan berubah.\n\nSelanjutnya, buka Simulasi Statistik → Selang Kepercayaan. Ambil 20 sampel dan amati berapa selang kepercayaan yang mencakup nilai μ. Jika prosedur diulang, proporsi selang yang mencakup μ akan mendekati tingkat kepercayaan yang ditetapkan—tetapi pada 20 pengulangan, jumlahnya tidak harus tepat 19."
+    },
+    {
+      "kind": "summary",
+      "title": "Inti materi",
+      "body": "**Nilai-p menilai hasil terhadap H0, ukuran efek menunjukkan besarnya temuan, dan selang kepercayaan memperlihatkan ketidakpastian estimasi. Tafsirkan ketiganya bersama desain serta konteks penelitian.**"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-m12-sim-p",
+      "type": "sim",
+      "title": "Simulasi Statistik: Lab p-value",
+      "ref": "pvalue-lab",
+      "skill": "ujihipotesis",
+      "offlineOk": true
+    },
+    {
+      "id": "a-m12-sim-ci",
+      "type": "sim",
+      "title": "Simulasi Statistik: Selang Kepercayaan",
+      "ref": "ci-capture",
+      "skill": "ujihipotesis",
+      "offlineOk": true
+    }
+  ]
+}

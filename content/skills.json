@@ -1,0 +1,16 @@
+[
+  { "id": "kesiapan", "name": "Kesiapan Riset", "group": "Fondasi" },
+  { "id": "topik", "name": "Topik & Masalah", "group": "Fondasi" },
+  { "id": "pertanyaan", "name": "Pertanyaan & Tujuan", "group": "Rancang" },
+  { "id": "hipotesis", "name": "Hipotesis", "group": "Rancang" },
+  { "id": "desain", "name": "Desain Penelitian", "group": "Rancang" },
+  { "id": "variabel", "name": "Variabel & Skala", "group": "Rancang" },
+  { "id": "sampling", "name": "Populasi & Sampel", "group": "Rancang" },
+  { "id": "instrumen", "name": "Instrumen & Etika", "group": "Rancang" },
+  { "id": "deskriptif", "name": "Statistik Deskriptif", "group": "Statistik" },
+  { "id": "distribusi", "name": "Distribusi & Normal", "group": "Statistik" },
+  { "id": "korelasi", "name": "Korelasi", "group": "Statistik" },
+  { "id": "regresi", "name": "Regresi", "group": "Statistik" },
+  { "id": "ujihipotesis", "name": "Uji Hipotesis & p-value", "group": "Statistik" },
+  { "id": "interpretasi", "name": "Interpretasi & Penulisan", "group": "Eksekusi" }
+]

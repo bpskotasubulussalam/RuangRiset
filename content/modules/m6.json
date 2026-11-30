@@ -1,0 +1,118 @@
+{
+  "id": "m6",
+  "stageId": "s5",
+  "order": 1,
+  "title": "Populasi dan Sampel: Dasar Pemilihan Responden",
+  "estMinutes": 35,
+  "skills": [
+    "sampling",
+    "distribusi"
+  ],
+  "steps": [
+    {
+      "kind": "hook",
+      "title": "Menilai Keseluruhan dari Sebagian Kecil",
+      "body": "Untuk menilai mutu suatu hidangan, Anda tidak perlu menghabiskan seluruh panci. **Cukup satu sendok — dengan syarat hidangan tersebut diaduk hingga merata.**\n\nPrinsip yang sama berlaku pada pengambilan sampel: sebagian kecil data bisa mewakili keseluruhan, selama cara pemilihannya adil dan acak. Kalau sampel hanya diambil dari bagian permukaan, hasil pengukurannya cenderung bias."
+    },
+    {
+      "kind": "concept",
+      "title": "Populasi, sampel, dan keterwakilan",
+      "body": "- **Populasi:** seluruh unit yang menjadi sasaran penelitian, misalnya mahasiswa semester 3 di sebuah perguruan tinggi.\n- **Sampel:** sebagian unit populasi yang benar-benar diamati.\n- **Sampling probabilitas:** pemilihan sampel menggunakan mekanisme acak yang diketahui peluang pemilihannya.\n- **Bias pemilihan sampel:** terjadi ketika cara memilih responden membuat kelompok tertentu lebih mungkin terpilih atau kelompok lain tidak terjangkau.\n\nJumlah sampel penting, tetapi tidak otomatis menjamin keterwakilan. Sampel besar yang hanya diambil dari teman dekat tetap berisiko bias. Perhatikan kerangka sampel, mekanisme pemilihan, nonrespons, dan cakupan populasi sebelum melakukan generalisasi."
+    },
+    {
+      "kind": "concept",
+      "title": "Teknik sampling probabilitas: peluang terpilih harus diketahui",
+      "body": "Pada sampling probabilitas, unit dipilih menggunakan mekanisme acak yang ditetapkan. Teknik yang berbeda menghasilkan struktur sampel dan kebutuhan analisis yang berbeda.\n\n- **Acak sederhana:** unit dipilih langsung dari kerangka sampel; sesuai bila daftar unit tersedia dan setiap unit memiliki peluang terpilih yang diketahui.\n- **Sistematis:** pilih titik awal secara acak, lalu ambil setiap unit ke-k. Periksa apakah urutan kerangka memiliki pola periodik yang dapat mengganggu hasil.\n- **Berstrata:** bagi populasi ke dalam strata yang relevan, lalu pilih sampel dari setiap strata. Teknik ini dapat menjamin keterwakilan kelompok penting dan meningkatkan presisi bila strata dibentuk dengan baik.\n- **Klaster:** pilih kelompok alami terlebih dahulu, kemudian mengamati seluruh atau sebagian unit di dalam klaster. Teknik ini dapat menghemat biaya, tetapi unit dalam klaster sering mirip sehingga varians estimasi perlu memperhitungkan efek desain.\n- **Bertahap (multistage):** pemilihan berlangsung pada beberapa tingkat, misalnya memilih kecamatan, lalu desa, lalu rumah tangga. Peluang pemilihan pada setiap tahap perlu terdokumentasi.\n\nPada desain kompleks, peluang pemilihan yang berbeda dapat membutuhkan bobot sampel. Perhitungan standard error, selang kepercayaan, dan uji statistik juga perlu memperhitungkan strata, klaster, serta bobot yang digunakan. Jangan menganalisis sampel kompleks seolah-olah merupakan sampel acak sederhana."
+    },
+    {
+      "kind": "concept",
+      "title": "Teknik nonprobabilitas: berguna, tetapi generalisasi harus dibatasi",
+      "body": "Dalam sampling nonprobabilitas, peluang setiap unit untuk terpilih tidak diketahui. Teknik ini dapat berguna ketika kerangka sampel tidak tersedia, populasi sulit dijangkau, atau penelitian bertujuan eksploratif. Namun, hasilnya tidak otomatis mewakili populasi sasaran.\n\n- **Kemudahan (convenience):** memilih unit yang mudah dijangkau. Risiko bias seleksinya tinggi bila akses berkaitan dengan karakteristik yang diteliti.\n- **Purposif:** memilih unit berdasarkan kriteria atau pengalaman yang relevan dengan tujuan penelitian.\n- **Kuota:** menetapkan jumlah unit pada kategori tertentu tanpa pemilihan acak di dalam kategori.\n- **Bola salju (snowball):** partisipan awal membantu menghubungkan peneliti dengan partisipan lain; jaringan yang terbentuk dapat membatasi keragaman.\n- **Berurutan (consecutive):** mengambil semua unit yang memenuhi kriteria selama periode tertentu sampai target tercapai; tetap perlu memeriksa seleksi berdasarkan waktu dan akses.\n\nHindari menyatakan margin of error berbasis desain atau keterwakilan probabilistik bila peluang pemilihan tidak diketahui. Generalisasi perlu didasarkan pada asumsi yang dijelaskan, strategi rekrutmen, karakter sampel, serta keterbatasannya. Sampel nonprobabilitas yang besar tetap dapat bias."
+    },
+    {
+      "kind": "example",
+      "title": "Contoh: berstrata bukan berarti berklaster",
+      "body": "Sebuah universitas memiliki mahasiswa dari empat fakultas dengan jumlah yang berbeda.\n\n- **Sampling berstrata:** fakultas dipakai sebagai strata, lalu mahasiswa dipilih secara acak dari setiap fakultas. Tujuannya memastikan setiap fakultas terwakili; alokasi dapat proporsional atau tidak proporsional, dengan bobot yang sesuai saat estimasi.\n- **Sampling klaster:** beberapa kelas dipilih secara acak sebagai klaster, kemudian mahasiswa di kelas terpilih diamati. Tujuannya dapat menghemat biaya lapangan, tetapi mahasiswa dalam kelas yang sama mungkin memiliki karakteristik yang mirip.\n\nKeduanya sama-sama menggunakan kelompok, tetapi logika desainnya berbeda. Strata digunakan agar sampel diambil dari semua kelompok strata; klaster digunakan untuk memilih sebagian kelompok sebagai unit tahap awal. Perbedaan ini memengaruhi peluang pemilihan dan perhitungan ketidakpastian."
+    },
+    {
+      "kind": "concept",
+      "title": "Teorema Limit Pusat dan rata-rata sampel",
+      "body": "Teorema Limit Pusat menjelaskan bahwa, dalam kondisi tertentu, distribusi rata-rata sampel akan semakin mendekati distribusi normal ketika ukuran sampel bertambah. Kecepatan pendekatan ini dipengaruhi oleh bentuk distribusi populasi dan karakter datanya.\n\nTidak ada satu batas ukuran sampel yang otomatis berlaku untuk semua situasi. Angka 30 sering dipakai sebagai pedoman kasar, bukan jaminan. Data yang sangat miring atau memiliki pencilan ekstrem dapat membutuhkan sampel lebih besar. Teorema ini juga tidak membuat sampel yang bias menjadi mewakili populasi.\n\nCoba simulasi Teorema Limit Pusat di Simulasi Statistik. Bandingkan bentuk distribusi rata-rata sampel ketika ukuran sampelnya kecil dan ketika ukurannya lebih besar."
+    },
+    {
+      "kind": "concept",
+      "title": "Menentukan ukuran sampel dengan dasar yang jelas",
+      "body": "Ukuran sampel sebaiknya ditentukan sebelum pengumpulan data, bukan dipilih lebih dulu lalu dicari pembenarannya. Pertimbangannya bergantung pada tujuan penelitian.\n\n**1. Jika ingin mengestimasi nilai populasi.** Tentukan tingkat kepercayaan, batas galat yang dapat diterima, perkiraan keragaman populasi, dan desain pengambilan sampel. Semakin kecil batas galat yang diinginkan, umumnya semakin besar sampel yang dibutuhkan. Untuk populasi terbatas, penyesuaian terhadap ukuran populasi dapat diperlukan.\n\n**2. Jika ingin menguji hipotesis.** Gunakan analisis daya (power analysis) dengan mempertimbangkan ukuran efek yang bermakna, taraf signifikansi, daya uji yang diinginkan, serta jenis uji dan desain penelitian. Kebutuhan sampel untuk membandingkan dua kelompok tidak selalu sama dengan kebutuhan untuk mengestimasi satu proporsi.\n\n**3. Jika ada batas lapangan.** Waktu, biaya, akses responden, dan kemungkinan nonrespons perlu dihitung. Jika jumlah sampel akhirnya lebih kecil dari rencana, jelaskan dampaknya terhadap ketelitian estimasi atau kemampuan mendeteksi efek.\n\nRumus praktis yang sering beredar, termasuk rumus Slovin, tidak berlaku universal. Gunakan rumus atau perangkat analisis yang sesuai dengan tujuan, asumsi, dan rancangan sampling Anda. Jelaskan dasar perhitungan serta konsultasikan dengan pembimbing sebelum menetapkan jumlah sampel.",
+      "keyTerms": [
+        {
+          "term": "Kerangka sampel (sampling frame)",
+          "def": "Daftar atau kerangka unit yang menjadi dasar pemilihan sampel."
+        },
+        {
+          "term": "Batas galat (margin of error)",
+          "def": "Batas ketelitian yang ditetapkan untuk suatu estimasi; maknanya bergantung pada desain dan prosedur sampling."
+        },
+        {
+          "term": "Sensus",
+          "def": "Pengumpulan data dari seluruh anggota populasi sasaran; dapat dipilih bila cakupan dan sumber daya memungkinkan."
+        },
+        {
+          "term": "Daya uji (statistical power)",
+          "def": "Peluang mendeteksi efek tertentu jika efek tersebut benar-benar ada, dengan asumsi desain, ukuran efek, taraf signifikansi, dan metode uji yang ditetapkan."
+        }
+      ],
+      "sources": [
+        {
+          "author": "Cochran, W. G.",
+          "year": "1977",
+          "title": "Sampling Techniques (3rd ed.)",
+          "note": "Rujukan klasik penentuan ukuran dan teknik sampel."
+        },
+        {
+          "author": "Green, S. B.",
+          "year": "1991",
+          "title": "How Many Subjects Does It Take To Do A Regression Analysis?",
+          "note": "Multivariate Behavioral Research 26(3), pedoman n untuk regresi.",
+          "url": "https://doi.org/10.1207/s15327906mbr2603_7"
+        },
+        {
+          "author": "Arikunto, S.",
+          "year": "2019",
+          "title": "Prosedur Penelitian (Edisi Revisi)",
+          "note": "Rujukan umum tentang prosedur penelitian; pedoman ukuran sampel tetap perlu disesuaikan dengan tujuan dan desain penelitian."
+        },
+        {
+          "author": "American Association for Public Opinion Research (AAPOR)",
+          "title": "Best Practices for Survey Research",
+          "note": "Panduan praktik untuk perencanaan, desain kuesioner, pengumpulan data, dan analisis survei; bukan rumus universal untuk menentukan ukuran sampel.",
+          "url": "https://aapor.org/standards-and-ethics/best-practices/"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "title": "Berapa banyak sampel yang dibutuhkan?",
+      "body": "Tidak ada satu angka yang cocok untuk semua penelitian. Kebutuhan sampel dipengaruhi oleh tujuan analisis, keragaman data, ukuran efek yang ingin dideteksi, tingkat ketelitian, desain pengambilan sampel, dan sumber daya yang tersedia.\n\nUntuk estimasi, tentukan batas galat dan tingkat kepercayaan yang diinginkan. Untuk pengujian hipotesis, lakukan analisis daya. Catat asumsi yang digunakan dan diskusikan hasil perhitungan dengan pembimbing."
+    },
+    {
+      "kind": "try",
+      "title": "Prediksi, Amati, dan Jelaskan",
+      "body": "Sebelum membuka simulasi CLT, **susun dugaan Anda lebih dulu**: bila populasinya miring (eksponensial), bagaimana bentuk histogram rata-rata sampel pada n = 5, dan bagaimana pada n = 50?\n\nTuliskan dugaan itu, jalankan simulasinya, lalu jelaskan hasil yang muncul. Pola Prediksi → Amati → Jelaskan adalah cara belajar statistik yang efektif."
+    },
+    {
+      "kind": "summary",
+      "title": "Inti materi",
+      "body": "**Jumlah sampel perlu direncanakan sesuai tujuan analisis dan desain pengambilan sampel. Sampel besar saja tidak cukup jika cara pemilihannya menimbulkan bias.**"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-m6-sim",
+      "type": "sim",
+      "title": "Simulasi Statistik: Teorema Limit Pusat",
+      "ref": "sampling-clt",
+      "skill": "distribusi",
+      "offlineOk": true
+    }
+  ]
+}

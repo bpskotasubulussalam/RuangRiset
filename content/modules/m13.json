@@ -1,0 +1,104 @@
+{
+  "id": "m13",
+  "stageId": "s8",
+  "order": 2,
+  "title": "Menulis Bagian Hasil dan Interpretasi",
+  "estMinutes": 24,
+  "skills": [
+    "interpretasi"
+  ],
+  "steps": [
+    {
+      "kind": "hook",
+      "title": "Tabel hasil perlu dijelaskan",
+      "body": "Tabel keluaran perangkat lunak belum otomatis menjadi bagian hasil penelitian. Pembaca tetap perlu dibantu memahami apa yang ditunjukkan oleh angka-angka tersebut.\n\nJelaskan temuan yang paling relevan, besarnya perbedaan atau hubungan, ketidakpastian estimasi, dan kaitannya dengan pertanyaan penelitian."
+    },
+    {
+      "kind": "concept",
+      "title": "Struktur Paragraf Hasil",
+      "body": "Pola empat langkah:\n1. **Sajikan**: tabel atau grafik yang rapi (judul jelas, satuan, dan n).\n2. **Deskripsikan**: apa yang terlihat — arah, besar, dan pola — tanpa interpretasi dulu.\n3. **Interpretasikan**: hubungkan dengan pertanyaan atau hipotesis. Apakah mendukung atau menolak? Seberapa besar efeknya?\n4. **Batasi**: nyatakan hal yang tidak boleh disimpulkan (kausalitas, generalisasi, keterbatasan data).\n\nUrutan ini mencegah klaim berlebihan: deskripsi lebih dahulu, makna kemudian, lalu pembatasan."
+    },
+    {
+      "kind": "example",
+      "title": "Contoh Paragraf yang Utuh",
+      "body": "*'Terdapat hubungan positif sedang antara durasi tidur dan skor konsentrasi (r = 0,42; selang kepercayaan 95% [0,21; 0,60]; p < 0,001; n = 85). Setiap tambahan 1 jam tidur berkaitan dengan kenaikan skor konsentrasi sekitar 2,1 poin. Temuan ini mendukung H1. Namun, desain potong lintang tidak memungkinkan klaim sebab-akibat; mungkin pula konsentrasi yang baik membuat tidur lebih teratur (arah terbalik). Generalisasi terbatas pada mahasiswa semester 3 kampus X.'*\n\nPerhatikan: angka disajikan lengkap, makna dinyatakan jelas, dan keterbatasan dicantumkan. Contoh ini menunjukkan bagaimana angka, makna temuan, dan keterbatasan dapat disampaikan dalam satu paragraf."
+    },
+    {
+      "kind": "concept",
+      "title": "Gunakan bahasa yang sebanding dengan bukti",
+      "body": "- Hindari kata 'terbukti' atau 'menyebabkan' jika desain penelitian belum mendukung kesimpulan sebab-akibat. Hindari pula istilah 'sangat signifikan' untuk menyatakan tingkat signifikansi yang lebih tinggi.\n- Gunakan ungkapan yang sesuai, seperti 'terdapat hubungan', 'berkaitan dengan', 'mendukung H1', atau 'gagal menolak H0'.\n- Laporkan hasil yang tidak sesuai dengan dugaan awal. Hasil seperti itu tetap penting untuk dibahas secara jujur, termasuk kemungkinan alasan dan keterbatasannya."
+    },
+    {
+      "kind": "concept",
+      "title": "Menyusun paragraf hasil dan melaporkan statistik",
+      "body": "Paragraf hasil perlu menjawab pertanyaan penelitian secara ringkas. Anda dapat menggunakan urutan berikut sebagai panduan.\n\n**1. Sebutkan tujuan analisis.** Misalnya, 'Analisis dilakukan untuk menilai hubungan durasi tidur dengan konsentrasi belajar.'\n**2. Jelaskan metode dan alasannya.** Sebutkan uji yang digunakan serta alasan pemilihannya berdasarkan skala data, rancangan, dan asumsi yang relevan.\n**3. Laporkan hasil utama.** Misalnya, 'Ditemukan korelasi positif sebesar r = 0,28 dengan p = 0,002.' Sertakan ukuran sampel dan selang kepercayaan bila tersedia.\n**4. Jelaskan kaitannya dengan hipotesis.** Nyatakan apakah hasil mendukung H1 atau apakah H0 gagal ditolak pada taraf signifikansi yang ditetapkan.\n**5. Terangkan maknanya dan batas kesimpulan.** Gunakan kalimat yang mudah dipahami, lalu jelaskan apa yang belum dapat disimpulkan dari desain atau data tersebut.\n\n**Perhatikan konsistensi pelaporan.**\n- Gunakan jumlah angka desimal secara konsisten dan ikuti pedoman penulisan kampus.\n- Setiap tabel sebaiknya memiliki nomor, judul, satuan, jumlah pengamatan, serta catatan untuk singkatan atau simbol yang digunakan.\n- Sertakan statistik deskriptif agar pembaca mengetahui karakter data yang mendasari hasil uji.\n\n**Sesuaikan kata kerja dengan desain.** Penelitian observasional dapat menunjukkan hubungan atau kemampuan prediksi, tetapi tidak otomatis membuktikan sebab-akibat. Klaim kausal membutuhkan rancangan dan asumsi yang mendukungnya. Bila dasar tersebut belum memadai, gunakan istilah 'berhubungan' atau 'berkaitan' dan uraikan keterbatasannya.",
+      "keyTerms": [
+        {
+          "term": "Statistik + df",
+          "def": "Format pelaporan: t(58) = 2,31 — derajat kebebasan wajib disebut."
+        },
+        {
+          "term": "Catatan tabel",
+          "def": "Keterangan di bawah tabel yang memuat n, α, dan definisi simbol."
+        },
+        {
+          "term": "Gaya selingkung",
+          "def": "Aturan format yang ditetapkan kampus atau penerbit; wajib diikuti konsisten."
+        },
+        {
+          "term": "Kekuatan klaim",
+          "def": "Tingkat kepastian pernyataan yang disesuaikan dengan bukti, rancangan, dan keterbatasan penelitian."
+        }
+      ],
+      "sources": [
+        {
+          "author": "American Psychological Association",
+          "year": "2020",
+          "title": "Publication Manual (7th ed.)",
+          "note": "Format angka, tabel, dan pelaporan statistik."
+        },
+        {
+          "author": "Appelbaum, M., Cooper, H., Kline, R. B., Mayo-Wilson, E., Nezu, A. M., & Rao, S. M.",
+          "year": "2018",
+          "title": "Journal article reporting standards for quantitative research in psychology: The APA Publications and Communications Board task force report",
+          "note": "American Psychologist, 73(1), 3–25. JARS-Quant merupakan pedoman pelaporan untuk penelitian kuantitatif di bidang psikologi; sesuaikan dengan pedoman bidang dan jurnal terkait.",
+          "url": "https://doi.org/10.1037/amp0000191"
+        },
+        {
+          "author": "Sugiyono",
+          "year": "2019",
+          "title": "Metode Penelitian Kuantitatif, Kualitatif, dan R&D",
+          "note": "Konvensi penulisan bab hasil di lingkungan kampus Indonesia."
+        },
+        {
+          "author": "von Elm, E., Altman, D. G., Egger, M., Pocock, S. J., Gøtzsche, P. C., & Vandenbroucke, J. P.",
+          "year": "2007",
+          "title": "The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) Statement: Guidelines for reporting observational studies",
+          "note": "PLOS Medicine, 4(10), e296. Checklist pelaporan studi kohort, kasus-kontrol, dan potong lintang; bukan instrumen untuk menilai mutu atau risiko bias penelitian.",
+          "url": "https://www.strobe-statement.org/checklists/"
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "title": "Tulis Draf Hasil Anda",
+      "body": "Buka Ruang Kerja → artefak Draf Hasil & Naskah. Tulis satu paragraf hasil dengan pola empat langkah untuk salah satu pertanyaan penelitian Anda. Jika belum punya data nyata, gunakan angka dari Olah & Analisis Data atau Simulasi Statistik, lalu tandai dengan jelas sebagai ilustrasi.\n\nSimpan draf Anda. Versi sebelumnya tetap tersimpan, sehingga jejak revisi tidak pernah hilang."
+    },
+    {
+      "kind": "summary",
+      "title": "Inti materi",
+      "body": "**Sajikan data, jelaskan pola, hubungkan dengan pertanyaan penelitian, lalu nyatakan batas kesimpulannya. Dengan urutan ini, hasil lebih mudah dipahami dan dinilai.**"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-m13-deliverable",
+      "type": "deliverable",
+      "title": "Artefak: Draf Hasil dan Interpretasi",
+      "ref": "draft",
+      "skill": "interpretasi",
+      "prompt": "Tulis satu paragraf hasil dengan pola: sajikan → deskripsikan → interpretasikan → batasi. Sertakan angka (boleh menggunakan ilustrasi, namun tandai secara jelas).",
+      "offlineOk": true
+    }
+  ]
+}

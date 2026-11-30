@@ -1,0 +1,96 @@
+{
+  "id": "m9",
+  "stageId": "s7",
+  "order": 1,
+  "title": "Statistik Deskriptif: Menyajikan Data secara Tepat",
+  "estMinutes": 26,
+  "skills": [
+    "deskriptif",
+    "distribusi"
+  ],
+  "steps": [
+    {
+      "kind": "hook",
+      "title": "Satu Angka, Banyak Kemungkinan Interpretasi",
+      "body": "'Rata-rata gaji alumni: 15 juta.' Angka ini terdengar meyakinkan — sampai Anda tahu ada satu alumni bergaji 500 juta dan sisanya 4 juta.\n\n**Statistik deskriptif yang salah pilih bisa menyajikan angka yang benar dengan kesimpulan yang menyesatkan.** Angkanya akurat, tetapi ceritanya bisa melenceng. Tugas Anda: memilih ringkasan yang tepat."
+    },
+    {
+      "kind": "concept",
+      "title": "Ukuran pusat dan ukuran sebaran",
+      "body": "**Ukuran pusat** membantu menunjukkan nilai yang mewakili sekumpulan data.\n- **Mean (rata-rata):** jumlah seluruh nilai dibagi banyaknya pengamatan. Peka terhadap nilai yang sangat tinggi atau rendah.\n- **Median:** nilai tengah setelah data diurutkan. Lebih tahan terhadap pencilan.\n- **Modus:** nilai atau kategori yang paling sering muncul.\n\n**Ukuran sebaran** menunjukkan variasi data.\n- **Simpangan baku (SD):** ukuran sebaran nilai terhadap rata-ratanya, dengan satuan yang sama seperti data.\n- **Rentang antarkuartil (IQR):** selisih kuartil ketiga dan kuartil pertama; mencakup 50% data bagian tengah.\n- **Rentang:** selisih nilai maksimum dan minimum.\n\nPilih ukuran pusat dan sebaran dengan mempertimbangkan skala pengukuran, bentuk distribusi, dan keberadaan pencilan."
+    },
+    {
+      "kind": "concept",
+      "title": "Bentuk Distribusi",
+      "body": "- **Simetris (misalnya distribusi normal)**: mean dan median hampir berimpit; bentuknya melengkung seperti lonceng.\n- **Miring kanan (positif)**: ekor memanjang ke kanan; mean lebih besar daripada median. Contohnya data gaji dan waktu tunggu.\n- **Miring kiri (negatif)**: ekor memanjang ke kiri; mean lebih kecil daripada median. Contohnya nilai ujian yang tergolong mudah.\n\nSelalu **buat gambarnya lebih dulu**: histogram dan boxplot. Angka tanpa gambar sulit ditafsirkan; gambar tanpa angka pun tidak lengkap."
+    },
+    {
+      "kind": "concept",
+      "title": "Membaca distribusi sebelum memilih ringkasan",
+      "body": "Statistik deskriptif membantu menjelaskan seperti apa data yang Anda miliki. Sebelum memilih angka ringkasan, periksa bentuk distribusinya.\n\n**Contoh distribusi miring.** Misalkan gaji sembilan orang (dalam juta rupiah) adalah 4, 4, 5, 5, 6, 6, 7, 8, dan 100. Rata-ratanya sekitar 16,1 juta, sedangkan mediannya 6 juta. Satu nilai yang sangat tinggi menarik rata-rata ke atas. Dalam situasi seperti ini, median dapat lebih mewakili posisi tengah data.\n\n**Pilih ringkasan yang sesuai.**\n- Distribusi mendekati simetris dan tanpa pencilan ekstrem: mean dan simpangan baku dapat digunakan.\n- Distribusi miring atau memiliki pencilan: median dan IQR sering lebih informatif.\n- Data kategorik: tampilkan jumlah dan proporsi setiap kategori, sertakan jumlah pengamatan (n).\n\n**Ringkasan lima angka** terdiri atas minimum, kuartil pertama (Q1), median, kuartil ketiga (Q3), dan maksimum. Ringkasan ini menjadi dasar boxplot untuk melihat posisi tengah, sebaran, dan nilai yang perlu diperiksa.\n\n**Selalu sertakan dasar perbandingan.** Pernyataan 'kepuasan naik 50%' dapat berarti kenaikan dari 2% menjadi 3%. Tampilkan angka awal dan akhir, serta jumlah pengamatan pada masing-masing kelompok. Proporsi dari kelompok dengan ukuran berbeda perlu dibandingkan dengan hati-hati.\n\nGunakan histogram atau boxplot untuk memahami distribusi, lalu lengkapi grafik dengan ukuran ringkasan yang sesuai. Grafik membantu melihat pola yang mungkin tidak terlihat dari satu angka saja.",
+      "keyTerms": [
+        {
+          "term": "Kemiringan distribusi (skewness)",
+          "def": "Ukuran ketidaksimetrisan distribusi; positif bila ekor memanjang ke kanan."
+        },
+        {
+          "term": "Rentang antarkuartil (IQR)",
+          "def": "Lebar pita tengah data (Q3−Q1), pasangan median untuk data miring."
+        },
+        {
+          "term": "Ringkasan lima angka",
+          "def": "Ringkasan yang memuat minimum, Q1, median, Q3, dan maksimum. Nilai minimum serta maksimum tetap peka terhadap pencilan."
+        },
+        {
+          "term": "Perubahan relatif dan absolut",
+          "def": "Kenaikan persen bisa membesar-besarkan perubahan yang sebenarnya kecil."
+        }
+      ],
+      "sources": [
+        {
+          "author": "Pallant, J.",
+          "year": "2020",
+          "title": "SPSS Survival Manual (7th ed.)",
+          "note": "Pemilihan statistik deskriptif sesuai skala dan distribusi."
+        },
+        {
+          "author": "BPS",
+          "year": "2023",
+          "title": "Publikasi Statistik Indonesia (bps.go.id)",
+          "note": "Contoh pelaporan median dan proporsi dengan basis pada data resmi."
+        },
+        {
+          "author": "Wheelan, C.",
+          "year": "2013",
+          "title": "Naked Statistics: Stripping the Fear from Math",
+          "note": "Ilustrasi intuitif mean-vs-median dan statistik menipu."
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "title": "Dua Kelas dengan Mean yang Sama",
+      "body": "Kelas A: seluruh nilai 70. Kelas B: separuh bernilai 40 dan separuh 100. Mean keduanya sama, yaitu 70.\n\nSimpangan baku kelas A = 0, sedangkan simpangan baku kelas B ≈ 30. **Maknanya sangat berbeda**: kelas A merata, kelas B terpolarisasi. Jika yang dilaporkan hanya mean, dosen dan pembaca kehilangan sebagian informasi.\n\nLaporkan ukuran pusat, sebaran, dan bentuk distribusi secara bersamaan."
+    },
+    {
+      "kind": "try",
+      "title": "Eksplorasi Distribusi",
+      "body": "Buka Simulasi Statistik → Distribusi Normal. Ubah nilai μ dan σ, **perkirakan lebih dulu** berapa persen data yang terletak di atas batas tertentu, lalu amati area yang diarsir.\n\nLanjutkan ke Olah & Analisis Data → Jelajahi. Pilih kolom numerik pada data contoh dan amati histogram serta boxplot-nya. Perkirakan bentuk distribusinya sebelum melihat nilai kemiringan (skewness)."
+    },
+    {
+      "kind": "summary",
+      "title": "Inti materi",
+      "body": "**Pilih ukuran pusat dan sebaran berdasarkan bentuk data. Sajikan angka, grafik, serta jumlah pengamatan agar pembaca memperoleh gambaran yang utuh.**"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-m9-sim",
+      "type": "sim",
+      "title": "Simulasi Statistik: Distribusi Normal",
+      "ref": "normal-distribution",
+      "skill": "distribusi",
+      "offlineOk": true
+    }
+  ]
+}

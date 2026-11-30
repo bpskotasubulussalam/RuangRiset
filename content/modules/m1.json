@@ -1,0 +1,82 @@
+{
+  "id": "m1",
+  "stageId": "s1",
+  "order": 1,
+  "title": "Kesiapan Meneliti: Berpikir Ilmiah Berbasis Bukti",
+  "estMinutes": 22,
+  "skills": [
+    "kesiapan"
+  ],
+  "steps": [
+    {
+      "kind": "hook",
+      "title": "Penelitian dimulai dari pertanyaan dan bukti",
+      "body": "Penelitian tidak harus dimulai dari persoalan besar. Anda bisa berangkat dari hal yang dekat dengan kehidupan sehari-hari: kebiasaan belajar, kualitas layanan, atau pola penggunaan teknologi. Hal pentingnya adalah mengubah rasa ingin tahu menjadi pertanyaan yang bisa dijawab dengan data.\n\nMetode penelitian membantu Anda mengumpulkan dan menilai bukti secara teratur. Dengan begitu, kesimpulan tidak hanya bertumpu pada dugaan atau pengalaman pribadi."
+    },
+    {
+      "kind": "concept",
+      "title": "Tiga unsur dasar penelitian",
+      "body": "Penelitian yang baik selalu memuat tiga unsur berikut:\n\n- **Pertanyaan** — hal yang ingin diketahui atau dijelaskan.\n- **Bukti** — data yang dikumpulkan dengan cara yang sesuai.\n- **Prosedur yang jelas** — langkah pengumpulan dan analisis yang dapat ditelusuri serta diperiksa kembali.\n\nKetiganya saling melengkapi. Pertanyaan tanpa bukti hanya menjadi dugaan, sedangkan data tanpa prosedur yang jelas sulit ditafsirkan."
+    },
+    {
+      "kind": "concept",
+      "title": "Berpikir ilmiah dan menjaga integritas akademik",
+      "body": "Penelitian berbeda dari opini karena kesimpulannya harus dapat diperiksa. Ada tiga kebiasaan yang perlu dijaga.\n\n**1. Mengutamakan bukti.** Kesimpulan harus didukung data yang relevan. Pendapat seseorang, seberapa pun ahli orang tersebut, tetap perlu disertai alasan dan bukti.\n\n**2. Menjelaskan proses.** Catat cara data dikumpulkan, diolah, dan dianalisis. Catatan ini membantu pembaca menilai hasil dan memungkinkan peneliti lain mengulang prosesnya. Dalam filsafat ilmu, klaim ilmiah juga harus dapat diuji dan berpeluang dibantah oleh bukti.\n\n**3. Menyadari batas kesimpulan.** Hasil penelitian hanya berlaku sejauh didukung oleh populasi, waktu, dan cara pengukuran yang digunakan. Temuan dari 120 mahasiswa di satu kampus, misalnya, tidak otomatis mewakili seluruh mahasiswa di Indonesia.\n\n**Jaga integritas sejak awal.** Tiga pelanggaran yang harus dihindari adalah:\n- **Fabrikasi** — membuat data atau hasil yang sebenarnya tidak pernah diperoleh.\n- **Falsifikasi** — mengubah atau memilih data secara tidak jujur sehingga hasil tampak sesuai harapan.\n- **Plagiarisme** — menggunakan tulisan, gagasan, atau karya orang lain tanpa menyebutkan sumbernya.\n\nJika menemukan kesalahan, catat dan jelaskan perbaikannya. Hasil yang memiliki keterbatasan tetapi prosesnya terbuka lebih dapat dipertanggungjawabkan daripada hasil yang tampak sempurna tanpa penjelasan.\n\n**Coba terapkan.** Ubah pernyataan 'kuliah daring lebih efektif daripada tatap muka' menjadi pertanyaan yang bisa diteliti. Tentukan siapa yang akan diteliti, apa arti 'efektif' dalam penelitian Anda, dan data apa yang dapat digunakan untuk menguji pernyataan tersebut.",
+      "keyTerms": [
+        {
+          "term": "Falsifiabilitas",
+          "def": "Sifat klaim ilmiah yang pada prinsipnya dapat diuji dan dibuktikan salah."
+        },
+        {
+          "term": "Replikasi",
+          "def": "Pengulangan penelitian oleh pihak lain untuk memverifikasi temuan."
+        },
+        {
+          "term": "FFP",
+          "def": "Singkatan fabrikasi, falsifikasi, dan plagiarisme — tiga pelanggaran integritas akademik utama."
+        },
+        {
+          "term": "Jejak audit",
+          "def": "Catatan langkah pengolahan data yang membuat hasil dapat ditelusuri ulang."
+        }
+      ],
+      "sources": [
+        {
+          "author": "Creswell, J. W., & Creswell, J. D.",
+          "year": "2018",
+          "title": "Research Design: Qualitative, Quantitative, and Mixed Methods Approaches (5th ed.)",
+          "note": "Rujukan pengantar desain dan pendekatan penelitian."
+        },
+        {
+          "author": "Fraenkel, J. R., Wallen, N. E., & Hyun, A. H.",
+          "year": "2012",
+          "title": "How to Design and Evaluate Research in Education (8th ed.)",
+          "note": "Standar penilaian kualitas penelitian pendidikan."
+        },
+        {
+          "author": "Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia",
+          "year": "2021",
+          "title": "Peraturan Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi Nomor 39 Tahun 2021 tentang Integritas Akademik dalam Menghasilkan Karya Ilmiah",
+          "note": "Rujukan regulasi nasional mengenai integritas akademik; menggantikan Permendiknas Nomor 17 Tahun 2010.",
+          "url": "https://lldikti3.kemdiktisaintek.go.id/wp-content/uploads/2024/07/Permendikbudristek-No.-39-Tahun-2021-Integritas-Akademik-dalam-Menghasilkan-Karya-Ilmiah.pdf"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "title": "Mengubah pengamatan menjadi pertanyaan penelitian",
+      "body": "Misalnya, Anda melihat teman yang belajar pada malam hari memperoleh nilai lebih tinggi. Pengamatan ini menarik, tetapi belum cukup untuk menyimpulkan bahwa belajar malam meningkatkan nilai.\n\n- Apakah yang berperan adalah waktu belajar atau suasana yang lebih tenang?\n- Apakah mahasiswa tersebut memang memiliki kebiasaan belajar yang lebih teratur?\n\nPenelitian yang baik mempertimbangkan beberapa penjelasan sebelum menarik kesimpulan. Metode penelitian membantu Anda merancang cara untuk memeriksanya."
+    },
+    {
+      "kind": "try",
+      "title": "Kenali titik awal belajar Anda",
+      "body": "Sebelum mulai menyusun topik, kenali lebih dulu pengetahuan yang sudah Anda miliki. Asesmen awal bukan ujian kelulusan. Hasilnya membantu memetakan materi yang sudah dipahami dan bagian yang masih perlu dipelajari.\n\nJawaban yang keliru bukan tanda gagal. Justru dari jawaban tersebut Anda bisa mengetahui konsep mana yang perlu ditinjau kembali."
+    },
+    {
+      "kind": "summary",
+      "title": "Inti materi",
+      "body": "**Penelitian berawal dari rasa ingin tahu, tetapi kesimpulannya harus mengikuti bukti—termasuk ketika bukti tidak sesuai dengan dugaan awal.**\n\nHasil tahap ini: gambaran kesiapan belajar Anda. Gunakan sebagai titik awal untuk mengikuti materi berikutnya."
+    }
+  ],
+  "activities": []
+}

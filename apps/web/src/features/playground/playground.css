@@ -1,0 +1,38 @@
+/* Tambahan khusus menu Simulasi Statistik (hanya dimuat oleh halaman simulasi). */
+.pg-meaning { display: flex; gap: 0.6rem; padding: 0.75rem 0.85rem; border: 1px solid color-mix(in srgb, #327ba5, var(--line) 55%); border-radius: 0.85rem; color: var(--ink); background: color-mix(in srgb, #327ba5, var(--surface) 92%); font-size: 0.85rem; line-height: 1.6; }
+.pg-meaning > svg, .sim-page .sim-chart-area .pg-meaning > svg { width: 1.05rem; height: 1.05rem; flex: 0 0 auto; margin-top: 0.2rem; color: #c9862b; }
+.pg-tabs { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; border-radius: 0.8rem; background: var(--surface-2); }
+.pg-tabs button { min-height: 2.25rem; padding: 0.35rem 0.85rem; border-radius: 0.6rem; color: var(--muted); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.pg-tabs button[aria-pressed="true"] { color: var(--ink); background: var(--surface); box-shadow: 0 1px 5px rgb(20 40 70 / 0.14); }
+.pg-chart--clip svg > line { clip-path: inset(0); }
+
+.pg-guide { padding: 1rem 1.1rem; }
+.pg-guide h2 { color: var(--ink); font-family: var(--font-display); font-size: 1rem; font-weight: 820; line-height: 1.35; }
+.pg-guide__eyebrow { display: block; margin-bottom: 0.2rem; color: var(--muted); font-size: 0.62rem; font-weight: 850; letter-spacing: 0.12em; }
+.pg-guide > p { margin-top: 0.3rem; color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
+.pg-guide details { margin-top: 0.65rem; border: 1px solid var(--line); border-radius: 0.75rem; }
+.pg-guide summary { min-height: 2.5rem; padding: 0.6rem 0.8rem; color: var(--ink); font-size: 0.8rem; font-weight: 750; cursor: pointer; }
+.pg-guide ul, .pg-guide dl { margin: 0; padding: 0 0.85rem 0.75rem 1.9rem; color: var(--muted); font-size: 0.8rem; line-height: 1.6; list-style: disc; }
+.pg-guide dl { padding-left: 0.85rem; }
+.pg-guide dt { margin-top: 0.4rem; font-weight: 700; }
+.pg-guide dd { margin: 0; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+
+.pg-experiments { padding: 1rem 1.1rem; }
+.pg-experiments h3 { color: var(--ink); font-family: var(--font-display); font-size: 0.95rem; font-weight: 820; }
+.pg-experiments > p { margin-top: 0.2rem; color: var(--muted); font-size: 0.8rem; }
+.pg-experiments__list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.7rem; }
+.pg-experiments__list button { min-height: 2.4rem; padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); background: var(--surface); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+.pg-experiments__list button:hover { border-color: #327ba5; }
+.pg-experiments__list button[aria-pressed="true"] { border-color: #327ba5; color: #fff; background: #266a92; }
+.pg-experiments__observe { margin-top: 0.7rem; padding: 0.65rem 0.8rem; border-radius: 0.7rem; color: var(--ink); background: var(--surface-2); font-size: 0.82rem; line-height: 1.55; }
+
+/* Keterbacaan teks penjelas pada panel kontrol. */
+.sim-page .sim-control-field > p { font-size: 0.74rem; }
+
+@media (max-width: 1023px) {
+  /* Di layar sempit: pertanyaan dan grafik tampil lebih dulu daripada panel kontrol saat prediksi. */
+  .sim-page .sim-workspace.is-predicting > .sim-content { order: -1; }
+}
+@media (max-width: 639px) {
+  .sim-page .pg-svg text, .sim-page .sim-chart-area svg text { font-size: 17px; }
+}

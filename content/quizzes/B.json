@@ -1,0 +1,806 @@
+{
+  "phase": "B",
+  "id": "quizB",
+  "title": "Kuis Akhir Fase B — Perancangan Penelitian",
+  "intro": "Uji penguasaan Anda atas pertanyaan penelitian, hipotesis, desain, variabel, pengumpulan data, dan instrumen. Kuis dikerjakan tanpa batas waktu dan menjadi syarat sertifikat Fase B.",
+  "passingScore": 0.7,
+  "items": [
+    {
+      "id": "m3q1",
+      "skill": "pertanyaan",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "'Apakah terdapat perbedaan nilai antara kelas metode A dan metode B?' termasuk pertanyaan…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Komparatif",
+          "correct": true,
+          "explain": "Terdapat kata 'perbedaan' dan dua kelompok → pertanyaan komparatif."
+        },
+        {
+          "id": "b",
+          "text": "Deskriptif",
+          "explain": "Pertanyaan deskriptif hanya menggambarkan satu hal, tidak membandingkan."
+        },
+        {
+          "id": "c",
+          "text": "Asosiatif",
+          "explain": "Pertanyaan asosiatif mencari hubungan antarvariabel pada kelompok yang sama, bukan perbedaan antarkelompok."
+        }
+      ],
+      "explain": "Kata kunci: 'perbedaan' + kelompok → komparatif; 'hubungan' → asosiatif; 'gambaran' → deskriptif."
+    },
+    {
+      "id": "m3q2",
+      "skill": "pertanyaan",
+      "type": "order",
+      "difficulty": 2,
+      "prompt": "Urutkan rantai keselarasan dari hulu ke hilir:",
+      "items": [
+        "Masalah",
+        "Pertanyaan",
+        "Tujuan",
+        "Hipotesis",
+        "Variabel",
+        "Metode analisis"
+      ],
+      "explain": "Masalah melahirkan pertanyaan, tujuan menjawab pertanyaan itu, hipotesis menduga jawabannya, variabel menjadi besaran yang diukur, dan metode mengujinya."
+    },
+    {
+      "id": "m3q3",
+      "skill": "hipotesis",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "H0 untuk pertanyaan 'apakah ada hubungan tidur dan konsentrasi' adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tidak ada hubungan antara durasi tidur dan konsentrasi",
+          "correct": true,
+          "explain": "H0 selalu berupa pernyataan 'tidak ada efek, hubungan, atau perbedaan' — posisi netral yang akan diuji."
+        },
+        {
+          "id": "b",
+          "text": "Ada hubungan positif antara tidur dan konsentrasi",
+          "explain": "Itu H1 (hipotesis kerja), bukan H0."
+        },
+        {
+          "id": "c",
+          "text": "Tidur menyebabkan konsentrasi naik",
+          "explain": "Itu juga H1, dan kata 'menyebabkan' terlalu kuat untuk desain korelasional."
+        }
+      ],
+      "explain": "H0 menyatakan tidak adanya efek. Kita menguji apakah data cukup mengejutkan untuk menolaknya."
+    },
+    {
+      "id": "m3q4",
+      "skill": "pertanyaan",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Pertanyaan: 'Apakah ada hubungan X dan Y?' Tujuan yang selaras adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Untuk mengetahui hubungan antara X dan Y",
+          "correct": true,
+          "explain": "Tujuan adalah cermin pertanyaan dalam kalimat kerja: satu pertanyaan dijawab oleh satu tujuan."
+        },
+        {
+          "id": "b",
+          "text": "Untuk membuktikan X menyebabkan Y",
+          "explain": "'Membuktikan' dan 'menyebabkan' melampaui pertanyaan hubungan — tidak selaras."
+        },
+        {
+          "id": "c",
+          "text": "Untuk menggambarkan X saja",
+          "explain": "Itu tujuan untuk pertanyaan deskriptif tentang X, bukan pertanyaan hubungan X–Y."
+        }
+      ],
+      "explain": "Tujuan harus setia pada pertanyaan: tidak lebih lemah dan tidak melampaui cakupannya."
+    },
+    {
+      "id": "m3q5",
+      "skill": "hipotesis",
+      "type": "tf",
+      "difficulty": 2,
+      "prompt": "Pertanyaan deskriptif ('bagaimana gambaran…') wajib memiliki hipotesis.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "explain": "Tidak wajib. Pertanyaan deskriptif dijawab dengan deskripsi, bukan dengan pengujian hipotesis."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "correct": true,
+          "explain": "Tepat. Hipotesis digunakan pada pertanyaan komparatif atau asosiatif yang menguji dugaan."
+        }
+      ],
+      "explain": "Hipotesis diperlukan ketika ada dugaan yang diuji. Deskripsi tidak menguji dugaan."
+    },
+    {
+      "id": "m3q6",
+      "skill": "pertanyaan",
+      "type": "match",
+      "difficulty": 2,
+      "prompt": "Jodohkan tipe pertanyaan dengan keluarga analisisnya:",
+      "pairs": [
+        {
+          "left": "Deskriptif",
+          "right": "Rerata, median, proporsi, grafik"
+        },
+        {
+          "left": "Komparatif",
+          "right": "Uji t, ANOVA, atau nonparametrik"
+        },
+        {
+          "left": "Asosiatif",
+          "right": "Korelasi atau regresi"
+        }
+      ],
+      "explain": "Tipe pertanyaan menentukan keluarga metode. Inilah dasar untuk memilih metode analisis dalam penelitian."
+    },
+    {
+      "id": "m3q7",
+      "skill": "pertanyaan",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Sebuah draf memiliki tiga pertanyaan penelitian tetapi hanya dua tujuan. Apa yang ditunjukkan pemeriksaan keselarasan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ada pertanyaan yang belum memiliki tujuan — indikator kuning muncul dan perlu dilengkapi",
+          "correct": true,
+          "explain": "Setiap pertanyaan memerlukan tujuan; rantai yang terputus hanya ditandai agar dilengkapi, bukan dihukum."
+        },
+        {
+          "id": "b",
+          "text": "Tidak masalah, jumlah tujuan boleh lebih sedikit",
+          "explain": "Aturan kampus tertentu boleh saja membolehkannya, namun dari sisi keselarasan masih ada pertanyaan tanpa tujuan."
+        },
+        {
+          "id": "c",
+          "text": "Sistem akan mengunci tahap berikutnya",
+          "explain": "Gerbang tahap di Ruang Riset bersifat lunak: Anda diberi peringatan, bukan dikunci, karena penelitian memang iteratif."
+        }
+      ],
+      "explain": "Keselarasan menuntut setiap pertanyaan memiliki tujuan, variabel, dan metode. Indikator kuning adalah ajakan untuk melengkapi."
+    },
+    {
+      "id": "m4q1",
+      "skill": "desain",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Ciri utama eksperimen yang membedakannya dari desain observasional adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Peneliti memberi perlakuan dan mengacak pembagian kelompok",
+          "correct": true,
+          "explain": "Perlakuan, randomisasi, dan kelompok kontrol merupakan syarat klaim sebab-akibat."
+        },
+        {
+          "id": "b",
+          "text": "Menggunakan kuesioner",
+          "explain": "Kuesioner dapat dipakai pada kedua desain. Hal itu merupakan alat ukur, bukan pembeda desain."
+        },
+        {
+          "id": "c",
+          "text": "Jumlah responden yang banyak",
+          "explain": "Jumlah responden yang besar tidak mengubah desain observasional menjadi eksperimen."
+        }
+      ],
+      "explain": "Eksperimen = perlakuan + randomisasi + kontrol. Observasional = mengamati apa adanya."
+    },
+    {
+      "id": "m4q2",
+      "skill": "desain",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Survei pada satu waktu tentang hubungan stres dan kualitas tidur disebut…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cross-sectional",
+          "correct": true,
+          "explain": "Satu potret pada satu waktu merupakan desain cross-sectional. Desain ini tidak dapat menentukan mana yang lebih dahulu terjadi."
+        },
+        {
+          "id": "b",
+          "text": "Longitudinal",
+          "explain": "Desain longitudinal mengikuti subjek dari waktu ke waktu, bukan satu potret."
+        },
+        {
+          "id": "c",
+          "text": "Eksperimen murni",
+          "explain": "Tidak terdapat perlakuan maupun randomisasi pada desain tersebut."
+        }
+      ],
+      "explain": "Cross-sectional adalah potret sesaat; longitudinal adalah rangkaian pengamatan sepanjang waktu."
+    },
+    {
+      "id": "m4q3",
+      "skill": "desain",
+      "type": "tf",
+      "difficulty": 2,
+      "prompt": "Korelasi yang kuat dari sebuah survei sudah cukup untuk mengklaim sebab-akibat.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "explain": "Korelasi kuat tetap bisa muncul akibat variabel perancu, dan survei tidak mengendalikan perlakuan."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "correct": true,
+          "explain": "Tepat. Sebab-akibat memerlukan desain yang mengendalikan penjelasan alternatif, umumnya eksperimen."
+        }
+      ],
+      "explain": "Korelasi bukan kausalitas. Perancu, arah hubungan yang terbalik, dan kebetulan selalu perlu diwaspadai."
+    },
+    {
+      "id": "m4q4",
+      "skill": "desain",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Fungsi randomisasi dalam eksperimen adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyeimbangkan faktor perancu (yang diketahui maupun tidak) antarkelompok",
+          "correct": true,
+          "explain": "Melalui pengacakan, kedua kelompok diharapkan setara dalam segala hal kecuali perlakuannya."
+        },
+        {
+          "id": "b",
+          "text": "Membuat sampel lebih banyak",
+          "explain": "Randomisasi tidak menambah jumlah sampel; randomisasi menyeimbangkan karakteristik antarkelompok."
+        },
+        {
+          "id": "c",
+          "text": "Memilih partisipan terbaik",
+          "explain": "Randomisasi justru tidak memilih-milih. Setiap partisipan memiliki peluang yang sama untuk masuk kelompok mana pun."
+        }
+      ],
+      "explain": "Randomisasi menetralkan perancu secara rata-rata — itulah kekuatan eksperimen."
+    },
+    {
+      "id": "m4q5",
+      "skill": "desain",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Anda ingin mengetahui efek metode belajar baru, tetapi kelas tidak mungkin diacak. Desain terbaik yang tersedia adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quasi-eksperimen dengan kelompok pembanding dan pengukuran sebelum-sesudah, dengan keterbatasan yang diakui",
+          "correct": true,
+          "explain": "Pilihan realistis: ada pembanding dan pengukuran sebelum-sesudah walau tanpa randomisasi penuh, sehingga klaim sebab-akibat disampaikan lebih hati-hati."
+        },
+        {
+          "id": "b",
+          "text": "Tetap menyebutnya eksperimen murni",
+          "explain": "Tanpa randomisasi, desain itu bukan eksperimen murni; penyebutan yang keliru pasti dikoreksi penguji."
+        },
+        {
+          "id": "c",
+          "text": "Tidak menggunakan pembanding sama sekali",
+          "explain": "Tanpa pembanding, perubahan nilai dapat disebabkan oleh apa saja — waktu, perbedaan soal, dan sebagainya."
+        }
+      ],
+      "explain": "Quasi-eksperimen adalah kompromi terbaik ketika randomisasi tidak mungkin dilakukan, dengan keterbatasan yang diakui secara terbuka."
+    },
+    {
+      "id": "m4q6",
+      "skill": "desain",
+      "type": "match",
+      "difficulty": 2,
+      "prompt": "Jodohkan desain dengan ciri khasnya:",
+      "pairs": [
+        {
+          "left": "Cross-sectional",
+          "right": "Satu potret, satu waktu"
+        },
+        {
+          "left": "Eksperimen murni",
+          "right": "Randomisasi + kontrol + perlakuan"
+        },
+        {
+          "left": "Longitudinal",
+          "right": "Mengikuti subjek dari waktu ke waktu"
+        }
+      ],
+      "explain": "Potret sesaat, rangkaian sepanjang waktu, dan intervensi — tiga cara yang berbeda dalam mengamati fenomena."
+    },
+    {
+      "id": "m5q1",
+      "skill": "variabel",
+      "type": "match",
+      "difficulty": 1,
+      "prompt": "Jodohkan contoh dengan skalanya:",
+      "pairs": [
+        {
+          "left": "Jurusan (TI/SI/Akuntansi)",
+          "right": "Nominal"
+        },
+        {
+          "left": "Peringkat kelas (1, 2, 3)",
+          "right": "Ordinal"
+        },
+        {
+          "left": "Suhu ruangan (°C)",
+          "right": "Interval"
+        },
+        {
+          "left": "Durasi tidur (jam)",
+          "right": "Rasio"
+        }
+      ],
+      "explain": "Nominal = label; ordinal = urutan; interval = jarak sama tanpa nol mutlak; rasio = nol mutlak."
+    },
+    {
+      "id": "m5q2",
+      "skill": "variabel",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Dalam 'pengaruh jam tidur terhadap konsentrasi', variabel dependennya adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Konsentrasi",
+          "correct": true,
+          "explain": "Variabel dependen adalah hasil yang diukur, yaitu yang diduga dipengaruhi."
+        },
+        {
+          "id": "b",
+          "text": "Jam tidur",
+          "explain": "Jam tidur adalah variabel independen (X) — yang diduga memengaruhi."
+        },
+        {
+          "id": "c",
+          "text": "Keduanya dependen",
+          "explain": "Arah dugaannya satu: tidur → konsentrasi. Tidur menjadi X, konsentrasi menjadi Y."
+        }
+      ],
+      "explain": "X memengaruhi, Y dipengaruhi. Pada pola 'pengaruh X terhadap Y', Y adalah variabel dependen."
+    },
+    {
+      "id": "m5q3",
+      "skill": "variabel",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Definisi operasional 'kecemasan' yang paling baik adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Skor total kuesioner kecemasan 12 butir (skala 1–5) yang telah diuji validitasnya",
+          "correct": true,
+          "explain": "Konkret, terukur, dan dapat diulang oleh orang lain — itulah definisi operasional."
+        },
+        {
+          "id": "b",
+          "text": "Perasaan tidak tenang yang dialami seseorang",
+          "explain": "Itu definisi konseptual; belum memberikan cara mengukur."
+        },
+        {
+          "id": "c",
+          "text": "Kondisi psikologis yang kompleks",
+          "explain": "Terlalu abstrak; tidak dapat dituangkan ke dalam tabel data."
+        }
+      ],
+      "explain": "Definisi operasional merupakan resep pengukuran: alat, butir, skala, dan cara penskoran."
+    },
+    {
+      "id": "m5q4",
+      "skill": "variabel",
+      "type": "tf",
+      "difficulty": 2,
+      "prompt": "Skor Likert per butir (sangat tidak setuju – sangat setuju) diperlakukan sebagai ordinal.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "correct": true,
+          "explain": "Untuk per butir, skalanya ordinal. Total skor dari beberapa butir sering diperlakukan sebagai interval — dengan catatan dan kehati-hatian."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "explain": "Jarak antarkategori Likert tidak dijamin sama, sehingga untuk per butir skalanya ordinal."
+        }
+      ],
+      "explain": "Likert per butir adalah ordinal; skor komposit sering diasumsikan interval. Sadari asumsi tersebut."
+    },
+    {
+      "id": "m5q5",
+      "skill": "variabel",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Variabel 'jenis kelamin' (kategorik) hendak dikaitkan dengan 'lulus/tidak lulus'. Metode yang tepat adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chi-square",
+          "correct": true,
+          "explain": "Hubungan dua variabel kategorik diuji dengan chi-square (tabel kontingensi)."
+        },
+        {
+          "id": "b",
+          "text": "Korelasi Pearson",
+          "explain": "Pearson memerlukan kedua variabel berskala numerik; data kategorik tidak dapat digunakan."
+        },
+        {
+          "id": "c",
+          "text": "Regresi linear",
+          "explain": "Regresi linear memerlukan luaran (outcome) numerik, sedangkan lulus/tidak lulus bersifat kategorik."
+        }
+      ],
+      "explain": "Kategorik dengan kategorik → chi-square. Ini aturan skala yang membantu menyaring metode analisis."
+    },
+    {
+      "id": "m5q6",
+      "skill": "variabel",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Mengapa 'jumlah saudara' (0, 1, 2, …) berskala rasio, bukan interval?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Karena nol berarti 'tidak mempunyai saudara' (nol mutlak) dan perbandingan menjadi bermakna",
+          "correct": true,
+          "explain": "Dua saudara berarti dua kali satu saudara; adanya nol mutlak membuat perbandingan kelipatan menjadi bermakna."
+        },
+        {
+          "id": "b",
+          "text": "Karena angkanya bulat",
+          "explain": "Bulatnya angka tidak menentukan skala. Suhu dalam °C dapat berupa bilangan bulat, tetapi tetap berskala interval."
+        },
+        {
+          "id": "c",
+          "text": "Karena reratanya dapat dihitung",
+          "explain": "Data interval juga dapat dihitung reratanya. Pembedanya adalah keberadaan nol mutlak."
+        }
+      ],
+      "explain": "Rasio = interval + nol mutlak. Nilai nol yang berarti 'tidak ada' membuat perbandingan kelipatan menjadi bermakna."
+    },
+    {
+      "id": "m6q1",
+      "skill": "sampling",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Populasi penelitian Anda adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Seluruh kelompok yang menjadi target kesimpulan Anda",
+          "correct": true,
+          "explain": "Populasi merupakan target generalisasi, sedangkan sampel adalah bagian yang benar-benar diukur."
+        },
+        {
+          "id": "b",
+          "text": "Semua orang yang mengisi kuesioner",
+          "explain": "Kelompok itu adalah sampel yang benar-benar diukur, bukan populasi target."
+        },
+        {
+          "id": "c",
+          "text": "Semua penduduk Indonesia",
+          "explain": "Cakupan itu terlalu luas, kecuali pertanyaan penelitian Anda memang tentang seluruh Indonesia. Populasi harus mengikuti rumusan pertanyaan."
+        }
+      ],
+      "explain": "Populasi ditentukan oleh rumusan pertanyaan penelitian: kepada siapa kesimpulan Anda berlaku?"
+    },
+    {
+      "id": "m6q2",
+      "skill": "sampling",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Sebuah penelitian mengenai kepuasan mahasiswa hanya menyebarkan kuesioner kepada angkatan sendiri. Kondisi tersebut berisiko terhadap…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bias sampling — sampel tidak mewakili populasi",
+          "correct": true,
+          "explain": "Sampel kemudahan (convenience sample) dari satu angkatan dapat berbeda dari populasinya. Nyatakan keterbatasan tersebut atau perluas cara rekrutmen responden."
+        },
+        {
+          "id": "b",
+          "text": "Tidak menjadi masalah selama ukuran sampel (n) besar",
+          "explain": "Ukuran sampel yang besar tidak memperbaiki cara pemilihan yang bias; 1.000 rekan terdekat tetap bukan sampel acak."
+        },
+        {
+          "id": "c",
+          "text": "Secara otomatis menjadi simple random sampling",
+          "explain": "Menyebarkan kuesioner hanya di lingkungan sendiri bukan sampling acak, karena tidak setiap anggota populasi berpeluang sama untuk terpilih."
+        }
+      ],
+      "explain": "Cara pemilihan lebih menentukan daripada jumlah. Bias sampling tidak dapat diatasi hanya dengan menambah ukuran sampel."
+    },
+    {
+      "id": "m6q3",
+      "skill": "distribusi",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Menurut CLT, distribusi rata-rata sampel akan mendekati normal apabila…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ukuran sampel cukup besar, terlepas dari bentuk distribusi populasinya",
+          "correct": true,
+          "explain": "Inilah inti Teorema Limit Pusat. Pedoman umumnya n ≥ 30; semakin miring distribusi populasi, semakin besar ukuran sampel yang dibutuhkan."
+        },
+        {
+          "id": "b",
+          "text": "Distribusi populasi harus normal terlebih dahulu",
+          "explain": "Tidak demikian. CLT tetap berlaku pada populasi dengan bentuk miring atau seragam selama ukuran sampel mencukupi."
+        },
+        {
+          "id": "c",
+          "text": "Sampel diambil tanpa prosedur acak",
+          "explain": "CLT mengasumsikan sampel acak dan saling bebas. Tanpa asumsi tersebut, jaminan teorema tidak berlaku."
+        }
+      ],
+      "explain": "CLT: rata-rata sampel mendekati distribusi normal pada ukuran sampel yang besar, apa pun bentuk distribusi populasinya, dengan syarat pengamatan saling bebas."
+    },
+    {
+      "id": "m6q4",
+      "skill": "sampling",
+      "type": "tf",
+      "difficulty": 2,
+      "prompt": "Sampel 100 responden yang dipilih secara acak selalu lebih baik daripada 1.000 responden yang diambil dari rekan terdekat.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "correct": true,
+          "explain": "Untuk keperluan generalisasi, pernyataan ini benar: sampel acak yang kecil lebih mewakili populasi daripada sampel besar yang bias — kecuali pertanyaan penelitian Anda memang terbatas pada kalangan rekan terdekat."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "explain": "Dari segi keterwakilan, prosedur acak lebih bernilai daripada jumlah; inilah prinsip dasar sampling."
+        }
+      ],
+      "explain": "Keterwakilan lahir dari cara pemilihan, bukan dari jumlah semata."
+    },
+    {
+      "id": "m6q5",
+      "skill": "sampling",
+      "type": "numeric",
+      "difficulty": 2,
+      "prompt": "Ukuran sampel minimum yang umum dipersyaratkan agar CLT berlaku pada populasi yang tidak terlalu miring adalah…",
+      "answer": 30,
+      "tolerance": 0,
+      "unit": "orang",
+      "explain": "n ≥ 30 merupakan pedoman umum. Populasi dengan kemiringan tinggi memerlukan ukuran sampel yang lebih besar."
+    },
+    {
+      "id": "m6q6",
+      "skill": "sampling",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Simple random sampling (sampling acak sederhana) berarti…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Setiap anggota populasi memiliki peluang yang sama untuk terpilih",
+          "correct": true,
+          "explain": "Inilah definisi sampling acak sederhana: seperti mengundi nama tanpa memilih-milih."
+        },
+        {
+          "id": "b",
+          "text": "Memilih unsur yang paling mudah ditemui",
+          "explain": "Itu convenience sampling, bukan sampling acak."
+        },
+        {
+          "id": "c",
+          "text": "Memilih berdasarkan kuota jurusan saja",
+          "explain": "Itu merupakan quota sampling; dapat berguna, namun bukan simple random sampling karena peluang terpilihnya tidak sama."
+        }
+      ],
+      "explain": "Sampling acak sederhana berarti peluang yang sama bagi seluruh anggota populasi; prosedur ini menjadi fondasi inferensi yang aman."
+    },
+    {
+      "id": "m7q1",
+      "skill": "instrumen",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Kuesioner yang menghasilkan skor serupa ketika digunakan ulang pada kondisi yang sama disebut…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reliabel",
+          "correct": true,
+          "explain": "Konsistensi berkaitan dengan reliabilitas, sedangkan ketepatan sasaran berkaitan dengan validitas. Keduanya merupakan konsep yang berbeda."
+        },
+        {
+          "id": "b",
+          "text": "Valid",
+          "explain": "Valid berkaitan dengan ketepatan sasaran, sedangkan konsistensi merupakan reliabilitas."
+        },
+        {
+          "id": "c",
+          "text": "Objektif",
+          "explain": "Objektif berarti tidak dipengaruhi oleh penilai. Istilah teknis untuk konsistensi hasil pengukuran adalah reliabel."
+        }
+      ],
+      "explain": "Reliabel berarti konsisten dan valid berarti tepat sasaran; suatu instrumen dapat reliabel tanpa menjadi valid."
+    },
+    {
+      "id": "m7q2",
+      "skill": "instrumen",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Butir kuesioner yang baik harus…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Netral, satu ide, dan jelas",
+          "correct": true,
+          "explain": "Satu butir memuat satu ide tanpa menggiring, sehingga jawaban mencerminkan kondisi partisipan, bukan harapan penyusun instrumen."
+        },
+        {
+          "id": "b",
+          "text": "Mengarahkan jawaban yang diharapkan peneliti",
+          "explain": "Itu leading question: menurunkan validitas dan bertentangan dengan etika penelitian."
+        },
+        {
+          "id": "c",
+          "text": "Memuat dua pertanyaan sekaligus agar lebih ringkas",
+          "explain": "Double-barreled question menimbulkan jawaban ambigu karena tidak jelas bagian mana yang disetujui responden."
+        }
+      ],
+      "explain": "Butir yang baik bersifat netral, tunggal, dan jelas. Hindari rumusan leading maupun double-barreled."
+    },
+    {
+      "id": "m7q3",
+      "skill": "instrumen",
+      "type": "tf",
+      "difficulty": 1,
+      "prompt": "Partisipan berhak mengundurkan diri di tengah penelitian tanpa sanksi.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "correct": true,
+          "explain": "Hal tersebut merupakan hak fundamental dalam informed consent: partisipan dapat mengundurkan diri kapan saja tanpa konsekuensi apa pun."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "explain": "Partisipan memang berhak mengundurkan diri. Persetujuan bukan kontrak yang mengikat partisipan hingga penelitian selesai."
+        }
+      ],
+      "explain": "Informed consent mencakup hak untuk mengundurkan diri kapan saja, dan hak tersebut wajib dihormati oleh peneliti."
+    },
+    {
+      "id": "m7q4",
+      "skill": "instrumen",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Data penelitian Anda memuat kolom NIK dan nomor telepon. Langkah yang paling tepat adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lakukan anonimisasi atau hapus kolom tersebut apabila tidak diperlukan dalam analisis, dan simpan dengan akses terbatas",
+          "correct": true,
+          "explain": "Minimisasi data pribadi merupakan prinsip UU PDP. Analisis penelitian hampir tidak pernah memerlukan NIK."
+        },
+        {
+          "id": "b",
+          "text": "Dibiarkan karena kemungkinan tidak ada yang memeriksa",
+          "explain": "Kebocoran data pribadi membawa konsekuensi hukum dan dampak nyata bagi partisipan."
+        },
+        {
+          "id": "c",
+          "text": "Dipublikasikan demi transparansi",
+          "explain": "Transparansi metode tidak berarti membuka data pribadi; keduanya merupakan hal yang berbeda."
+        }
+      ],
+      "explain": "Sesuai UU PDP: kumpulkan seperlunya, lindungi, dan hapus ketika tidak lagi dibutuhkan. Fitur Olah & Analisis Data membantu mendeteksi keberadaan data pribadi (PII)."
+    },
+    {
+      "id": "m7q5",
+      "skill": "instrumen",
+      "type": "numeric",
+      "difficulty": 2,
+      "prompt": "Nilai ambang Cronbach's alpha yang umum digunakan agar suatu skala dianggap reliabel adalah… (tulis angka desimal, mis. 0,5)",
+      "answer": 0.7,
+      "tolerance": 0.05,
+      "unit": "",
+      "explain": "α ≥ 0,7 umum digunakan, sebagian literatur memakai 0,6 untuk studi eksploratori. Nilai yang terlalu tinggi (>0,95) dapat mengindikasikan butir yang redundan."
+    },
+    {
+      "id": "m7q6",
+      "skill": "instrumen",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Uji validitas isi (content validity) biasanya dilakukan dengan…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Expert judgment: ahli menilai apakah butir mencakup konstruk yang dituju",
+          "correct": true,
+          "explain": "Ahli metodologi atau ahli isi menelaah kisi-kisi dan butir; proses inilah yang disebut validitas isi."
+        },
+        {
+          "id": "b",
+          "text": "Menghitung nilai rata-rata (mean) jawaban",
+          "explain": "Nilai rata-rata tidak menunjukkan apakah butir telah tepat sasaran."
+        },
+        {
+          "id": "c",
+          "text": "Menyebarkan instrumen kepada sebanyak mungkin orang",
+          "explain": "Jumlah responden yang besar meningkatkan reliabilitas dan presisi, bukan validitas isi."
+        }
+      ],
+      "explain": "Validitas isi merupakan penilaian ahli terhadap ketercakupan konstruk dan menjadi langkah awal sebelum uji coba."
+    },
+    {
+      "id": "fq-b1",
+      "skill": "sampling",
+      "type": "numeric",
+      "difficulty": 2,
+      "prompt": "Populasi mahasiswa tingkat akhir di kampus Anda berjumlah 400 orang. Dengan rumus Slovin dan taraf kesalahan 5% (e = 0,05), ukuran sampel minimum yang dibutuhkan adalah… (bulatkan ke bawah, dalam orang)",
+      "answer": 200,
+      "tolerance": 0,
+      "unit": "orang",
+      "hint": "n = N / (1 + N·e²) = 400 / (1 + 400 × 0,0025)",
+      "explain": "n = 400 / (1 + 400 × 0,05²) = 400 / 2 = 200 responden. Rumus Slovin mengecilkan sampel yang dibutuhkan saat populasi membesar."
+    },
+    {
+      "id": "fq-b2",
+      "skill": "instrumen",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Sebuah tes matematika selalu menghasilkan skor yang konsisten, tetapi skor setiap peserta 20 poin di bawah kemampuan sebenarnya. Tes tersebut tergolong…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reliabel, tetapi bermasalah pada validitas",
+          "correct": true,
+          "explain": "Konsistensi antarpengukuran menunjukkan reliabilitas; kesalahan sistematis 20 poin menunjukkan skor tidak mengukur apa yang seharusnya."
+        },
+        {
+          "id": "b",
+          "text": "Valid, tetapi tidak reliabel",
+          "explain": "Terbalik. Skor yang menyimpang dari keadaan sebenarnya tidak dapat disebut valid, meskipun konsisten."
+        },
+        {
+          "id": "c",
+          "text": "Tidak reliabel dan tidak valid",
+          "explain": "Reliabilitas berbicara soal konsistensi: hasil yang selalu sama menandakan reliabilitas tinggi, meskipun menyimpang secara sistematis."
+        }
+      ],
+      "explain": "Reliabel berarti konsisten; valid berarti mengukur sasaran yang tepat. Alat ukur perlu keduanya."
+    },
+    {
+      "id": "fq-b3",
+      "skill": "desain",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Anda meneliti efek program bimbingan belajar terhadap nilai ujian. Siswa yang mendaftar sendiri ke program tersebut nilainya lebih tinggi. Kesimpulan yang paling aman adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Belum dapat disimpulkan program menyebabkan kenaikan nilai, karena siswa yang mendaftar mungkin memang lebih termotivasi",
+          "correct": true,
+          "explain": "Siswa memilih sendiri, sehingga motivasi menjadi perancu (self-selection); tanpa randomisasi atau pemerataan, perbedaan bisa berasal dari karakteristik awal."
+        },
+        {
+          "id": "b",
+          "text": "Program bimbingan terbukti menaikkan nilai ujian",
+          "explain": "Klaim kausal memerlukan desain yang mengendalikan penjelasan alternatif, misalnya randomisasi."
+        },
+        {
+          "id": "c",
+          "text": "Nilai tinggi pasti disebabkan oleh faktor kecerdasan",
+          "explain": "Mengganti satu asumsi sebab-akibat dengan asumsi lain tanpa bukti tetap spekulasi."
+        }
+      ],
+      "explain": "Self-selection adalah perancu klasik pada studi observasional. Waspadai arah kausalitas yang terbalik atau variabel ketiga."
+    }
+  ]
+}

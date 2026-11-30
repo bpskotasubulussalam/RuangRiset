@@ -1,0 +1,317 @@
+{
+  "phase": "A",
+  "id": "quizA",
+  "title": "Kuis Akhir Fase A — Fondasi Penelitian",
+  "intro": "Uji penguasaan Anda atas kesiapan meneliti, perumusan topik, dan masalah penelitian. Kerjakan seluruh soal tanpa batas waktu; hasil kuis ini menjadi syarat penerbitan sertifikat Fase A.",
+  "passingScore": 0.7,
+  "items": [
+    {
+      "id": "m1q1",
+      "skill": "kesiapan",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Unsur wajib sebuah penelitian adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pertanyaan + bukti + tata cara yang sistematis",
+          "correct": true,
+          "explain": "Ketiga unsur tersebut wajib ada. Apabila satu unsur hilang, kegiatan itu bukan penelitian."
+        },
+        {
+          "id": "b",
+          "text": "Judul menarik + banyak teori + dosen pembimbing terkenal",
+          "explain": "Hal tersebut merupakan pendukung, bukan unsur utama. Penelitian sederhana dengan tiga unsur lengkap tetap penelitian yang sah."
+        },
+        {
+          "id": "c",
+          "text": "Perangkat lunak statistik mahal + komputer canggih",
+          "explain": "Perangkat memang membantu, tetapi penelitian yang baik dapat lahir dari kertas dan pensil. Yang wajib tetap pertanyaan, bukti, dan tata cara."
+        }
+      ],
+      "explain": "Penelitian adalah rasa ingin tahu yang dijawab dengan bukti melalui tata cara yang sistematis."
+    },
+    {
+      "id": "m1q2",
+      "skill": "kesiapan",
+      "type": "tf",
+      "difficulty": 1,
+      "prompt": "Hasil penelitian yang menolak hipotesis sendiri merupakan kegagalan.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "explain": "Justru sebaliknya. Hipotesis yang ditolak berarti Anda memperoleh pengetahuan baru mengenai hal yang diteliti."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "correct": true,
+          "explain": "Hipotesis yang ditolak tetap menjadi hasil yang berharga selama dilaporkan dengan jujur."
+        }
+      ],
+      "explain": "Penelitian menguji dugaan, bukan membenarkan dugaan. Ketika hipotesis ditolak, ilmu pengetahuan tetap bertambah."
+    },
+    {
+      "id": "m1q3",
+      "skill": "kesiapan",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Rekan Anda memanipulasi data agar hipotesisnya 'terbukti'. Sebagai peneliti yang menjunjung integritas, yang Anda lakukan adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mengingatkan bahwa hal itu merupakan pelanggaran integritas dan merusak kepercayaan terhadap ilmu",
+          "correct": true,
+          "explain": "Data palsu pada akhirnya terungkap dan merusak reputasi; lebih baik hipotesis ditolak daripada kejujuran dikorbankan."
+        },
+        {
+          "id": "b",
+          "text": "Membantu, selama tidak diketahui pihak lain",
+          "explain": "Fabrikasi data merupakan pelanggaran berat, bukan sekadar kesalahan kecil."
+        },
+        {
+          "id": "c",
+          "text": "Diam karena menganggapnya bukan urusan Anda",
+          "explain": "Integritas ilmu merupakan tanggung jawab bersama. Sikap diam membiarkan pelanggaran berlanjut."
+        }
+      ],
+      "explain": "Integritas akademik adalah harga mati: jujur pada data, apa pun hasilnya."
+    },
+    {
+      "id": "m1q4",
+      "skill": "kesiapan",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Mengapa metode penelitian harus bersifat 'sistematis'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agar orang lain dapat mengikuti, memeriksa, dan mengulang langkahnya",
+          "correct": true,
+          "explain": "Sistematis berarti dapat diperiksa dan direplikasi — itulah yang membuat ilmu dapat dipercaya."
+        },
+        {
+          "id": "b",
+          "text": "Agar terlihat rumit dan ilmiah",
+          "explain": "Kerumitan bukan tujuan. Metode yang baik justru jelas dan mudah diikuti."
+        },
+        {
+          "id": "c",
+          "text": "Agar dosen pembimbing merasa puas",
+          "explain": "Kepuasan pembimbing merupakan tambahan. Tujuan utamanya adalah hasil yang dapat dipercaya dan diperiksa."
+        }
+      ],
+      "explain": "Sistematis berarti transparan dan dapat direplikasi — fondasi kepercayaan ilmiah."
+    },
+    {
+      "id": "m1q5",
+      "skill": "kesiapan",
+      "type": "order",
+      "difficulty": 2,
+      "prompt": "Urutkan alur berpikir ilmiah dalam penelitian dari awal hingga akhir:",
+      "items": [
+        "Mengamati fenomena yang memerlukan penjelasan",
+        "Merumuskan pertanyaan",
+        "Mengumpulkan bukti (data)",
+        "Menganalisis bukti",
+        "Menarik kesimpulan secara jujur"
+      ],
+      "explain": "Fenomena → pertanyaan → data → analisis → kesimpulan. Inilah inti sembilan tahap perjalanan penelitian Anda."
+    },
+    {
+      "id": "m2q1",
+      "skill": "topik",
+      "type": "mcq",
+      "difficulty": 1,
+      "prompt": "Rumusan topik yang baik adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fenomena + Kelompok + Konteks",
+          "correct": true,
+          "explain": "Ketiga unsur ini membuat topik Anda spesifik dan layak diteliti."
+        },
+        {
+          "id": "b",
+          "text": "Judul panjang + banyak teori + kata 'pengaruh'",
+          "explain": "Panjang tidak berarti spesifik. Banyak topik yang lemah bersembunyi di balik judul yang panjang."
+        },
+        {
+          "id": "c",
+          "text": "Topik yang sedang viral",
+          "explain": "Topik yang sedang tren dapat menjadi inspirasi, tetapi tanpa kelompok dan konteks yang jelas, topik Anda mengambang."
+        }
+      ],
+      "explain": "Fenomena + Kelompok + Konteks menghasilkan topik yang membumi."
+    },
+    {
+      "id": "m2q2",
+      "skill": "topik",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Manakah masalah penelitian yang paling layak?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Belum diketahui apakah ada hubungan antara jam tidur dan konsentrasi pada mahasiswa semester 3 di kampus X",
+          "correct": true,
+          "explain": "Terdapat kesenjangan pengetahuan yang spesifik dan layak diteliti — itulah ciri masalah penelitian yang baik."
+        },
+        {
+          "id": "b",
+          "text": "Mahasiswa sekarang kecanduan gawai dan hal itu menyedihkan",
+          "explain": "Ini keluhan bernada vonis, bukan kesenjangan yang dapat diteliti."
+        },
+        {
+          "id": "c",
+          "text": "Ingin membuktikan bahwa tidur tidak penting",
+          "explain": "Niat membuktikan sesuatu sejak awal justru menimbulkan bias. Penelitian berangkat dari pertanyaan, bukan dari agenda."
+        }
+      ],
+      "explain": "Masalah penelitian adalah kesenjangan pengetahuan yang spesifik dan dapat dijawab dengan data."
+    },
+    {
+      "id": "m2q3",
+      "skill": "topik",
+      "type": "tf",
+      "difficulty": 1,
+      "prompt": "Topik yang sudah banyak diteliti orang lain tidak boleh dipilih lagi.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "explain": "Tidak tepat. Kebaruan dapat berasal dari konteks, kelompok, atau metode yang berbeda, tidak harus topik yang belum pernah diteliti sama sekali."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "correct": true,
+          "explain": "Tepat. Replikasi pada konteks baru tetap berharga; 'baru' tidak berarti 'belum pernah ada sama sekali'."
+        }
+      ],
+      "explain": "Kebaruan dapat berupa konteks baru, kelompok baru, atau cara baru — bukan hanya topik yang belum pernah diteliti."
+    },
+    {
+      "id": "m2q4",
+      "skill": "topik",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Anda ingin meneliti 'pengaruh kerja paruh waktu terhadap IPK'. Data IPK hanya dapat diakses dengan izin resmi yang tidak mungkin Anda peroleh. Langkah terbaik adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menyesuaikan desain: meminta partisipan melaporkan IPK sendiri secara sukarela dan anonim, atau mengganti ukuran kinerja",
+          "correct": true,
+          "explain": "Utamakan kelayakan. Sesuaikan cara ukur dengan akses yang realistis, lalu sampaikan keterbatasannya secara jujur."
+        },
+        {
+          "id": "b",
+          "text": "Tetap menggunakan data IPK resmi, urusan izin menyusul",
+          "explain": "Rencana demikian berisiko gagal di tengah jalan dan berpotensi melanggar privasi."
+        },
+        {
+          "id": "c",
+          "text": "Mengganti seluruh topik dengan topik yang tidak Anda pedulikan",
+          "explain": "Tidak perlu meninggalkan topik yang Anda pedulikan; sesuaikan cara ukurnya, bukan buang kegelisahan Anda."
+        }
+      ],
+      "explain": "Kelayakan adalah penyaring utama: topik yang baik dengan akses yang mustahil tetap harus disesuaikan."
+    },
+    {
+      "id": "m2q5",
+      "skill": "topik",
+      "type": "match",
+      "difficulty": 2,
+      "prompt": "Jodohkan unsur rumusan topik dengan contohnya:",
+      "pairs": [
+        {
+          "left": "Fenomena",
+          "right": "Durasi tidur dan konsentrasi belajar"
+        },
+        {
+          "left": "Kelompok",
+          "right": "Mahasiswa semester 3"
+        },
+        {
+          "left": "Konteks",
+          "right": "Universitas X, semester ganjil 2026"
+        }
+      ],
+      "explain": "Fenomena = apa yang terjadi; Kelompok = pada siapa; Konteks = di mana dan kapan."
+    },
+    {
+      "id": "m2q6",
+      "skill": "topik",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Dosen pembimbing menyatakan bahwa topik Anda 'kurang baru'. Tanggapan yang paling tepat adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Menelusuri celah: konteks, kelompok, atau metode apa yang belum dijawab penelitian terdahulu, lalu tunjukkan celah tersebut",
+          "correct": true,
+          "explain": "Kebaruan merupakan kontribusi pada celah pengetahuan. Literatur membantu Anda menemukan celah, bukan mematikan topik."
+        },
+        {
+          "id": "b",
+          "text": "Mengganti topik sampai dosen tidak dapat memberi komentar",
+          "explain": "Menghindari umpan balik bukan strategi. Dialog dengan pembimbing justru mempertajam topik."
+        },
+        {
+          "id": "c",
+          "text": "Mengabaikannya karena yang penting lulus",
+          "explain": "Topik tanpa kebaruan akan menyulitkan Anda pada saat sidang. Lebih baik menelusuri celah sejak sekarang."
+        }
+      ],
+      "explain": "Kebaruan lahir dari membaca literatur dan menemukan celah — bukan dari mengganti topik secara terus-menerus."
+    },
+    {
+      "id": "fq-a1",
+      "skill": "topik",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Seorang mahasiswa mengamati banyak pelaku UMKM di sekitar rumahnya tidak mencatat penjualan, tetapi rajin berpromosi di media sosial. Langkah pertama yang paling tepat untuk mengubah pengamatan itu menjadi topik penelitian adalah…",
+      "options": [
+        {
+          "id": "a",
+          "text": "Merumuskan pertanyaan yang spesifik: bagaimana hubungan promosi media sosial dengan volume penjualan pada UMKM yang tidak mencatat penjualan di kelurahan X",
+          "correct": true,
+          "explain": "Pengamatan menjadi topik setelah dipertajam dengan formula Fenomena + Kelompok + Konteks sehingga dapat diteliti."
+        },
+        {
+          "id": "b",
+          "text": "Langsung membagikan kuesioner kepada seluruh UMKM di kota",
+          "explain": "Metode dipilih setelah pertanyaan penelitian jelas. Menyebarkan kuesioner tanpa pertanyaan yang tajam hanya menghasilkan data yang tidak terarah."
+        },
+        {
+          "id": "c",
+          "text": "Mengganti topik dengan isu lain karena UMKM dianggap terlalu sederhana",
+          "explain": "Topik yang membumi justru layak diteliti. Kesederhanaan objek bukan alasan untuk meninggalkan kegelisahan Anda."
+        }
+      ],
+      "explain": "Penelitian dimulai dari pengamatan yang dipertajam menjadi pertanyaan spesifik, bukan dari alat ukur yang dipilih lebih dulu."
+    },
+    {
+      "id": "fq-a2",
+      "skill": "kesiapan",
+      "type": "tf",
+      "difficulty": 2,
+      "prompt": "Penelitian yang baik harus selalu melahirkan teori baru; jika tidak, penelitian tersebut tidak berharga.",
+      "options": [
+        {
+          "id": "true",
+          "text": "Benar",
+          "explain": "Tidak tepat. Sebagian besar penelitian, termasuk skripsi, berkontribusi dengan menguji, mereplikasi, atau mengisi celah teori yang sudah ada."
+        },
+        {
+          "id": "false",
+          "text": "Salah",
+          "correct": true,
+          "explain": "Tepat. Kontribusi dapat berupa bukti baru pada konteks baru, bukan harus berupa teori yang sama sekali baru."
+        }
+      ],
+      "explain": "Nilai penelitian terletak pada jawaban jujur atas pertanyaan yang jelas, bukan pada kemegahan klaim kebaruan."
+    }
+  ]
+}

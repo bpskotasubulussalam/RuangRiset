@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["vite/client", "vite-plugin-pwa/client"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@content/*": ["../../content/*"],
+      "@risetku/sim": ["../../packages/sim/src/index.ts"],
+      "@risetku/navigator-rules": ["../../packages/navigator-rules/src/index.ts"]
+    }
+  },
+  "include": ["src", "../../content", "../../packages/sim/src", "../../packages/navigator-rules/src", "vite.config.ts"]
+}

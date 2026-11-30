@@ -1,0 +1,91 @@
+{
+  "id": "m4",
+  "stageId": "s4",
+  "order": 1,
+  "title": "Desain Penelitian: Cetak Biru Sebelum Membangun",
+  "estMinutes": 25,
+  "skills": [
+    "desain"
+  ],
+  "steps": [
+    {
+      "kind": "hook",
+      "title": "Rancang penelitian sebelum mengumpulkan data",
+      "body": "Desain penelitian menjelaskan bagaimana Anda akan menjawab pertanyaan: siapa yang diamati, apa yang diukur, kapan pengukuran dilakukan, dan apakah ada kelompok pembanding atau perlakuan.\n\nDesain perlu ditentukan sebelum pengumpulan data. Analisis yang rumit tidak dapat menggantikan rancangan yang tidak sesuai dengan pertanyaan penelitian."
+    },
+    {
+      "kind": "concept",
+      "title": "Dua kelompok desain penelitian",
+      "body": "- **Observasional:** peneliti mengamati kondisi tanpa memberikan perlakuan. Contohnya survei potong lintang, studi kohort, dan kasus-kontrol.\n- **Eksperimental:** peneliti memberikan perlakuan dan membandingkan hasilnya. Pengacakan penempatan peserta dan kelompok kontrol, bila dapat diterapkan, membantu memperkuat dasar penilaian sebab-akibat.\n\nDesain observasional umumnya lebih tepat untuk menggambarkan kondisi atau menilai hubungan. Kesimpulan sebab-akibat dari data observasional memerlukan asumsi dan strategi analisis tambahan; hubungan yang ditemukan tidak otomatis menunjukkan sebab-akibat."
+    },
+    {
+      "kind": "concept",
+      "title": "Ancaman validitas dan cara memilih desain",
+      "body": "Setiap desain memiliki kemungkinan penjelasan lain atas hasil penelitian. Hal ini disebut **ancaman terhadap validitas**. Beberapa contoh yang sering ditemui adalah:\n\n- **Peristiwa lain (history):** ada kejadian di luar perlakuan yang berlangsung bersamaan dan turut memengaruhi hasil.\n- **Perubahan alami (maturation):** peserta berubah seiring waktu, misalnya karena semakin terbiasa dengan lingkungan belajar.\n- **Perbedaan awal antarkelompok (selection):** kelompok yang dibandingkan memang sudah berbeda sebelum perlakuan diberikan.\n- **Peserta keluar (attrition):** peserta yang berhenti mengikuti penelitian berbeda dari peserta yang bertahan.\n\n**Bagaimana desain membantu mengurangi ancaman tersebut?**\n- **Eksperimen acak:** pengacakan dan kelompok pembanding membantu mengurangi perbedaan awal antarkelompok.\n- **Eksperimen semu:** menggunakan perlakuan dan pembanding tanpa pengacakan penuh. Hasilnya perlu ditafsirkan dengan memperhatikan kemungkinan perbedaan awal.\n- **Studi potong lintang:** mengamati kondisi pada satu periode. Desain ini relatif praktis, tetapi urutan waktu antarvariabel sering tidak dapat dipastikan.\n- **Studi longitudinal:** mengikuti subjek atau unit penelitian dari waktu ke waktu. Urutan perubahan dapat diamati, tetapi penelitian membutuhkan waktu dan perlu mengantisipasi peserta yang keluar.\n\n**Mulailah dari pertanyaan penelitian.** Pertanyaan tentang gambaran atau hubungan dapat dijawab dengan desain observasional yang sesuai. Pertanyaan tentang dampak suatu program memerlukan rancangan yang mampu membedakan pengaruh program dari penjelasan lain. Jika pengacakan tidak memungkinkan, jelaskan keterbatasan desain dan batasi kesimpulan yang ditarik.",
+      "keyTerms": [
+        {
+          "term": "Validitas internal",
+          "def": "Keyakinan bahwa hasil benar disebabkan perlakuan, bukan faktor lain."
+        },
+        {
+          "term": "Validitas eksternal",
+          "def": "Ketergeneralisasian hasil ke populasi, tempat, dan waktu lain."
+        },
+        {
+          "term": "Bias pemilihan mandiri",
+          "def": "Bias yang muncul ketika peserta memilih sendiri kelompoknya sehingga kelompok yang dibandingkan dapat berbeda sejak awal."
+        },
+        {
+          "term": "Atrisi",
+          "def": "Kehilangan subjek secara bertahap selama penelitian berjalan."
+        }
+      ],
+      "sources": [
+        {
+          "author": "Kerlinger, F. N., & Lee, H. B.",
+          "year": "2000",
+          "title": "Foundations of Behavioral Research (4th ed.)",
+          "note": "Klasifikasi desain dan ancaman validitas klasik."
+        },
+        {
+          "author": "Shadish, W. R., Cook, T. D., & Campbell, D. T.",
+          "year": "2002",
+          "title": "Experimental and Quasi-Experimental Designs for Generalized Causal Inference",
+          "note": "Rujukan utama inferensi kausal dan desain penelitian."
+        },
+        {
+          "author": "Creswell, J. W.",
+          "year": "2018",
+          "title": "Research Design (5th ed.)",
+          "note": "Pertimbangan praktis dalam memilih desain."
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "title": "Contoh: hubungan konsumsi kopi dan IPK",
+      "body": "Sebuah survei menemukan bahwa mahasiswa yang minum kopi memiliki IPK lebih tinggi. Apakah ini berarti kopi menyebabkan kenaikan IPK? Belum tentu. Bisa jadi ada faktor lain, misalnya kebiasaan belajar atau pola tidur, yang berkaitan dengan konsumsi kopi sekaligus IPK. Faktor seperti ini disebut **variabel perancu**.\n\nData observasional dapat menunjukkan hubungan, tetapi belum cukup untuk memastikan penyebabnya. Untuk menilai dampak suatu perlakuan, peneliti perlu merancang pembanding yang memadai dan mempertimbangkan faktor lain yang dapat memengaruhi hasil."
+    },
+    {
+      "kind": "try",
+      "title": "Pilih desain untuk pertanyaan Anda",
+      "body": "Untuk setiap pertanyaan, jawab: perlu membandingkan kelompok? menuntut kesimpulan sebab-akibat? memungkinkan pengacakan? berapa kali pengukuran dilakukan?\n\nTulis desain Anda di Ruang Kerja: jenis desain, siapa partisipannya, apa yang diukur, kapan, dan apa pembandingnya. Akui keterbatasan dengan jujur — itu justru kekuatan, bukan kelemahan."
+    },
+    {
+      "kind": "summary",
+      "title": "Inti materi",
+      "body": "**Pilih desain berdasarkan pertanyaan penelitian dan kondisi lapangan. Kekuatan kesimpulan harus sejalan dengan kemampuan desain dalam menyingkirkan penjelasan alternatif.**"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-m4-deliverable",
+      "type": "deliverable",
+      "title": "Artefak: desain penelitian",
+      "ref": "desain",
+      "skill": "desain",
+      "prompt": "Tulis desain Anda: jenis (observasional/eksperimen/quasi-eksperimen), partisipan, apa yang diukur, kapan, pembanding, serta keterbatasan yang Anda sadari.",
+      "offlineOk": true
+    }
+  ]
+}

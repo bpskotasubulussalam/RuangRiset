@@ -1,0 +1,91 @@
+{
+  "id": "m3",
+  "stageId": "s3",
+  "order": 1,
+  "title": "Pertanyaan, Tujuan, dan Hipotesis yang Selaras",
+  "estMinutes": 28,
+  "skills": [
+    "pertanyaan",
+    "hipotesis"
+  ],
+  "steps": [
+    {
+      "kind": "hook",
+      "title": "Pertanyaan yang jelas memandu penelitian",
+      "body": "Saat menyusun skripsi, kebingungan sering muncul karena pertanyaan penelitiannya belum cukup jelas. Padahal, pertanyaan inilah yang menjadi acuan untuk menentukan tujuan, data yang dibutuhkan, dan cara analisis.\n\nPertanyaan penelitian dapat disusun dan diperbaiki. Mulailah dengan menentukan hal yang ingin diketahui, lalu batasi kelompok dan konteksnya."
+    },
+    {
+      "kind": "concept",
+      "title": "Tiga tipe pertanyaan",
+      "body": "- **Deskriptif**: *Bagaimana gambaran kualitas tidur mahasiswa semester 3?* → menjawab dengan deskripsi.\n- **Komparatif**: *Apakah ada perbedaan konsentrasi antara mahasiswa yang tidur cukup dan yang tidur kurang?* → membandingkan kelompok.\n- **Asosiatif**: *Apakah ada hubungan antara durasi tidur dan konsentrasi?* → mencari hubungan antardua variabel.\n\nTipe pertanyaan **menentukan keluarga metode analisis**. Inilah kunci yang akan digunakan menu Pilih Metode Analisis pada tahap berikutnya."
+    },
+    {
+      "kind": "concept",
+      "title": "Rantai keselarasan penelitian",
+      "body": "Unsur-unsur penelitian perlu saling terhubung:\n\n**Masalah → Pertanyaan → Tujuan → Hipotesis → Variabel → Metode**\n\n- **Tujuan** menyatakan apa yang hendak dicapai untuk menjawab pertanyaan. Biasanya diawali dengan kata 'mengetahui', 'mendeskripsikan', atau 'menguji'.\n- **Hipotesis** merupakan dugaan sementara untuk pertanyaan yang memang menguji perbedaan atau hubungan. H0 menyatakan tidak ada perbedaan atau hubungan sesuai rumusan uji; H1 menyatakan ada.\n- **Variabel dan metode** menjelaskan apa yang diukur serta bagaimana pertanyaan akan dijawab.\n\nPeriksa hubungan antarunsur setiap kali rumusan masalah berubah. Tujuan, variabel, dan metode mungkin perlu disesuaikan agar penelitian tetap konsisten."
+    },
+    {
+      "kind": "concept",
+      "title": "Memeriksa keselarasan dan merumuskan hipotesis",
+      "body": "Keselarasan bukan sekadar format proposal. Keselarasan membantu memastikan bahwa metode yang dipilih benar-benar menjawab pertanyaan penelitian. Perhatikan contoh berikut.\n\n- **Masalah:** mahasiswa mengeluhkan sulit berkonsentrasi pada pagi hari; hubungan durasi tidur dengan konsentrasi di kampus X belum diketahui.\n- **Pertanyaan:** apakah terdapat hubungan antara durasi tidur dan skor konsentrasi belajar mahasiswa semester 3 di kampus X?\n- **Tujuan:** mengetahui arah dan kekuatan hubungan antara durasi tidur dan skor konsentrasi pada kelompok tersebut.\n- **Hipotesis penelitian:** terdapat hubungan positif antara durasi tidur dan skor konsentrasi.\n- **Variabel:** durasi tidur (jam) dan skor konsentrasi dari instrumen yang telah ditetapkan.\n- **Metode:** korelasi Pearson dapat dipertimbangkan jika hubungan linear dan asumsi yang relevan terpenuhi; alternatif lain perlu dipertimbangkan sesuai karakter data.\n\nJika pertanyaan berubah, periksa kembali tujuan, hipotesis, variabel, dan metode. Perubahan pada satu bagian sering berdampak pada bagian lain.\n\n**Pilih bentuk hipotesis dengan alasan.** Hipotesis *berarah* menyebut arah hubungan atau perbedaan, misalnya hubungan positif. Hipotesis *tidak berarah* hanya menyatakan bahwa hubungan atau perbedaan diperkirakan ada. Gunakan hipotesis berarah jika teori atau temuan sebelumnya memberikan dasar yang memadai.\n\n**Bedakan hipotesis penelitian dan hipotesis statistik.** Hipotesis penelitian ditulis sebagai pernyataan substantif mengenai variabel. H0 dan H1 merupakan rumusan statistik yang digunakan dalam pengujian. Pertanyaan deskriptif seperti 'bagaimana gambaran kualitas tidur?' tidak selalu memerlukan hipotesis karena tidak sedang menguji dugaan hubungan atau perbedaan.",
+      "keyTerms": [
+        {
+          "term": "Hipotesis berarah",
+          "def": "Dugaan yang menyebutkan arah hubungan atau perbedaan secara eksplisit."
+        },
+        {
+          "term": "H0 (hipotesis nol)",
+          "def": "Pernyataan tidak adanya efek, menjadi posisi yang diuji data."
+        },
+        {
+          "term": "Definisi operasional",
+          "def": "Cara variabel diukur sehingga dapat diamati dan direplikasi."
+        },
+        {
+          "term": "Pergeseran makna konstruk",
+          "def": "Perubahan makna konsep ketika diterjemahkan dari pertanyaan penelitian menjadi indikator dan alat ukur."
+        }
+      ],
+      "sources": [
+        {
+          "author": "Creswell, J. W., & Guetterman, W. L.",
+          "year": "2019",
+          "title": "Educational Research: Planning, Conducting, and Evaluating Quantitative and Qualitative Research (6th ed.)",
+          "note": "Keselarasan pertanyaan, tujuan, dan hipotesis."
+        },
+        {
+          "author": "Sugiyono",
+          "year": "2019",
+          "title": "Metode Penelitian Kuantitatif, Kualitatif, dan R&D",
+          "note": "Referensi standar perkuliahan metodologi di Indonesia."
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "title": "Satu rantai yang utuh",
+      "body": "- Masalah: belum diketahui hubungan antara tidur dan konsentrasi di kampus X.\n- Pertanyaan: apakah ada hubungan antara durasi tidur dan skor konsentrasi mahasiswa semester 3?\n- Tujuan: mengetahui hubungan antara durasi tidur dan skor konsentrasi.\n- Hipotesis H1: ada hubungan positif; H0: tidak ada hubungan.\n- Variabel: durasi tidur (jam, rasio), skor konsentrasi (tes, interval).\n- Metode: korelasi Pearson (jika syarat terpenuhi).\n\nPerhatikan: semuanya berada pada **satu garis lurus**. Itulah keselarasan."
+    },
+    {
+      "kind": "try",
+      "title": "Bangun rantai keselarasan Anda",
+      "body": "Buka Ruang Kerja → Cek Hubungan Antarbagian, lalu periksa hubungan masalah, pertanyaan, tujuan, hipotesis, variabel, dan metode. Anda dapat menyinkronkan elemen yang sudah ditulis di Hasil Kerja. Panel pemeriksaan menandai bagian yang masih terputus dengan indikator kuning.\n\nTidak perlu sempurna sekarang — penelitian bersifat iteratif. Yang penting, setiap elemen punya pasangan."
+    },
+    {
+      "kind": "summary",
+      "title": "Inti materi",
+      "body": "**Pertanyaan penelitian menjadi acuan bagi tujuan, hipotesis, variabel, dan metode. Pastikan seluruh bagian menjawab persoalan yang sama.**"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-m3-deliverable",
+      "type": "deliverable",
+      "title": "Artefak: pertanyaan dan tujuan",
+      "ref": "pertanyaan",
+      "skill": "pertanyaan",
+      "prompt": "Tulis 1–3 pertanyaan penelitian, kemudian susun tujuan untuk masing-masing pertanyaan. Tambahkan hipotesis (H0 dan H1) untuk pertanyaan komparatif atau asosiatif.",
+      "offlineOk": true
+    }
+  ]
+}

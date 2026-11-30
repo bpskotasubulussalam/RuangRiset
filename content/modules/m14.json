@@ -1,0 +1,98 @@
+{
+  "id": "m14",
+  "stageId": "s9",
+  "order": 1,
+  "title": "Naskah Utuh: Merangkai Seluruh Artefak",
+  "estMinutes": 24,
+  "skills": [
+    "interpretasi",
+    "kesiapan"
+  ],
+  "steps": [
+    {
+      "kind": "hook",
+      "title": "Hasil setiap tahap menjadi bahan naskah",
+      "body": "Periksa kembali hasil kerja Anda di Ruang Kerja: rumusan masalah, pertanyaan, tujuan, hipotesis, variabel, desain, instrumen, rencana analisis, hingga draf hasil. Semua bagian tersebut menjadi bahan untuk menyusun naskah penelitian.\n\nNaskah akhir tidak terbentuk hanya dengan menyalin hasil kerja. Anda tetap perlu menata alur, menambahkan teori dan penelitian terdahulu, memeriksa konsistensi angka, serta menyesuaikan format dengan pedoman kampus."
+    },
+    {
+      "kind": "concept",
+      "title": "Peta Artefak ke Bab Skripsi",
+      "body": "- **BAB 1 Pendahuluan**: masalah + pertanyaan + tujuan + manfaat.\n- **BAB 2 Tinjauan Pustaka**: teori + penelitian terdahulu + kerangka berpikir + hipotesis.\n- **BAB 3 Metode**: desain + variabel + populasi/sampel + instrumen + rencana analisis.\n- **BAB 4 Hasil**: profil data + statistik deskriptif + hasil uji + interpretasi awal.\n- **BAB 5 Penutup**: kesimpulan (jawab pertanyaan penelitian) + saran + keterbatasan.\n\nKesimpulan yang baik **menjawab pertanyaan penelitian secara langsung**, bukan mengulang teori."
+    },
+    {
+      "kind": "concept",
+      "title": "Revisi bagian dari proses penelitian",
+      "body": "Setiap kali Anda menyimpan hasil kerja, sistem membuat versi baru. Riwayat tersebut membantu Anda melihat perubahan dan kembali memeriksa keputusan yang pernah dibuat.\n\nCatat masukan pembimbing, tentukan bagian yang perlu diperbaiki, lalu simpan hasil revisinya. Tujuannya bukan menghindari revisi, melainkan memastikan setiap perubahan memiliki alasan yang jelas dan dapat ditelusuri."
+    },
+    {
+      "kind": "concept",
+      "title": "Menyusun hasil kerja menjadi naskah dan memeriksanya",
+      "body": "Gunakan hasil dari setiap tahap sebagai bahan awal penulisan. Susunannya dapat disesuaikan dengan pedoman kampus, tetapi secara umum pemetaannya sebagai berikut.\n\n- **Bab I (Pendahuluan):** fenomena, latar belakang, rumusan masalah, pertanyaan, tujuan, dan manfaat penelitian.\n- **Bab II (Tinjauan Pustaka):** teori, penelitian terdahulu, kerangka berpikir, serta hipotesis bila diperlukan.\n- **Bab III (Metode):** desain, variabel dan definisi operasional, populasi dan sampel, instrumen, prosedur pengumpulan data, serta rencana analisis.\n- **Bab IV (Hasil dan Pembahasan):** gambaran data, hasil analisis, dan pembahasan yang mengaitkan temuan dengan pertanyaan serta literatur.\n- **Bab V (Kesimpulan dan Saran):** jawaban ringkas atas pertanyaan penelitian, keterbatasan, dan saran yang diturunkan dari temuan.\n\n**Periksa tiga hal sebelum naskah dikirimkan.**\n1. **Keselarasan:** pastikan pertanyaan, tujuan, variabel, metode, hasil, dan kesimpulan masih saling berkaitan setelah revisi.\n2. **Konsistensi angka:** cocokkan angka pada abstrak, teks, dan tabel dengan hasil analisis yang sama.\n3. **Keterbatasan:** jelaskan dampak pilihan desain, teknik sampling, instrumen, atau data terhadap kesimpulan.\n\nGunakan riwayat versi di Ruang Kerja untuk menelusuri perubahan. Pastikan draf akhir tetap mengikuti arahan pembimbing dan pedoman penulisan di perguruan tinggi Anda.",
+      "keyTerms": [
+        {
+          "term": "Benang merah",
+          "def": "Konsistensi pertanyaan–metode–hasil–kesimpulan di seluruh naskah."
+        },
+        {
+          "term": "Bentuk lampau pada bagian metode",
+          "def": "Dalam laporan penelitian yang telah selesai, langkah yang sudah dilakukan umumnya ditulis dalam bentuk lampau. Ikuti pedoman penulisan kampus."
+        },
+        {
+          "term": "Keterbatasan",
+          "def": "Pengakuan jujur batas desain, beserta dampaknya pada interpretasi."
+        },
+        {
+          "term": "Riwayat versi",
+          "def": "Jejak perubahan artefak yang mendokumentasikan perkembangan penelitian."
+        }
+      ],
+      "sources": [
+        {
+          "author": "American Psychological Association",
+          "year": "2020",
+          "title": "Publication Manual (7th ed.)",
+          "note": "Struktur manuskrip empiris dan konvensi penulisan."
+        },
+        {
+          "author": "Creswell, J. W., & Guetterman, W. L.",
+          "year": "2019",
+          "title": "Educational Research (6th ed.)",
+          "note": "Dari proposal hingga laporan akhir; alur antarbab."
+        },
+        {
+          "author": "Walliman, N.",
+          "year": "2013",
+          "title": "Your Undergraduate Dissertation: The Essential Guide for Success (2nd ed.)",
+          "note": "SAGE Publications. Panduan tahapan proyek/disertasi sarjana, dari pemilihan topik hingga struktur naskah.",
+          "url": "https://us.sagepub.com/en-us/nam/node/57078"
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "title": "Contoh Kesimpulan yang Menjawab",
+      "body": "Pertanyaan: 'Apakah terdapat hubungan antara durasi tidur dan konsentrasi?'\n\nKesimpulan yang kurang baik: 'Tidur sangat penting bagi kesehatan manusia secara umum.' (mengambang dan tidak menjawab pertanyaan)\n\nKesimpulan yang baik: 'Terdapat hubungan positif sedang antara durasi tidur dan skor konsentrasi pada mahasiswa semester 3 kampus X (r = 0,42). Temuan tersebut mendukung H1, dengan keterbatasan desain potong lintang.' (menjawab langsung, jujur, dan terukur)"
+    },
+    {
+      "kind": "try",
+      "title": "Rangkai dan Ekspor Portofolio",
+      "body": "Buka Ruang Kerja, lengkapi artefak yang masih kosong, lalu periksa menu Cek Hubungan Antarbagian hingga seluruh indikator berwarna hijau. Setelah itu **ekspor portofolio** melalui menu Pengaturan.\n\nBerkas hasil ekspor menjadi bahan perangkai naskah Anda. Bawakan kepada pembimbing, diskusikan, revisi, lalu simpan versi barunya. Dengan langkah ini, tuntas sudah seluruh perjalanan pembelajaran Anda."
+    },
+    {
+      "kind": "summary",
+      "title": "Inti materi",
+      "body": "**Naskah penelitian disusun dengan merangkai hasil kerja yang saling selaras, menambahkan landasan pustaka, lalu memeriksa kembali angka, metode, dan batas kesimpulan.**"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-m14-deliverable",
+      "type": "deliverable",
+      "title": "Artefak: Draf Naskah (Dirangkai)",
+      "ref": "draft",
+      "skill": "interpretasi",
+      "prompt": "Rangkai kerangka naskah: BAB 1–5 beserta poin-poin dari artefak Anda. Tandai bagian yang masih perlu dilengkapi.",
+      "offlineOk": true
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "m2",
+  "stageId": "s2",
+  "order": 1,
+  "title": "Menentukan Topik dan Merumuskan Masalah Penelitian",
+  "estMinutes": 25,
+  "skills": [
+    "topik"
+  ],
+  "steps": [
+    {
+      "kind": "hook",
+      "title": "Topik penelitian bisa berangkat dari hal terdekat",
+      "body": "Perhatikan hal-hal yang Anda temui sehari-hari: antrean kantin, kebiasaan mahasiswa menggunakan media sosial, atau hubungan waktu tidur dengan konsentrasi belajar. Hal sederhana seperti ini dapat menjadi topik penelitian jika dirumuskan dengan jelas.\n\nUntuk skripsi, pilih topik yang benar-benar ingin Anda pahami dan memungkinkan untuk diteliti dengan waktu, data, serta sumber daya yang tersedia."
+    },
+    {
+      "kind": "concept",
+      "title": "Rumusan topik: F + K + K",
+      "body": "**Fenomena + Kelompok + Konteks.**\n\n- Fenomena: apa yang terjadi? (durasi tidur dan konsentrasi)\n- Kelompok: pada siapa? (mahasiswa semester 3)\n- Konteks: di mana dan kapan? (universitas X, semester ganjil)\n\nUji dengan empat pertanyaan: **menarik** bagi Anda? **Layak** (datanya bisa Anda peroleh)? **Baru** (belum terjawab sepenuhnya dalam konteks Anda)? **Etis** (tidak merugikan partisipan)?"
+    },
+    {
+      "kind": "concept",
+      "title": "Dari fenomena ke celah penelitian",
+      "body": "Tidak semua hal yang terasa mengganggu perlu dijadikan masalah penelitian. Masalah yang layak diteliti biasanya muncul dari satu atau beberapa sumber berikut.\n\n**1. Masalah di lapangan.** Ada kondisi yang belum sesuai harapan. Contohnya, layanan digital sudah tersedia, tetapi belum banyak digunakan oleh warga lanjut usia.\n\n**2. Perbedaan penjelasan teori.** Beberapa teori memberikan penjelasan atau dugaan yang berbeda terhadap suatu fenomena. Perbedaan itu dapat diperiksa melalui penelitian.\n\n**3. Celah penelitian.** Penelitian terdahulu belum menjawab pertanyaan tertentu. Celah tersebut dapat berkaitan dengan kelompok yang belum diteliti, variabel yang belum diperiksa, metode yang berbeda, atau hasil penelitian yang belum konsisten.\n\n**Cara mulai menelusuri penelitian terdahulu.** Cari 5–10 artikel yang relevan, utamakan terbitan beberapa tahun terakhir, lalu catat siapa yang diteliti, variabel yang digunakan, dan keterbatasan yang disebutkan penulis. Dari perbandingan itu, Anda dapat melihat bagian mana yang masih perlu dikaji.\n\n**Periksa dua hal sebelum menetapkan topik.**\n- **Manfaat:** siapa yang dapat menggunakan hasil penelitian, dan keputusan apa yang bisa terbantu?\n- **Kelayakan:** apakah data dapat diakses dan penelitian dapat diselesaikan dengan waktu, biaya, serta kemampuan yang tersedia?\n\nTopik yang penting tetapi tidak mungkin dikerjakan perlu dipersempit. Sebaliknya, topik yang mudah dikerjakan tetapi tidak memiliki tujuan yang jelas juga perlu ditinjau kembali.",
+      "keyTerms": [
+        {
+          "term": "Celah penelitian (research gap)",
+          "def": "Celah pengetahuan yang belum dijawab penelitian terdahulu."
+        },
+        {
+          "term": "Peta penelitian terkini",
+          "def": "Peta capaian penelitian terbaru pada suatu bidang."
+        },
+        {
+          "term": "Signifikansi masalah",
+          "def": "Dampak nyata bila masalah dibiarkan tidak terjawab."
+        },
+        {
+          "term": "Kelayakan penelitian",
+          "def": "Kelayakan praktis ditinjau dari waktu, biaya, akses, dan kemampuan peneliti."
+        }
+      ],
+      "sources": [
+        {
+          "author": "Arikunto, S.",
+          "year": "2019",
+          "title": "Prosedur Penelitian: Suatu Pendekatan Praktik (Edisi Revisi)",
+          "note": "Sumber penggalian masalah dan kriteria kelayakan penelitian."
+        },
+        {
+          "author": "Neuman, W. L.",
+          "year": "2014",
+          "title": "Social Research Methods: Qualitative and Quantitative Approaches (7th ed.)",
+          "note": "Review literatur dan perumusan pertanyaan penelitian."
+        },
+        {
+          "author": "BPS Kota Jakarta Timur",
+          "year": "2025",
+          "title": "Kota Jakarta Timur Dalam Angka 2025",
+          "note": "Sumber fenomena statistik aktual untuk inspirasi masalah penelitian."
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "title": "Membandingkan beberapa kandidat topik",
+      "body": "- *Pengaruh media sosial terhadap seluruh mahasiswa Indonesia* — cakupannya terlalu luas untuk skripsi dengan waktu dan sumber daya terbatas.\n- *Hubungan penggunaan media sosial sebelum tidur dengan kualitas tidur mahasiswa di asrama tertentu* — lebih terarah; kelompok, variabel, dan konteksnya dapat ditentukan.\n- *Apakah dosen X tidak kompeten?* — rumusan ini menghakimi seseorang dan belum menunjukkan variabel yang dapat diukur.\n\nTopik yang lebih siap diteliti biasanya memiliki batas kelompok dan konteks yang jelas, serta dapat dijawab dengan data yang dapat Anda peroleh secara etis."
+    },
+    {
+      "kind": "try",
+      "title": "Rumuskan masalah yang dapat diteliti",
+      "body": "Masalah penelitian dapat berangkat dari **perbedaan antara kondisi yang diharapkan dan kondisi yang terjadi**, atau dari pertanyaan yang belum terjawab oleh penelitian sebelumnya.\n\nContoh: *Tidur yang cukup diduga mendukung konsentrasi. Namun, sebagian mahasiswa di kampus X masih tidur kurang dari lima jam. Belum diketahui bagaimana hubungan durasi tidur dengan skor konsentrasi mereka.*\n\nTuliskan masalah tersebut dalam satu paragraf di Ruang Kerja. Jelaskan kondisi yang diamati, hal yang belum diketahui, dan alasan mengapa hal itu penting untuk diteliti."
+    },
+    {
+      "kind": "summary",
+      "title": "Inti materi",
+      "body": "**Topik yang baik memiliki batas yang jelas, penting untuk dipahami, dan dapat dijawab dengan data yang realistis untuk dikumpulkan.**\n\nHasil tahap ini: kandidat topik dan rumusan masalah penelitian."
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-m2-deliverable",
+      "type": "deliverable",
+      "title": "Artefak: rumusan masalah",
+      "ref": "masalah",
+      "skill": "topik",
+      "prompt": "Tulis rumusan masalah Anda: harapan dibandingkan kenyataan, atau hal yang belum diketahui. Akhiri dengan alasan mengapa masalah ini penting diteliti.",
+      "offlineOk": true
+    }
+  ]
+}

@@ -1,0 +1,1637 @@
+{
+  "version": 4,
+  "questions": [
+    {
+      "id": "goal",
+      "prompt": "Apa tujuan utama analisis Anda?",
+      "help": "Pilih tujuan berdasarkan pertanyaan penelitian, bukan berdasarkan uji yang Anda kenal.",
+      "options": [
+        {
+          "value": "describe",
+          "label": "Mendeskripsikan data",
+          "hint": "Merangkum pola, sebaran, profil, dan kualitas data tanpa uji hipotesis."
+        },
+        {
+          "value": "compare",
+          "label": "Membandingkan kelompok atau kondisi",
+          "hint": "Menilai perbedaan outcome antar kelompok atau sebelum–sesudah."
+        },
+        {
+          "value": "associate",
+          "label": "Mengukur hubungan atau asosiasi",
+          "hint": "Menilai apakah dua variabel bergerak bersama atau saling berasosiasi."
+        },
+        {
+          "value": "predict",
+          "label": "Memprediksi atau menjelaskan outcome",
+          "hint": "Memodelkan outcome menggunakan satu atau beberapa prediktor."
+        },
+        {
+          "value": "goodness_of_fit",
+          "label": "Menguji kesesuaian proporsi kategori",
+          "hint": "Membandingkan frekuensi kategori yang diamati dengan proporsi teoretis."
+        }
+      ]
+    },
+    {
+      "id": "outcome_scale",
+      "prompt": "Bagaimana skala pengukuran variabel outcome utama?",
+      "help": "Jangan hanya melihat apakah nilainya tersimpan sebagai angka: kode 1=Ya dan 2=Tidak tetap data nominal. Satu butir Likert (1–5) bersifat ordinal; skor total/rerata dari banyak butir yang disusun sebagai skala umumnya diperlakukan numerik. Kategori ordinal berbentuk teks harus dikodekan ke angka sesuai urutannya sebelum dihitung; StatLab tidak menebak urutannya.",
+      "showIf": {
+        "question": "goal",
+        "in": [
+          "compare",
+          "associate",
+          "predict"
+        ]
+      },
+      "options": [
+        {
+          "value": "numeric_continuous",
+          "label": "Numerik kontinu / interval-rasio",
+          "hint": "Contoh: pendapatan, tinggi badan, durasi, skor komposit yang diperlakukan numerik."
+        },
+        {
+          "value": "numeric_discrete",
+          "label": "Numerik diskret",
+          "hint": "Hasil menghitung (bilangan bulat ≥ 0), mis. jumlah anak atau jumlah kunjungan. Jarak antar angka bermakna."
+        },
+        {
+          "value": "ordinal",
+          "label": "Ordinal",
+          "hint": "Contoh: tingkat kepuasan atau satu butir Likert."
+        },
+        {
+          "value": "nominal",
+          "label": "Nominal / kategorik",
+          "hint": "Contoh: jenis kelamin, status bekerja, ya/tidak, wilayah."
+        }
+      ]
+    },
+    {
+      "id": "nominal_levels",
+      "prompt": "Berapa kategori pada variabel nominal tersebut?",
+      "help": "Pilihan metode berbeda untuk dua kategori (mis. Ya/Tidak) dan untuk tiga kategori atau lebih. McNemar, Cochran Q, Fisher 2×2, dan regresi logistik biner hanya berlaku untuk outcome dua kategori.",
+      "options": [
+        {
+          "value": "binary",
+          "label": "Dua kategori (biner)",
+          "hint": "Contoh: Ya/Tidak, lulus/tidak lulus."
+        },
+        {
+          "value": "multi",
+          "label": "Tiga kategori atau lebih",
+          "hint": "Contoh: jenis pekerjaan, wilayah, jenis layanan."
+        }
+      ],
+      "showIf": [
+        {
+          "question": "goal",
+          "in": [
+            "compare",
+            "predict"
+          ]
+        },
+        {
+          "question": "outcome_scale",
+          "in": [
+            "nominal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group_count",
+      "prompt": "Berapa kelompok atau kondisi yang dibandingkan?",
+      "showIf": {
+        "question": "goal",
+        "in": [
+          "compare"
+        ]
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Satu kelompok dibandingkan dengan nilai acuan",
+          "hint": "Contoh: rata-rata satu kelompok dibandingkan dengan standar yang ditetapkan sebelumnya."
+        },
+        {
+          "value": "2",
+          "label": "Dua kelompok atau dua kondisi",
+          "hint": "Contoh: wilayah A dan B, atau sebelum dan sesudah."
+        },
+        {
+          "value": "3plus",
+          "label": "Tiga kelompok/kondisi atau lebih",
+          "hint": "Contoh: membandingkan beberapa kecamatan atau tiga waktu pengukuran."
+        }
+      ]
+    },
+    {
+      "id": "observation_design",
+      "prompt": "Bagaimana hubungan antar-pengamatan pada kelompok/kondisi yang dibandingkan?",
+      "help": "Independensi ditentukan oleh rancangan pengumpulan data. Uji statistik tidak dapat membuktikannya hanya dari angka yang terkumpul.",
+      "showIf": [
+        {
+          "question": "goal",
+          "in": [
+            "compare"
+          ]
+        },
+        {
+          "question": "group_count",
+          "in": [
+            "2",
+            "3plus"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "value": "independent",
+          "label": "Kelompok independen",
+          "hint": "Unit pada satu kelompok berbeda dari unit pada kelompok lain; tidak ada pencocokan subjek."
+        },
+        {
+          "value": "dependent",
+          "label": "Subjek yang sama diukur berulang atau dipasangkan secara eksplisit",
+          "hint": "Dua kondisi (sebelum–sesudah, pasangan terjodoh) atau tiga kondisi/waktu atau lebih pada subjek yang sama."
+        },
+        {
+          "value": "unknown",
+          "label": "Belum yakin",
+          "hint": "Struktur subjek/pasangan belum dapat dipastikan."
+        }
+      ]
+    },
+    {
+      "id": "predictor_scale",
+      "prompt": "Bagaimana skala pengukuran variabel kedua yang akan dihubungkan dengan outcome?",
+      "help": "Untuk korelasi, skala dan bentuk hubungan kedua variabel sama-sama penting.",
+      "showIf": {
+        "question": "goal",
+        "in": [
+          "associate"
+        ]
+      },
+      "options": [
+        {
+          "value": "numeric",
+          "label": "Numerik (kontinu/diskret)",
+          "hint": "Nilai memiliki jarak numerik yang bermakna."
+        },
+        {
+          "value": "ordinal",
+          "label": "Ordinal",
+          "hint": "Peringkat atau kategori berurutan."
+        },
+        {
+          "value": "nominal",
+          "label": "Nominal/kategorik",
+          "hint": "Kategori tanpa urutan."
+        }
+      ]
+    },
+    {
+      "id": "relationship_form",
+      "prompt": "Hubungan seperti apa yang menjadi sasaran analisis?",
+      "help": "Pertanyaan ini hanya muncul bila kedua variabel numerik. Jangan memilih Pearson hanya karena kedua kolom berbentuk angka: buat scatterplot terlebih dahulu. Bila salah satu variabel ordinal atau keduanya kategorik, bentuk hubungan sudah ditentukan oleh skalanya.",
+      "showIf": [
+        {
+          "question": "goal",
+          "in": [
+            "associate"
+          ]
+        },
+        {
+          "question": "outcome_scale",
+          "in": [
+            "numeric_continuous",
+            "numeric_discrete"
+          ]
+        },
+        {
+          "question": "predictor_scale",
+          "in": [
+            "numeric"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "value": "linear",
+          "label": "Hubungan linear",
+          "hint": "Perubahan satu variabel berhubungan secara linear dengan variabel lain; periksa scatterplot."
+        },
+        {
+          "value": "monotonic",
+          "label": "Hubungan monoton / berdasarkan urutan",
+          "hint": "Arah hubungan relatif konsisten, tetapi tidak harus membentuk garis lurus."
+        },
+        {
+          "value": "unknown",
+          "label": "Belum diketahui",
+          "hint": "Perlu eksplorasi grafik sebelum menetapkan bentuk hubungan."
+        }
+      ]
+    },
+    {
+      "id": "predictor_count",
+      "prompt": "Berapa prediktor yang akan dimasukkan ke model?",
+      "showIf": {
+        "question": "goal",
+        "in": [
+          "predict"
+        ]
+      },
+      "options": [
+        {
+          "value": "one",
+          "label": "Satu prediktor",
+          "hint": "Satu variabel penjelas utama."
+        },
+        {
+          "value": "many",
+          "label": "Dua atau lebih prediktor",
+          "hint": "Beberapa variabel penjelas digunakan bersama-sama."
+        }
+      ],
+      "help": "Hitung jumlah variabel penjelas yang benar-benar masuk model (variabel kategorik dengan k kategori memakai k−1 dummy)."
+    },
+    {
+      "id": "predictor_type",
+      "prompt": "Apakah prediktor yang digunakan semuanya numerik?",
+      "help": "Prediktor numerik dapat langsung masuk model linear. Prediktor kategorik harus dikodekan (dummy/kontras) dengan kategori acuan yang ditetapkan, dan koefisiennya ditafsirkan terhadap acuan tersebut.",
+      "showIf": [
+        {
+          "question": "goal",
+          "in": [
+            "predict"
+          ]
+        },
+        {
+          "question": "outcome_scale",
+          "in": [
+            "numeric_continuous",
+            "numeric_discrete"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "value": "numeric_only",
+          "label": "Semua prediktor numerik",
+          "hint": "Contoh: usia, pendapatan, lama sekolah, jumlah pelatihan."
+        },
+        {
+          "value": "includes_categorical",
+          "label": "Ada prediktor kategorik atau campuran",
+          "hint": "Contoh: jenis kelamin, wilayah, jenis program, status pekerjaan."
+        }
+      ]
+    },
+    {
+      "id": "sampling_design",
+      "prompt": "Bagaimana desain pengambilan data atau sampelnya?",
+      "help": "Pilih berdasarkan prosedur nyata pengumpulan data. Struktur strata, klaster/PSU, bobot, dan pemilihan bertahap memengaruhi estimasi varians. Pilihan unit independen tidak otomatis membuktikan sampel representatif; generalisasi tetap bergantung pada cara pemilihan sampel dan asumsi model.",
+      "showIf": {
+        "question": "goal",
+        "in": [
+          "compare",
+          "associate",
+          "predict",
+          "goodness_of_fit"
+        ]
+      },
+      "options": [
+        {
+          "value": "independent_units",
+          "label": "Unit analisis independen; tanpa struktur survei kompleks",
+          "hint": "Misalnya eksperimen pada unit independen atau desain tanpa strata, PSU/klaster, bobot berbeda, dan pemilihan bertahap. Pilihan ini tidak otomatis membuktikan sampel representatif."
+        },
+        {
+          "value": "complex_design",
+          "label": "Survei kompleks / unit berklaster / berbobot",
+          "hint": "Misalnya stratified, cluster/PSU, multistage, atau probabilitas pemilihan tidak sama."
+        },
+        {
+          "value": "census",
+          "label": "Sensus seluruh populasi sasaran",
+          "hint": "Seluruh unit dari populasi terbatas yang didefinisikan tercakup."
+        },
+        {
+          "value": "unknown",
+          "label": "Belum diketahui",
+          "hint": "Prosedur pemilihan unit belum dapat dipastikan."
+        }
+      ]
+    }
+  ],
+  "methods": {
+    "welch_t": {
+      "id": "welch_t",
+      "name": "Uji t Welch (dua kelompok independen)",
+      "family": "komparasi",
+      "why": "Mengestimasi perbedaan rata-rata dua kelompok independen tanpa mengasumsikan varians populasi sama.",
+      "assumptions": [
+        "Outcome numerik dengan jarak bermakna",
+        "Observasi independen sesuai rancangan penelitian",
+        "Tidak ada pencilan ekstrem yang mendominasi; periksa distribusi dan ukuran tiap kelompok"
+      ],
+      "whenToPrefer": "Pilihan utama untuk perbandingan dua rata-rata kelompok independen.",
+      "cautions": [
+        "Normalitas bukan ditentukan hanya dari uji Shapiro–Wilk; telaah distribusi, pencilan, dan ukuran sampel.",
+        "Jika data berasal dari sampel kompleks, standard error Welch biasa tidak memperhitungkan strata, PSU, atau bobot."
+      ],
+      "runnable": true,
+      "statLabMethod": "ttest"
+    },
+    "one_sample_t": {
+      "id": "one_sample_t",
+      "name": "Uji t satu sampel",
+      "family": "komparasi",
+      "why": "Menguji apakah rata-rata satu kelompok berbeda dari nilai acuan yang tetap.",
+      "assumptions": [
+        "Observasi independen",
+        "Outcome numerik dengan jarak bermakna",
+        "Rata-rata sampel berdistribusi mendekati normal (n besar atau data tidak ekstrem)",
+        "Nilai acuan ditetapkan sebelum melihat data"
+      ],
+      "cautions": [
+        "Pastikan nilai acuan berasal dari sumber yang jelas, bukan dari data itu sendiri."
+      ],
+      "runnable": false
+    },
+    "mann_whitney": {
+      "id": "mann_whitney",
+      "name": "Uji Mann–Whitney U",
+      "family": "komparasi",
+      "why": "Membandingkan distribusi/peringkat dua kelompok independen. Interpretasi sebagai perbedaan median memerlukan bentuk distribusi yang cukup sebanding.",
+      "assumptions": [
+        "Observasi antar kelompok independen",
+        "Outcome minimal ordinal",
+        "Penanganan ties dan metode nilai-p (eksak/asimtotik) harus dinyatakan",
+        "Untuk menafsirkan sebagai perbedaan median/lokasi, bentuk distribusi kedua kelompok harus serupa"
+      ],
+      "whenToPrefer": "Outcome ordinal atau sasaran perbandingan distribusi peringkat.",
+      "runnable": true,
+      "statLabMethod": "mann_whitney",
+      "cautions": [
+        "Bukan secara umum uji median; kesimpulan median memerlukan asumsi bentuk distribusi yang sebanding."
+      ]
+    },
+    "paired_t": {
+      "id": "paired_t",
+      "name": "Uji t berpasangan",
+      "family": "komparasi",
+      "why": "Membandingkan rata-rata dua pengukuran pada subjek yang sama — memanfaatkan korelasi pasangan sehingga lebih kuat.",
+      "assumptions": [
+        "Dua pengukuran berasal dari subjek/pasangan yang sama",
+        "Pasangan independen satu sama lain sesuai rancangan",
+        "Distribusi selisih pasangan cukup sesuai untuk inferensi t; periksa selisih, bukan tiap kolom secara terpisah",
+        "ID pasangan harus unik dan dapat dicocokkan"
+      ],
+      "cautions": [
+        "Jangan memasangkan berdasarkan posisi baris tanpa ID/kunci pasangan yang valid."
+      ],
+      "runnable": true,
+      "statLabMethod": "paired"
+    },
+    "wilcoxon": {
+      "id": "wilcoxon",
+      "name": "Uji Wilcoxon signed-rank",
+      "family": "komparasi",
+      "why": "Uji berbasis peringkat untuk selisih dua pengukuran berpasangan; interpretasi lokasi/median memerlukan asumsi simetri distribusi selisih.",
+      "assumptions": [
+        "Dua pengukuran berasal dari pasangan/subjek yang sama",
+        "Pasangan independen satu sama lain",
+        "Selisih dapat diurutkan; simetri selisih diperlukan untuk interpretasi lokasi tertentu",
+        "ID pasangan unik dan tervalidasi"
+      ],
+      "whenToPrefer": "Outcome ordinal dengan selisih yang dapat diurutkan, atau selisih berekor berat/ada pencilan tetapi distribusinya kira-kira simetris. Bila selisih sangat miring, simetri tidak terpenuhi: pertimbangkan transformasi atau uji tanda (sign test).",
+      "runnable": true,
+      "statLabMethod": "wilcoxon",
+      "cautions": [
+        "Bukan otomatis uji median tanpa asumsi simetri; ikatan dan selisih nol perlu ditangani serta dilaporkan."
+      ]
+    },
+    "anova_one": {
+      "id": "anova_one",
+      "name": "ANOVA satu arah",
+      "family": "komparasi",
+      "why": "Menguji kesamaan rata-rata tiga kelompok independen atau lebih melalui model ANOVA satu arah.",
+      "assumptions": [
+        "Observasi independen sesuai rancangan",
+        "Outcome numerik",
+        "Residual model tidak menunjukkan penyimpangan berat yang merusak inferensi",
+        "Varians antar kelompok cukup sebanding untuk ANOVA klasik"
+      ],
+      "cautions": [
+        "Uji normalitas bukan sakelar otomatis. Periksa residual, grafik, pencilan, dan ukuran kelompok.",
+        "Periksa kesamaan varians antar kelompok (mis. Levene atau rasio SD terbesar : terkecil). Bila varians/ukuran kelompok tidak seimbang, Welch ANOVA lebih aman; ia belum tersedia pada runner StatLab tetapi tersedia pada contoh praktik di menu ini.",
+        "Uji omnibus signifikan tidak menyatakan semua pasangan kelompok berbeda; lanjutkan dengan post-hoc (Tukey; Games–Howell bila varians tidak sama) dan koreksi multiplisitas."
+      ],
+      "runnable": true,
+      "statLabMethod": "anova"
+    },
+    "kruskal_wallis": {
+      "id": "kruskal_wallis",
+      "name": "Uji Kruskal–Wallis",
+      "family": "komparasi",
+      "why": "Membandingkan distribusi peringkat pada tiga kelompok independen atau lebih.",
+      "assumptions": [
+        "Observasi independen",
+        "Outcome minimal ordinal",
+        "Ties ditangani dengan koreksi yang sesuai",
+        "Interpretasi sebagai perbedaan median memerlukan bentuk distribusi antar kelompok yang sebanding"
+      ],
+      "whenToPrefer": "Sebaran miring, outlier berat, atau outcome ordinal.",
+      "cautions": [
+        "Tidak otomatis merupakan uji median. Jika signifikan, gunakan post-hoc dan koreksi multiplicity yang sesuai; fitur post-hoc belum tersedia."
+      ],
+      "runnable": true,
+      "statLabMethod": "kruskal_wallis"
+    },
+    "anova_rm": {
+      "id": "anova_rm",
+      "name": "ANOVA pengukuran berulang",
+      "family": "komparasi",
+      "why": "Membandingkan tiga pengukuran atau lebih pada subjek yang sama (misal pre, post, follow-up).",
+      "assumptions": [
+        "Subjek yang sama di semua kondisi",
+        "Residual mendekati normal",
+        "Sphericity (varians selisih antar kondisi mirip) — cek Mauchly"
+      ],
+      "cautions": [
+        "Jika sphericity dilanggar, gunakan koreksi Greenhouse–Geisser (dilaporkan pada contoh praktik).",
+        "Bila ada data hilang pada salah satu waktu, subjek tersebut dikeluarkan; pertimbangkan model campuran.",
+        "ANOVA pengukuran berulang belum tersedia untuk dijalankan di StatLab; jangan menggantinya dengan ANOVA independen."
+      ],
+      "runnable": false
+    },
+    "friedman": {
+      "id": "friedman",
+      "name": "Uji Friedman",
+      "family": "komparasi",
+      "why": "Alternatif nonparametrik ANOVA pengukuran berulang — membandingkan peringkat dalam tiap subjek.",
+      "assumptions": [
+        "Subjek yang sama di semua kondisi",
+        "Outcome minimal ordinal",
+        "Subjek independen satu sama lain"
+      ],
+      "whenToPrefer": "Data ordinal atau sebaran selisih sangat tidak normal.",
+      "runnable": false,
+      "cautions": [
+        "Hanya subjek dengan data lengkap di semua kondisi yang dianalisis. Bila signifikan, lakukan post-hoc berpasangan (Wilcoxon/Nemenyi) dengan koreksi multiplisitas.",
+        "Uji Friedman untuk pengukuran berulang belum tersedia untuk dijalankan di StatLab."
+      ]
+    },
+    "chi_square": {
+      "id": "chi_square",
+      "name": "Uji chi-kuadrat independence",
+      "family": "komparasi",
+      "why": "Menguji asosiasi dua variabel kategorik pada pengamatan independen menggunakan frekuensi sel.",
+      "assumptions": [
+        "Setiap unit dihitung satu kali pada satu sel",
+        "Kategori saling eksklusif",
+        "Frekuensi harapan memadai: kaidah umum ≥ 80% sel berfrekuensi harapan ≥ 5 dan tidak ada sel < 1"
+      ],
+      "cautions": [
+        "Gunakan frekuensi (cacahan), bukan persentase. Chi-kuadrat hanya menjawab ada/tidaknya asosiasi; kekuatannya dibaca dari Cramér’s V dan perbandingan persentase baris.",
+        "Tabel dengan sel jarang memerlukan metode eksak/Monte Carlo (Fisher–Freeman–Halton untuk R×C). Fisher di StatLab terbatas 2×2."
+      ],
+      "runnable": true,
+      "statLabMethod": "chi2_independence"
+    },
+    "fisher": {
+      "id": "fisher",
+      "name": "Uji eksak Fisher",
+      "family": "komparasi",
+      "why": "Menghitung uji eksak asosiasi untuk tabel kontingensi 2×2.",
+      "assumptions": [
+        "Data berupa frekuensi hitungan 2×2",
+        "Unit pengamatan independen",
+        "Margin tabel diperlakukan tetap dalam kerangka uji eksak"
+      ],
+      "whenToPrefer": "Frekuensi harapan < 5 di tabel 2×2.",
+      "runnable": true,
+      "statLabMethod": "fisher",
+      "cautions": [
+        "Jangan gunakan runner Fisher 2×2 untuk tabel RxC."
+      ]
+    },
+    "mcnemar": {
+      "id": "mcnemar",
+      "name": "Uji McNemar",
+      "family": "komparasi",
+      "why": "Membandingkan proporsi kategorik biner pada subjek yang sama (pre-post berubah/tidak).",
+      "assumptions": [
+        "Pasangan dari subjek yang sama",
+        "Outcome biner (dua kategori)",
+        "Fokus pada pasangan yang berubah (discordant); pasangan tidak berubah tidak memberi informasi",
+        "Disarankan versi eksak bila jumlah pasangan discordant kecil (< 25)"
+      ],
+      "whenToPrefer": "Data biner berpasangan — chi-kuadrat biasa salah di sini karena mengabaikan pasangan.",
+      "runnable": false,
+      "cautions": [
+        "Hanya untuk outcome biner. Untuk outcome berkategori >2 pada subjek yang sama gunakan uji Stuart–Maxwell/Bowker."
+      ]
+    },
+    "cochran_q": {
+      "id": "cochran_q",
+      "name": "Uji Cochran Q",
+      "family": "komparasi",
+      "why": "Perluasan McNemar untuk tiga pengukuran biner atau lebih pada subjek yang sama.",
+      "assumptions": [
+        "Subjek yang sama di semua kondisi",
+        "Outcome biner",
+        "Subjek independen"
+      ],
+      "whenToPrefer": "Tiga atau lebih pengukuran biner berpasangan.",
+      "runnable": false,
+      "cautions": [
+        "Hanya untuk outcome biner. Bila signifikan, lakukan McNemar berpasangan dengan koreksi multiplisitas.",
+        "Cochran Q untuk tiga kondisi biner berulang belum tersedia untuk dijalankan di StatLab."
+      ]
+    },
+    "pearson": {
+      "id": "pearson",
+      "name": "Korelasi Pearson (r)",
+      "family": "asosiasi",
+      "why": "Mengukur kekuatan dan arah hubungan linear antara dua variabel numerik.",
+      "assumptions": [
+        "Kedua variabel memiliki skala numerik dengan jarak bermakna",
+        "Hubungan linear diperiksa melalui scatterplot",
+        "Observasi independen; inferensi klasik juga bergantung pada distribusi bersama/residual dan tidak adanya pencilan berpengaruh"
+      ],
+      "cautions": [
+        "Korelasi tidak menunjukkan sebab-akibat. Nilai p dan CI membutuhkan desain sampel yang sesuai."
+      ],
+      "runnable": true,
+      "statLabMethod": "pearson"
+    },
+    "spearman": {
+      "id": "spearman",
+      "name": "Korelasi Spearman (ρ)",
+      "family": "asosiasi",
+      "why": "Mengukur asosiasi monoton berdasarkan peringkat; dapat digunakan untuk variabel ordinal atau numerik.",
+      "assumptions": [
+        "Kedua variabel minimal ordinal",
+        "Observasi independen",
+        "Hubungan yang diringkas monoton; periksa scatterplot",
+        "Ties banyak (mis. skala 1–5) membuat nilai-p aproksimatif"
+      ],
+      "whenToPrefer": "Outcome ordinal, outlier berat, atau hubungan melengkung tapi searah.",
+      "runnable": true,
+      "statLabMethod": "spearman",
+      "cautions": [
+        "Spearman bukan solusi universal untuk semua pencilan atau pola non-linear yang tidak monoton."
+      ]
+    },
+    "reg_simple": {
+      "id": "reg_simple",
+      "name": "Regresi linear sederhana",
+      "family": "prediksi",
+      "why": "Memodelkan hubungan linear outcome numerik dengan satu prediktor numerik.",
+      "assumptions": [
+        "Outcome dan prediktor memiliki skala numerik yang sesuai",
+        "Hubungan linear",
+        "Observasi independen",
+        "Inferensi OLS klasik memerlukan asumsi residual yang sesuai; periksa residual dan observasi berpengaruh"
+      ],
+      "cautions": [
+        "R² bukan bukti kausalitas atau kualitas prediksi di luar sampel."
+      ],
+      "runnable": true,
+      "statLabMethod": "reg1"
+    },
+    "reg_multiple": {
+      "id": "reg_multiple",
+      "name": "Regresi linear berganda",
+      "family": "prediksi",
+      "why": "Memodelkan outcome numerik menggunakan dua atau lebih prediktor numerik secara simultan.",
+      "assumptions": [
+        "Outcome dan prediktor sesuai untuk model linear",
+        "Hubungan kondisional linear dan observasi independen",
+        "Tidak ada multikolinearitas sempurna; periksa residual dan pengaruh observasi"
+      ],
+      "cautions": [
+        "VIF adalah diagnostik, bukan keputusan pass/fail. Model saat ini belum mengakomodasi desain survei kompleks."
+      ],
+      "runnable": true,
+      "statLabMethod": "regk"
+    },
+    "logistic": {
+      "id": "logistic",
+      "name": "Regresi logistik biner",
+      "family": "prediksi",
+      "why": "Memprediksi peluang kejadian biner (lulus/tidak, ya/tidak) dari satu atau beberapa prediktor.",
+      "assumptions": [
+        "Outcome biner (dua kategori)",
+        "Observasi independen",
+        "Tidak ada multikolinearitas berat dan tidak ada pemisahan sempurna (complete separation)",
+        "Jumlah kejadian cukup: kaidah umum ≥ 10 kejadian pada kategori outcome yang lebih jarang untuk setiap parameter prediktor"
+      ],
+      "cautions": [
+        "Koefisien ditafsirkan sebagai odds ratio, bukan perubahan langsung peluang.",
+        "Prediktor kategorik dikodekan dummy dengan kategori acuan yang ditetapkan."
+      ],
+      "runnable": false
+    },
+    "ordinal_logistic": {
+      "id": "ordinal_logistic",
+      "name": "Regresi logistik ordinal",
+      "family": "prediksi",
+      "why": "Memprediksi outcome berperingkat (misal tingkat kepuasan) dengan mempertahankan informasi urutannya.",
+      "assumptions": [
+        "Outcome ordinal",
+        "Proportional odds (efek prediktor sama di semua ambang)",
+        "Observasi independen"
+      ],
+      "whenToPrefer": "Outcome ordinal dengan prediktor — lebih tepat daripada memaksakan regresi linear atau biner.",
+      "runnable": false
+    },
+    "descriptives": {
+      "id": "descriptives",
+      "name": "Statistik deskriptif dan eksplorasi data",
+      "family": "deskriptif",
+      "why": "Merangkum distribusi, pusat, sebaran, dan pola data tanpa memaksakan uji hipotesis.",
+      "assumptions": [
+        "Definisikan unit analisis dan populasi sasaran",
+        "Perhatikan missingness dan cara pengambilan data"
+      ],
+      "cautions": [
+        "Deskriptif tidak menguji hipotesis; jangan menarik kesimpulan kausal dari sini.",
+        "Sajikan mean+SD untuk sebaran simetris, median+IQR untuk miring."
+      ],
+      "runnable": false
+    },
+    "chi2_gof": {
+      "id": "chi2_gof",
+      "name": "Chi-kuadrat Goodness-of-Fit",
+      "family": "komparasi",
+      "why": "Membandingkan frekuensi kategori yang diamati dengan proporsi teoretis yang ditentukan sebelumnya.",
+      "assumptions": [
+        "Satu unit menyumbang satu kategori yang saling eksklusif",
+        "Observasi independen",
+        "Frekuensi harapan memadai untuk aproksimasi chi-kuadrat",
+        "Proporsi harapan ditentukan sebelumnya atau proses estimasi parameternya diperhitungkan dalam derajat bebas"
+      ],
+      "cautions": [
+        "Proporsi harapan harus ditetapkan dari teori/standar sebelum melihat data. Bila diestimasi dari data yang sama, derajat bebas harus dikurangi sebanyak parameter yang diestimasi.",
+        "Runner StatLab saat ini hanya menguji proporsi sama; proporsi harapan khusus tersedia pada contoh praktik di menu ini."
+      ],
+      "runnable": true,
+      "statLabMethod": "chi2_gof"
+    },
+    "reg_categorical": {
+      "id": "reg_categorical",
+      "name": "Regresi dengan prediktor kategorik / model linear umum",
+      "family": "prediksi",
+      "why": "Prediktor kategorik perlu direpresentasikan melalui pengkodean yang sesuai (misalnya dummy/contrast) dan interpretasi koefisien bergantung pada kategori acuan.",
+      "assumptions": [
+        "Definisi kategori dan kategori acuan harus ditetapkan",
+        "Hubungan outcome dengan prediktor sesuai dengan bentuk model",
+        "Observasi independen atau desain varians dimodelkan dengan tepat",
+        "Kecukupan data pada tiap kombinasi kategori harus ditinjau"
+      ],
+      "cautions": [
+        "Runner regresi StatLab saat ini belum menyediakan pemetaan faktor/dummy dan belum dapat menjalankan model ini secara aman. Contoh praktik di menu ini menunjukkan pengkodean dummy dengan kategori acuan.",
+        "Satu prediktor kategorik saja pada dasarnya setara dengan uji t/ANOVA; interpretasi koefisien = selisih rata-rata terhadap kategori acuan."
+      ],
+      "runnable": false
+    },
+    "wilcoxon_one_sample": {
+      "id": "wilcoxon_one_sample",
+      "name": "Uji Wilcoxon satu sampel (signed-rank terhadap nilai acuan)",
+      "family": "komparasi",
+      "why": "Menguji lokasi distribusi selisih terhadap nilai acuan menggunakan peringkat bertanda; bukan uji dua kelompok independen atau uji berpasangan.",
+      "assumptions": [
+        "Observasi independen",
+        "Outcome minimal ordinal dengan selisih terhadap nilai acuan yang bermakna",
+        "Simetri distribusi selisih diperlukan untuk interpretasi lokasi tertentu",
+        "Nilai acuan harus ditetapkan sebelum melihat data"
+      ],
+      "cautions": [
+        "Belum tersedia di runner StatLab. Jangan menggunakan runner Wilcoxon signed-rank berpasangan untuk tujuan satu sampel.",
+        "Untuk skala ordinal murni, definisi jarak dari nilai acuan perlu dipertanggungjawabkan."
+      ],
+      "runnable": false
+    },
+    "welch_anova": {
+      "id": "welch_anova",
+      "name": "Welch ANOVA (tiga kelompok independen atau lebih)",
+      "family": "komparasi",
+      "why": "Menguji kesamaan rata-rata tiga kelompok independen atau lebih tanpa mengasumsikan varians sama; padanan ANOVA bagi uji t Welch.",
+      "assumptions": [
+        "Observasi independen sesuai rancangan",
+        "Outcome numerik",
+        "Residual tidak menunjukkan penyimpangan berat/pencilan dominan; ukuran tiap kelompok cukup"
+      ],
+      "whenToPrefer": "Varians atau ukuran kelompok tidak seimbang, atau Anda ingin pilihan yang aman tanpa menguji kesamaan varians terlebih dahulu.",
+      "cautions": [
+        "Post-hoc yang sesuai adalah Games–Howell, bukan Tukey.",
+        "Belum tersedia pada runner StatLab; tersedia pada contoh praktik di menu ini."
+      ],
+      "runnable": false
+    },
+    "binomial_test": {
+      "id": "binomial_test",
+      "name": "Uji binomial eksak (proporsi satu sampel)",
+      "family": "komparasi",
+      "why": "Menguji apakah proporsi kejadian pada satu kelompok berbeda dari proporsi acuan, dengan nilai-p eksak dari distribusi binomial.",
+      "assumptions": [
+        "Setiap unit dihitung satu kali dengan hasil biner",
+        "Observasi independen (n percobaan tetap)",
+        "Proporsi acuan ditetapkan sebelum melihat data"
+      ],
+      "whenToPrefer": "Satu variabel biner dibandingkan dengan proporsi acuan, terutama bila n kecil atau proporsi mendekati 0/1.",
+      "cautions": [
+        "Sertakan interval kepercayaan eksak (Clopper–Pearson), bukan hanya nilai-p.",
+        "Belum tersedia pada runner StatLab; tersedia pada contoh praktik di menu ini."
+      ],
+      "runnable": false
+    },
+    "kendall_tau": {
+      "id": "kendall_tau",
+      "name": "Korelasi Kendall (τ-b)",
+      "family": "asosiasi",
+      "why": "Mengukur asosiasi monoton berbasis pasangan konkordan dan diskordan; menangani ties melalui τ-b.",
+      "assumptions": [
+        "Kedua variabel minimal ordinal",
+        "Observasi independen",
+        "Hubungan yang diringkas monoton; periksa scatterplot"
+      ],
+      "whenToPrefer": "Sampel kecil atau banyak ties (mis. skala Likert pendek); nilai-p lebih andal daripada Spearman pada kondisi tersebut.",
+      "cautions": [
+        "Besar τ umumnya lebih kecil daripada ρ Spearman pada data yang sama; keduanya tidak boleh dibandingkan langsung.",
+        "Belum tersedia pada runner StatLab; tersedia pada contoh praktik di menu ini."
+      ],
+      "runnable": false
+    },
+    "poisson_regression": {
+      "id": "poisson_regression",
+      "name": "Regresi Poisson / binomial negatif (outcome hitungan)",
+      "family": "prediksi",
+      "why": "Memodelkan outcome hitungan (bilangan bulat ≥ 0) dengan fungsi hubung log; koefisien ditafsirkan sebagai rasio laju (rate ratio).",
+      "assumptions": [
+        "Outcome berupa hitungan",
+        "Observasi independen",
+        "Rata-rata = varians (Poisson); bila varians jauh lebih besar (overdispersion) gunakan binomial negatif",
+        "Eksposur sama atau dimodelkan sebagai offset"
+      ],
+      "whenToPrefer": "Hitungan kecil/menceng atau banyak nol, tempat regresi linear bisa menghasilkan prediksi negatif dan galat tidak homogen.",
+      "cautions": [
+        "Periksa overdispersion dan kelebihan nol (zero-inflation).",
+        "Belum tersedia pada runner StatLab; contoh praktik di menu ini menggunakan Poisson."
+      ],
+      "runnable": false
+    },
+    "multinomial_logistic": {
+      "id": "multinomial_logistic",
+      "name": "Regresi logistik multinomial",
+      "family": "prediksi",
+      "why": "Memprediksi peluang beberapa kategori nominal (≥ 3) dari satu atau beberapa prediktor, relatif terhadap kategori acuan.",
+      "assumptions": [
+        "Outcome nominal ≥ 3 kategori",
+        "Observasi independen",
+        "Independence of irrelevant alternatives (IIA) tidak dilanggar berat",
+        "Jumlah kejadian cukup pada tiap kategori"
+      ],
+      "cautions": [
+        "Koefisien dibaca relatif terhadap kategori acuan; tetapkan acuan secara substantif.",
+        "Belum tersedia pada runner StatLab maupun contoh praktik; gunakan R (nnet::multinom) atau Python (statsmodels MNLogit)."
+      ],
+      "runnable": false
+    },
+    "stuart_maxwell": {
+      "id": "stuart_maxwell",
+      "name": "Uji Stuart–Maxwell / Bowker (kategori berpasangan > 2)",
+      "family": "komparasi",
+      "why": "Memperluas McNemar untuk outcome nominal lebih dari dua kategori pada subjek yang sama (homogenitas marginal / simetri tabel).",
+      "assumptions": [
+        "Pasangan dari subjek yang sama",
+        "Outcome nominal ≥ 3 kategori dengan kategori sama di kedua pengukuran",
+        "Observasi independen antar subjek"
+      ],
+      "cautions": [
+        "Belum tersedia pada runner StatLab maupun contoh praktik; gunakan R (coin::mh_test) atau SAS/Stata."
+      ],
+      "runnable": false
+    }
+  },
+  "candidates": [
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "numeric_continuous",
+        "group_count": "1"
+      },
+      "methods": [
+        "one_sample_t",
+        "wilcoxon_one_sample"
+      ],
+      "cautions": [
+        "Nilai pembanding harus ditetapkan sebelum melihat data (standar, literatur, atau regulasi).",
+        "Uji t menguji rata-rata; Wilcoxon satu sampel menguji lokasi selisih terhadap acuan dan memerlukan simetri untuk tafsir lokasi."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "numeric_continuous",
+        "group_count": "2",
+        "observation_design": "independent"
+      },
+      "methods": [
+        "welch_t",
+        "mann_whitney"
+      ],
+      "cautions": [
+        "Welch t menguji selisih rata-rata; Mann–Whitney menguji distribusi peringkat. Keduanya tidak selalu memiliki hipotesis/estimand yang sama.",
+        "Independensi unit harus berasal dari rancangan penelitian, bukan disimpulkan dari uji statistik."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "numeric_continuous",
+        "group_count": "2",
+        "observation_design": "dependent"
+      },
+      "methods": [
+        "paired_t",
+        "wilcoxon"
+      ],
+      "cautions": [
+        "Uji t berpasangan menilai rata-rata selisih; periksa distribusi selisih (bukan tiap kolom). Wilcoxon memerlukan simetri selisih untuk tafsir lokasi.",
+        "StatLab mensyaratkan ID subjek/pasangan yang unik; posisi baris tidak cukup."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "numeric_continuous",
+        "group_count": "3plus",
+        "observation_design": "independent"
+      },
+      "methods": [
+        "anova_one",
+        "welch_anova",
+        "kruskal_wallis"
+      ],
+      "cautions": [
+        "ANOVA klasik memerlukan varians antar kelompok yang cukup sebanding; Welch ANOVA lebih aman bila ragu atau ukuran kelompok tidak seimbang. Jangan memilih Kruskal–Wallis hanya karena Shapiro–Wilk signifikan.",
+        "Post-hoc dan koreksi multiplisitas belum tersedia di runner StatLab."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "numeric_continuous",
+        "group_count": "3plus",
+        "observation_design": "dependent"
+      },
+      "methods": [
+        "anova_rm",
+        "friedman"
+      ],
+      "cautions": [
+        "Pengukuran berulang tidak boleh dianalisis dengan ANOVA independen; ini belum tersedia di runner StatLab."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "numeric_discrete",
+        "group_count": "1"
+      },
+      "methods": [
+        "one_sample_t",
+        "wilcoxon_one_sample"
+      ],
+      "cautions": [
+        "Nilai pembanding harus ditetapkan sebelum melihat data (standar, literatur, atau regulasi).",
+        "Uji t menguji rata-rata; Wilcoxon satu sampel menguji lokasi selisih terhadap acuan dan memerlukan simetri untuk tafsir lokasi.",
+        "Outcome hitungan dengan banyak nol atau sangat menceng memerlukan model hitungan (Poisson/binomial negatif) yang belum tersedia; pastikan makna substantif rata-rata pada skala hitungan."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "numeric_discrete",
+        "group_count": "2",
+        "observation_design": "independent"
+      },
+      "methods": [
+        "welch_t",
+        "mann_whitney"
+      ],
+      "cautions": [
+        "Welch t menguji selisih rata-rata; Mann–Whitney menguji distribusi peringkat. Keduanya tidak selalu memiliki hipotesis/estimand yang sama.",
+        "Independensi unit harus berasal dari rancangan penelitian, bukan disimpulkan dari uji statistik.",
+        "Outcome hitungan dengan banyak nol atau sangat menceng memerlukan model hitungan (Poisson/binomial negatif) yang belum tersedia; pastikan makna substantif rata-rata pada skala hitungan."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "numeric_discrete",
+        "group_count": "2",
+        "observation_design": "dependent"
+      },
+      "methods": [
+        "paired_t",
+        "wilcoxon"
+      ],
+      "cautions": [
+        "Uji t berpasangan menilai rata-rata selisih; periksa distribusi selisih (bukan tiap kolom). Wilcoxon memerlukan simetri selisih untuk tafsir lokasi.",
+        "StatLab mensyaratkan ID subjek/pasangan yang unik; posisi baris tidak cukup.",
+        "Outcome hitungan dengan banyak nol atau sangat menceng memerlukan model hitungan (Poisson/binomial negatif) yang belum tersedia; pastikan makna substantif rata-rata pada skala hitungan."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "numeric_discrete",
+        "group_count": "3plus",
+        "observation_design": "independent"
+      },
+      "methods": [
+        "anova_one",
+        "welch_anova",
+        "kruskal_wallis"
+      ],
+      "cautions": [
+        "ANOVA klasik memerlukan varians antar kelompok yang cukup sebanding; Welch ANOVA lebih aman bila ragu atau ukuran kelompok tidak seimbang. Jangan memilih Kruskal–Wallis hanya karena Shapiro–Wilk signifikan.",
+        "Post-hoc dan koreksi multiplisitas belum tersedia di runner StatLab.",
+        "Outcome hitungan dengan banyak nol atau sangat menceng memerlukan model hitungan (Poisson/binomial negatif) yang belum tersedia; pastikan makna substantif rata-rata pada skala hitungan."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "numeric_discrete",
+        "group_count": "3plus",
+        "observation_design": "dependent"
+      },
+      "methods": [
+        "anova_rm",
+        "friedman"
+      ],
+      "cautions": [
+        "Pengukuran berulang tidak boleh dianalisis dengan ANOVA independen; ini belum tersedia di runner StatLab.",
+        "Outcome hitungan dengan banyak nol atau sangat menceng memerlukan model hitungan (Poisson/binomial negatif) yang belum tersedia; pastikan makna substantif rata-rata pada skala hitungan."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "ordinal",
+        "group_count": "1"
+      },
+      "methods": [
+        "wilcoxon_one_sample"
+      ],
+      "cautions": [
+        "Uji satu sampel berbasis peringkat memerlukan nilai acuan dan jarak dari acuan yang bermakna; pada satu butir Likert pendek, banyak ties/selisih nol akan menurunkan daya."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "ordinal",
+        "group_count": "2",
+        "observation_design": "independent"
+      },
+      "methods": [
+        "mann_whitney"
+      ],
+      "cautions": [
+        "Interpretasikan sebagai perbandingan distribusi peringkat; bukan otomatis perbedaan median."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "ordinal",
+        "group_count": "2",
+        "observation_design": "dependent"
+      },
+      "methods": [
+        "wilcoxon"
+      ],
+      "cautions": [
+        "Gunakan skala selisih yang dapat diurutkan; banyak ties/selisih nol pada skala pendek menurunkan daya. ID pasangan harus unik."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "ordinal",
+        "group_count": "3plus",
+        "observation_design": "independent"
+      },
+      "methods": [
+        "kruskal_wallis"
+      ],
+      "cautions": [
+        "Uji omnibus tidak menunjukkan pasangan kelompok mana yang berbeda; post-hoc Dunn dengan koreksi multiplisitas belum tersedia."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "ordinal",
+        "group_count": "3plus",
+        "observation_design": "dependent"
+      },
+      "methods": [
+        "friedman"
+      ],
+      "cautions": [
+        "Friedman untuk pengukuran berulang belum tersedia untuk dijalankan di StatLab."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "nominal",
+        "nominal_levels": "binary",
+        "group_count": "1"
+      },
+      "methods": [
+        "binomial_test"
+      ],
+      "cautions": [
+        "Uji binomial untuk satu proporsi dengan acuan yang ditetapkan sebelum melihat data; belum tersedia di runner StatLab."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "nominal",
+        "nominal_levels": "binary",
+        "group_count": "2",
+        "observation_design": "independent"
+      },
+      "methods": [
+        "chi_square",
+        "fisher"
+      ],
+      "cautions": [
+        "Periksa frekuensi harapan; bila ada sel < 5 pada tabel 2×2 pilih Fisher. Fisher di StatLab hanya mendukung tabel 2×2.",
+        "Independensi unit harus berasal dari rancangan penelitian, bukan disimpulkan dari uji statistik."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "nominal",
+        "nominal_levels": "binary",
+        "group_count": "2",
+        "observation_design": "dependent"
+      },
+      "methods": [
+        "mcnemar"
+      ],
+      "cautions": [
+        "McNemar untuk data biner berpasangan belum tersedia di StatLab; jangan menggantinya dengan chi-kuadrat independensi."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "nominal",
+        "nominal_levels": "binary",
+        "group_count": "3plus",
+        "observation_design": "independent"
+      },
+      "methods": [
+        "chi_square"
+      ],
+      "cautions": [
+        "Periksa frekuensi harapan dan independensi unit."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "nominal",
+        "nominal_levels": "binary",
+        "group_count": "3plus",
+        "observation_design": "dependent"
+      },
+      "methods": [
+        "cochran_q"
+      ],
+      "cautions": [
+        "Cochran Q untuk tiga kondisi biner berulang belum tersedia di StatLab."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "nominal",
+        "nominal_levels": "multi",
+        "group_count": "1"
+      },
+      "methods": [
+        "chi2_gof"
+      ],
+      "cautions": [
+        "Untuk satu variabel kategorik berkategori >2 bandingkan dengan proporsi acuan yang ditetapkan sebelum melihat data."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "nominal",
+        "nominal_levels": "multi",
+        "group_count": "2",
+        "observation_design": "independent"
+      },
+      "methods": [
+        "chi_square"
+      ],
+      "cautions": [
+        "Tabel 2×k; periksa frekuensi harapan. Bila banyak sel jarang pertimbangkan Fisher–Freeman–Halton atau menggabungkan kategori secara substantif."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "nominal",
+        "nominal_levels": "multi",
+        "group_count": "2",
+        "observation_design": "dependent"
+      },
+      "methods": [
+        "stuart_maxwell"
+      ],
+      "cautions": [
+        "Kategori outcome harus sama pada kedua pengukuran. Jangan menggantinya dengan chi-kuadrat independensi."
+      ]
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "nominal",
+        "nominal_levels": "multi",
+        "group_count": "3plus",
+        "observation_design": "independent"
+      },
+      "methods": [
+        "chi_square"
+      ],
+      "cautions": [
+        "Periksa frekuensi harapan dan independensi unit."
+      ]
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "numeric_continuous",
+        "predictor_scale": "numeric",
+        "relationship_form": "linear"
+      },
+      "methods": [
+        "pearson",
+        "spearman"
+      ],
+      "cautions": [
+        "Periksa scatterplot untuk linearitas dan pencilan berpengaruh. Korelasi tidak membuktikan sebab-akibat."
+      ]
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "numeric_continuous",
+        "predictor_scale": "numeric",
+        "relationship_form": "monotonic"
+      },
+      "methods": [
+        "spearman",
+        "kendall_tau"
+      ],
+      "cautions": [
+        "Gunakan Spearman/Kendall untuk asosiasi monoton, bukan untuk menyimpulkan sebab-akibat. Pola non-monoton (mis. U-terbalik) dapat terlewat."
+      ]
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "numeric_continuous",
+        "predictor_scale": "numeric",
+        "relationship_form": "unknown"
+      },
+      "methods": [
+        "spearman",
+        "pearson"
+      ],
+      "cautions": [
+        "Bentuk hubungan belum diketahui: buat scatterplot terlebih dahulu. Spearman hanya menuntut hubungan monoton; bila grafik hampir garis lurus tanpa pencilan, Pearson lebih efisien. Bila pola melengkung/berbentuk U, keduanya tidak tepat."
+      ]
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "numeric_discrete",
+        "predictor_scale": "numeric",
+        "relationship_form": "linear"
+      },
+      "methods": [
+        "pearson",
+        "spearman"
+      ],
+      "cautions": [
+        "Periksa scatterplot untuk linearitas dan pencilan berpengaruh. Korelasi tidak membuktikan sebab-akibat.",
+        "Periksa penumpukan nilai (ties) pada variabel hitungan."
+      ]
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "numeric_discrete",
+        "predictor_scale": "numeric",
+        "relationship_form": "monotonic"
+      },
+      "methods": [
+        "spearman",
+        "kendall_tau"
+      ],
+      "cautions": [
+        "Gunakan Spearman/Kendall untuk asosiasi monoton, bukan untuk menyimpulkan sebab-akibat. Pola non-monoton (mis. U-terbalik) dapat terlewat.",
+        "Periksa penumpukan nilai (ties) pada variabel hitungan."
+      ]
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "numeric_discrete",
+        "predictor_scale": "numeric",
+        "relationship_form": "unknown"
+      },
+      "methods": [
+        "spearman",
+        "pearson"
+      ],
+      "cautions": [
+        "Bentuk hubungan belum diketahui: buat scatterplot terlebih dahulu. Spearman hanya menuntut hubungan monoton; bila grafik hampir garis lurus tanpa pencilan, Pearson lebih efisien. Bila pola melengkung/berbentuk U, keduanya tidak tepat.",
+        "Periksa penumpukan nilai (ties) pada variabel hitungan."
+      ]
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "numeric_continuous",
+        "predictor_scale": "ordinal"
+      },
+      "methods": [
+        "spearman",
+        "kendall_tau"
+      ],
+      "cautions": [
+        "Periksa ties dan pola monoton melalui grafik. Bila variabel ordinal hanya 3–4 kategori, pertimbangkan membandingkan antar kategori sebagai kelompok."
+      ]
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "numeric_discrete",
+        "predictor_scale": "ordinal"
+      },
+      "methods": [
+        "spearman",
+        "kendall_tau"
+      ],
+      "cautions": [
+        "Periksa ties dan pola monoton melalui grafik. Bila variabel ordinal hanya 3–4 kategori, pertimbangkan membandingkan antar kategori sebagai kelompok."
+      ]
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "ordinal",
+        "predictor_scale": "numeric"
+      },
+      "methods": [
+        "spearman",
+        "kendall_tau"
+      ],
+      "cautions": [
+        "Periksa ties dan pola monoton melalui grafik."
+      ]
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "ordinal",
+        "predictor_scale": "ordinal"
+      },
+      "methods": [
+        "spearman",
+        "kendall_tau"
+      ],
+      "cautions": [
+        "Spearman merangkum asosiasi monoton; Kendall τ-b lebih sesuai untuk n kecil atau skala pendek dengan banyak ties."
+      ]
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "nominal",
+        "predictor_scale": "nominal"
+      },
+      "methods": [
+        "chi_square",
+        "fisher"
+      ],
+      "cautions": [
+        "Setiap baris harus mewakili unit independen; Fisher hanya untuk tabel 2×2. Laporkan Cramér’s V dan persentase baris, bukan hanya nilai-p."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "numeric_continuous",
+        "predictor_count": "one",
+        "predictor_type": "numeric_only"
+      },
+      "methods": [
+        "reg_simple"
+      ],
+      "cautions": [
+        "Regresi linear sederhana mengasumsikan hubungan linear dan observasi independen; inferensi perlu diagnostik residual."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "numeric_continuous",
+        "predictor_count": "many",
+        "predictor_type": "numeric_only"
+      },
+      "methods": [
+        "reg_multiple"
+      ],
+      "cautions": [
+        "Semua prediktor yang digunakan runner saat ini harus numerik. Multikolinearitas dan observasi berpengaruh perlu ditelaah."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "numeric_continuous",
+        "predictor_count": "one",
+        "predictor_type": "includes_categorical"
+      },
+      "methods": [
+        "reg_categorical"
+      ],
+      "cautions": [
+        "Jangan memasukkan label kategori sebagai angka kontinu tanpa coding/contrast yang dirancang.",
+        "Tetapkan kategori acuan secara substantif dan periksa kecukupan data pada tiap kategori."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "numeric_continuous",
+        "predictor_count": "many",
+        "predictor_type": "includes_categorical"
+      },
+      "methods": [
+        "reg_categorical"
+      ],
+      "cautions": [
+        "Jangan memasukkan label kategori sebagai angka kontinu tanpa coding/contrast yang dirancang.",
+        "Tetapkan kategori acuan secara substantif dan periksa kecukupan data pada tiap kategori."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "numeric_discrete",
+        "predictor_count": "one",
+        "predictor_type": "numeric_only"
+      },
+      "methods": [
+        "reg_simple",
+        "poisson_regression"
+      ],
+      "cautions": [
+        "Regresi linear sederhana mengasumsikan hubungan linear dan observasi independen; inferensi perlu diagnostik residual.",
+        "Model linear untuk hitungan kecil/menceng bisa tidak sesuai; pastikan makna substantif rata-rata pada skala hitungan. Untuk hitungan kecil atau banyak nol, Poisson/binomial negatif lebih tepat sebagai pilihan utama."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "numeric_discrete",
+        "predictor_count": "many",
+        "predictor_type": "numeric_only"
+      },
+      "methods": [
+        "reg_multiple",
+        "poisson_regression"
+      ],
+      "cautions": [
+        "Semua prediktor yang digunakan runner saat ini harus numerik. Multikolinearitas dan observasi berpengaruh perlu ditelaah.",
+        "Model linear untuk hitungan kecil/menceng bisa tidak sesuai; pastikan makna substantif rata-rata pada skala hitungan. Untuk hitungan kecil atau banyak nol, Poisson/binomial negatif lebih tepat sebagai pilihan utama."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "numeric_discrete",
+        "predictor_count": "one",
+        "predictor_type": "includes_categorical"
+      },
+      "methods": [
+        "reg_categorical",
+        "poisson_regression"
+      ],
+      "cautions": [
+        "Jangan memasukkan label kategori sebagai angka kontinu tanpa coding/contrast yang dirancang.",
+        "Tetapkan kategori acuan secara substantif dan periksa kecukupan data pada tiap kategori."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "numeric_discrete",
+        "predictor_count": "many",
+        "predictor_type": "includes_categorical"
+      },
+      "methods": [
+        "reg_categorical",
+        "poisson_regression"
+      ],
+      "cautions": [
+        "Jangan memasukkan label kategori sebagai angka kontinu tanpa coding/contrast yang dirancang.",
+        "Tetapkan kategori acuan secara substantif dan periksa kecukupan data pada tiap kategori."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "nominal",
+        "nominal_levels": "binary",
+        "predictor_count": "one"
+      },
+      "methods": [
+        "logistic"
+      ],
+      "cautions": [
+        "Regresi logistik belum tersedia di StatLab.",
+        "Pada satu prediktor, regresi logistik setara secara konsep dengan membandingkan proporsi antar kategori/nilai prediktor, tetapi menghasilkan odds ratio."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "nominal",
+        "nominal_levels": "multi",
+        "predictor_count": "one"
+      },
+      "methods": [
+        "multinomial_logistic"
+      ],
+      "cautions": [
+        "Regresi logistik multinomial belum tersedia di StatLab; tetapkan kategori acuan secara substantif. Bila kategori sebenarnya berurutan, gunakan regresi logistik ordinal."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "ordinal",
+        "predictor_count": "one"
+      },
+      "methods": [
+        "ordinal_logistic"
+      ],
+      "cautions": [
+        "Regresi logistik ordinal belum tersedia di StatLab. Periksa asumsi proportional odds."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "nominal",
+        "nominal_levels": "binary",
+        "predictor_count": "many"
+      },
+      "methods": [
+        "logistic"
+      ],
+      "cautions": [
+        "Regresi logistik belum tersedia di StatLab.",
+        "Jumlah kejadian pada kategori outcome yang lebih jarang harus cukup (≥ 10 per parameter prediktor); periksa multikolinearitas dan pemisahan sempurna."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "nominal",
+        "nominal_levels": "multi",
+        "predictor_count": "many"
+      },
+      "methods": [
+        "multinomial_logistic"
+      ],
+      "cautions": [
+        "Regresi logistik multinomial belum tersedia di StatLab; tetapkan kategori acuan secara substantif. Bila kategori sebenarnya berurutan, gunakan regresi logistik ordinal."
+      ]
+    },
+    {
+      "when": {
+        "goal": "predict",
+        "outcome_scale": "ordinal",
+        "predictor_count": "many"
+      },
+      "methods": [
+        "ordinal_logistic"
+      ],
+      "cautions": [
+        "Regresi logistik ordinal belum tersedia di StatLab. Periksa asumsi proportional odds."
+      ]
+    },
+    {
+      "when": {
+        "goal": "goodness_of_fit"
+      },
+      "methods": [
+        "chi2_gof",
+        "binomial_test"
+      ],
+      "cautions": [
+        "Chi-kuadrat GOF untuk ≥ 2 kategori dengan frekuensi harapan memadai; untuk dua kategori dengan n kecil, uji binomial eksak lebih tepat.",
+        "Proporsi harapan harus ditetapkan sebelum melihat data."
+      ]
+    },
+    {
+      "when": {
+        "goal": "describe"
+      },
+      "methods": [
+        "descriptives"
+      ],
+      "cautions": [
+        "Deskripsi tidak memerlukan uji hipotesis. Lihat distribusi, missingness, statistik ringkas, dan visualisasi."
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "nominal",
+        "predictor_scale": "numeric"
+      },
+      "message": "Satu variabel nominal dan satu variabel numerik bukan kasus korelasi. Kembali ke pertanyaan pertama lalu pilih \"Membandingkan kelompok\" (kategori nominal sebagai kelompok, numerik sebagai outcome) atau \"Memprediksi\" (regresi logistik bila variabel nominal berperan sebagai outcome biner)."
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "nominal",
+        "predictor_scale": "ordinal"
+      },
+      "message": "Satu variabel nominal dan satu variabel ordinal bukan kasus korelasi. Kembali ke pertanyaan pertama lalu pilih \"Membandingkan kelompok\" (kategori nominal sebagai kelompok, ordinal sebagai outcome) atau \"Memprediksi\" (regresi logistik bila variabel nominal berperan sebagai outcome biner)."
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "numeric_continuous",
+        "predictor_scale": "nominal"
+      },
+      "message": "Variabel kedua bersifat nominal sehingga ini pada dasarnya perbandingan kelompok, bukan korelasi. Kembali ke pertanyaan pertama lalu pilih \"Membandingkan kelompok\" (kategori nominal sebagai kelompok) atau \"Memprediksi\" (prediktor kategorik dengan pengkodean dummy)."
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "numeric_discrete",
+        "predictor_scale": "nominal"
+      },
+      "message": "Variabel kedua bersifat nominal sehingga ini pada dasarnya perbandingan kelompok, bukan korelasi. Kembali ke pertanyaan pertama lalu pilih \"Membandingkan kelompok\" (kategori nominal sebagai kelompok) atau \"Memprediksi\" (prediktor kategorik dengan pengkodean dummy)."
+    },
+    {
+      "when": {
+        "goal": "associate",
+        "outcome_scale": "ordinal",
+        "predictor_scale": "nominal"
+      },
+      "message": "Variabel kedua bersifat nominal sehingga ini pada dasarnya perbandingan kelompok, bukan korelasi. Kembali ke pertanyaan pertama lalu pilih \"Membandingkan kelompok\" (kategori nominal sebagai kelompok) atau \"Memprediksi\" (prediktor kategorik dengan pengkodean dummy)."
+    },
+    {
+      "when": {
+        "goal": "compare",
+        "outcome_scale": "nominal",
+        "nominal_levels": "multi",
+        "group_count": "3plus",
+        "observation_design": "dependent"
+      },
+      "message": "Outcome nominal ≥ 3 kategori pada ≥ 3 kondisi berulang tidak memiliki uji sederhana yang standar. Pertimbangkan model GEE atau model campuran (mixed model) kategorik, dan konsultasikan dengan pembimbing/ahli statistik."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "m10",
+  "stageId": "s7",
+  "order": 2,
+  "title": "Pemilihan Uji Statistik Melalui Pohon Keputusan",
+  "estMinutes": 26,
+  "skills": [
+    "ujihipotesis",
+    "variabel"
+  ],
+  "steps": [
+    {
+      "kind": "hook",
+      "title": "Memilih uji statistik memang perlu pertimbangan",
+      "body": "Nama uji seperti uji t, ANOVA, dan chi-square mudah dihafal. Tantangannya adalah menentukan kapan uji tersebut sesuai. Pilihan uji tidak hanya bergantung pada nama variabel, tetapi juga tujuan analisis, skala data, hubungan antarkelompok, dan asumsi metode.\n\nGunakan pohon keputusan untuk menata pertimbangan tersebut, bukan sekadar mencari satu nama uji secara cepat."
+    },
+    {
+      "kind": "concept",
+      "title": "Empat pertanyaan sebelum memilih uji",
+      "body": "1. **Apa tujuan analisis?** Menggambarkan data, membandingkan kelompok, menilai hubungan, atau membuat prediksi?\n2. **Apa bentuk variabel hasil?** Numerik, ordinal, atau kategorik?\n3. **Berapa kelompok atau pengukuran yang dibandingkan?** Satu, dua, atau lebih dari dua?\n4. **Bagaimana hubungan antar-pengamatan?** Kelompok independen atau pengukuran berulang pada subjek yang sama?\n\nJawaban atas pertanyaan tersebut membantu menyaring metode yang mungkin sesuai. Setelah itu, periksa asumsi khusus dari masing-masing metode sebelum mengambil keputusan."
+    },
+    {
+      "kind": "concept",
+      "title": "Uji parametrik dan nonparametrik",
+      "body": "Uji parametrik, seperti uji t, ANOVA, dan korelasi Pearson, menggunakan asumsi tertentu mengenai data dan model. Asumsinya tidak sama untuk setiap uji. Contohnya, uji t dan ANOVA memerlukan perhatian pada independensi pengamatan dan distribusi galat atau residual; beberapa prosedur juga mengasumsikan kesamaan varians.\n\nUji nonparametrik, seperti Mann–Whitney, Wilcoxon, Kruskal–Wallis, Friedman, dan Spearman, dapat menjadi pilihan ketika skala data atau kondisi pengamatan kurang sesuai dengan metode parametrik. Namun, uji-uji tersebut tidak selalu menjadi pengganti langsung karena pertanyaan yang dijawab dan asumsi masing-masing dapat berbeda.\n\nJangan memilih uji hanya berdasarkan label 'normal' atau 'tidak normal'. Periksa bentuk data, grafik, ukuran sampel, pencilan, desain penelitian, dan tujuan analisis."
+    },
+    {
+      "kind": "concept",
+      "title": "Membaca pohon keputusan dan memeriksa asumsi",
+      "body": "Pemilihan uji statistik dapat ditata melalui empat pertanyaan berikut.\n\n**1. Tentukan tujuan analisis.** Apakah Anda ingin membandingkan kelompok, mengukur hubungan, menggambarkan kondisi, atau membuat prediksi?\n\n**2. Periksa skala variabel.** Apakah hasil yang dianalisis berupa angka, kategori berurutan, atau kategori tanpa urutan?\n\n**3. Kenali struktur pengamatan.** Apakah kelompok saling independen, atau orang/unit yang sama diukur lebih dari sekali? Berapa jumlah kelompok yang dibandingkan?\n\n**4. Periksa asumsi metode yang dipertimbangkan.** Asumsi dapat meliputi independensi pengamatan, bentuk hubungan, distribusi galat/residual, homogenitas varians, dan keberadaan pencilan. Gunakan grafik seperti histogram atau Q-Q plot bersama pemeriksaan statistik. Uji normalitas tidak sebaiknya dijadikan satu-satunya dasar keputusan, terutama pada sampel besar karena penyimpangan kecil pun dapat terdeteksi.\n\n**Contoh pasangan metode yang sering dipertimbangkan:**\n- Dua kelompok independen: uji t independen atau Mann–Whitney, bergantung pada tujuan dan karakter data.\n- Dua pengukuran berpasangan: uji t berpasangan atau Wilcoxon signed-rank.\n- Lebih dari dua kelompok independen: ANOVA satu arah atau Kruskal–Wallis.\n- Pengukuran berulang: ANOVA pengukuran berulang atau Friedman.\n- Hubungan dua variabel: Pearson atau Spearman, sesuai bentuk hubungan dan skala pengukuran.\n\nPasangan tersebut merupakan panduan awal, bukan aturan pengganti pemeriksaan asumsi. Contohnya, uji t Welch dapat dipertimbangkan untuk membandingkan dua kelompok independen ketika variansnya tidak sama. Uji nonparametrik juga memiliki asumsi tersendiri.\n\nJika asumsi tidak terpenuhi, jangan langsung mengganti uji tanpa memeriksa penyebabnya. Pertimbangkan transformasi yang dapat dibenarkan, metode yang lebih sesuai, atau pendekatan yang tahan terhadap pelanggaran asumsi. Jelaskan pilihan dan keterbatasannya dalam rencana analisis. Panduan memilih metode analisis membantu menata pertimbangan ini; keputusan akhir tetap perlu ditinjau sesuai konteks penelitian.\n\n**Catatan penting tentang uji berbasis peringkat.** Mann–Whitney dan Kruskal–Wallis tidak boleh secara otomatis diterjemahkan sebagai uji median. Keduanya bekerja dengan peringkat dan dapat mendeteksi perbedaan distribusi; interpretasi sebagai pergeseran lokasi/median memerlukan kondisi bentuk distribusi yang sebanding. Untuk data ordinal, jelaskan parameter atau perbedaan yang ingin dinilai, bukan hanya menyebut bahwa metode tersebut \"nonparametrik\".",
+      "keyTerms": [
+        {
+          "term": "Uji parametrik",
+          "def": "Metode statistik yang melibatkan parameter populasi dan memiliki asumsi model tertentu. Asumsinya berbeda menurut jenis uji; normalitas bukan syarat tunggal untuk semua uji parametrik."
+        },
+        {
+          "term": "Homoskedastisitas",
+          "def": "Kesamaan varians antar kelompok atau sepanjang nilai prediksi."
+        },
+        {
+          "term": "Independensi observasi",
+          "def": "Kondisi ketika pengamatan antarunit saling bebas. Periksa sesuai rancangan; data berpasangan dan pengukuran berulang justru memerlukan metode yang memperhitungkan keterkaitan tersebut."
+        },
+        {
+          "term": "Ketahanan metode",
+          "def": "Sejauh mana hasil analisis tetap dapat diandalkan ketika sebagian asumsi tidak terpenuhi secara ringan."
+        }
+      ],
+      "sources": [
+        {
+          "author": "Pallant, J.",
+          "year": "2020",
+          "title": "SPSS Survival Manual (7th ed.)",
+          "note": "Peta pohon keputusan pemilihan uji yang banyak dipakai mahasiswa."
+        },
+        {
+          "author": "Sugiyono",
+          "year": "2019",
+          "title": "Metode Penelitian Kuantitatif, Kualitatif, dan R&D",
+          "note": "Kaidah uji parametrik dan nonparametrik dalam konteks Indonesia."
+        },
+        {
+          "author": "Conover, W. J.",
+          "year": "1999",
+          "title": "Practical Nonparametric Statistics (3rd ed.)",
+          "note": "Silsilah uji peringkat sebagai alternatif uji klasik."
+        }
+      ]
+    },
+    {
+      "kind": "example",
+      "title": "Contoh: Memilih Uji untuk Dua Kelompok",
+      "body": "Pertanyaan penelitian: apakah skor konsentrasi berbeda antara mahasiswa kelas pagi dan kelas siang? Kedua kelompok terdiri atas orang yang berbeda, dan skor konsentrasi berupa data numerik.\n\n- Jika tujuan, distribusi, dan kondisi data mendukung pendekatan parametrik, uji t Welch dapat dipertimbangkan.\n- Jika skala atau karakter data tidak sesuai dengan asumsi metode tersebut, Mann–Whitney dapat menjadi alternatif untuk membandingkan distribusi/peringkat kedua kelompok.\n\nPerhatikan bahwa kedua uji tidak selalu menjawab pertanyaan yang persis sama. Pilih berdasarkan estimand atau perbedaan yang ingin dinilai, karakter data, dan asumsi yang relevan. Catat alasan pilihan Anda di rencana analisis."
+    },
+    {
+      "kind": "try",
+      "title": "Coba Pilih Metode Analisis",
+      "body": "Buka menu Pilih Metode Analisis dan jawab pertanyaan yang muncul satu per satu. Perhatikan kandidat metode beserta alasan, asumsi, alternatif, dan catatannya.\n\nPilih metode yang paling sesuai dengan rancangan penelitian Anda, kemudian tulis alasan pemilihannya dengan bahasa sendiri. Simpan hasilnya ke Ruang Kerja sebagai rencana analisis yang dapat ditinjau kembali bersama pembimbing."
+    },
+    {
+      "kind": "summary",
+      "title": "Inti materi",
+      "body": "**Pilih uji berdasarkan tujuan, skala data, struktur pengamatan, dan asumsi metode. Catat alasan pemilihan agar keputusan analisis dapat dipertanggungjawabkan.**"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-m10-navigator",
+      "type": "navigator",
+      "title": "Latihan Memilih Uji Statistik",
+      "ref": "navigator",
+      "skill": "ujihipotesis",
+      "offlineOk": true
+    }
+  ]
+}

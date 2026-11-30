@@ -1,0 +1,590 @@
+[
+  {
+    "name": "dua kelompok numerik independen",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "numeric_continuous",
+      "group_count": "2",
+      "observation_design": "independent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "welch_t",
+      "mann_whitney"
+    ]
+  },
+  {
+    "name": "dua kelompok hitungan independen",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "numeric_discrete",
+      "group_count": "2",
+      "observation_design": "independent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "welch_t",
+      "mann_whitney"
+    ]
+  },
+  {
+    "name": "dua pengukuran numerik berpasangan",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "numeric_continuous",
+      "group_count": "2",
+      "observation_design": "dependent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "paired_t",
+      "wilcoxon"
+    ]
+  },
+  {
+    "name": "tiga kelompok numerik independen: ANOVA, Welch ANOVA, Kruskal–Wallis",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "numeric_continuous",
+      "group_count": "3plus",
+      "observation_design": "independent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "anova_one",
+      "welch_anova",
+      "kruskal_wallis"
+    ]
+  },
+  {
+    "name": "tiga pengukuran berulang numerik",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "numeric_continuous",
+      "group_count": "3plus",
+      "observation_design": "dependent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "anova_rm",
+      "friedman"
+    ]
+  },
+  {
+    "name": "tiga pengukuran berulang hitungan tidak lagi buntu",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "numeric_discrete",
+      "group_count": "3plus",
+      "observation_design": "dependent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "anova_rm",
+      "friedman"
+    ]
+  },
+  {
+    "name": "satu kelompok numerik vs acuan",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "numeric_continuous",
+      "group_count": "1",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "one_sample_t",
+      "wilcoxon_one_sample"
+    ]
+  },
+  {
+    "name": "satu kelompok hitungan vs acuan",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "numeric_discrete",
+      "group_count": "1",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "one_sample_t",
+      "wilcoxon_one_sample"
+    ]
+  },
+  {
+    "name": "satu kelompok ordinal vs acuan",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "ordinal",
+      "group_count": "1",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "wilcoxon_one_sample"
+    ]
+  },
+  {
+    "name": "dua kelompok ordinal independen",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "ordinal",
+      "group_count": "2",
+      "observation_design": "independent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "mann_whitney"
+    ]
+  },
+  {
+    "name": "dua kondisi ordinal berpasangan",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "ordinal",
+      "group_count": "2",
+      "observation_design": "dependent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "wilcoxon"
+    ]
+  },
+  {
+    "name": "tiga kelompok ordinal independen",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "ordinal",
+      "group_count": "3plus",
+      "observation_design": "independent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "kruskal_wallis"
+    ]
+  },
+  {
+    "name": "tiga kondisi ordinal berulang",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "ordinal",
+      "group_count": "3plus",
+      "observation_design": "dependent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "friedman"
+    ]
+  },
+  {
+    "name": "satu proporsi biner vs acuan",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "nominal",
+      "nominal_levels": "binary",
+      "group_count": "1",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "binomial_test"
+    ]
+  },
+  {
+    "name": "dua kelompok biner independen",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "nominal",
+      "nominal_levels": "binary",
+      "group_count": "2",
+      "observation_design": "independent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "chi_square",
+      "fisher"
+    ]
+  },
+  {
+    "name": "dua kondisi biner berpasangan → McNemar",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "nominal",
+      "nominal_levels": "binary",
+      "group_count": "2",
+      "observation_design": "dependent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "mcnemar"
+    ]
+  },
+  {
+    "name": "tiga kelompok biner independen",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "nominal",
+      "nominal_levels": "binary",
+      "group_count": "3plus",
+      "observation_design": "independent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "chi_square"
+    ]
+  },
+  {
+    "name": "tiga kondisi biner berulang → Cochran Q",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "nominal",
+      "nominal_levels": "binary",
+      "group_count": "3plus",
+      "observation_design": "dependent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "cochran_q"
+    ]
+  },
+  {
+    "name": "satu variabel multikategori vs proporsi acuan",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "nominal",
+      "nominal_levels": "multi",
+      "group_count": "1",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "chi2_gof"
+    ]
+  },
+  {
+    "name": "dua kelompok multikategori independen: bukan Fisher 2×2",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "nominal",
+      "nominal_levels": "multi",
+      "group_count": "2",
+      "observation_design": "independent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "chi_square"
+    ]
+  },
+  {
+    "name": "dua kondisi multikategori berpasangan → Stuart–Maxwell",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "nominal",
+      "nominal_levels": "multi",
+      "group_count": "2",
+      "observation_design": "dependent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "stuart_maxwell"
+    ]
+  },
+  {
+    "name": "tiga kelompok multikategori independen",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "nominal",
+      "nominal_levels": "multi",
+      "group_count": "3plus",
+      "observation_design": "independent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "chi_square"
+    ]
+  },
+  {
+    "name": "multikategori berulang ≥3 kondisi: tidak ada uji standar",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "nominal",
+      "nominal_levels": "multi",
+      "group_count": "3plus",
+      "observation_design": "dependent",
+      "sampling_design": "independent_units"
+    },
+    "expect": [],
+    "status": "no_match"
+  },
+  {
+    "name": "asosiasi linear numerik–numerik",
+    "answers": {
+      "goal": "associate",
+      "outcome_scale": "numeric_continuous",
+      "predictor_scale": "numeric",
+      "relationship_form": "linear",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "pearson",
+      "spearman"
+    ]
+  },
+  {
+    "name": "asosiasi monoton numerik–numerik",
+    "answers": {
+      "goal": "associate",
+      "outcome_scale": "numeric_continuous",
+      "predictor_scale": "numeric",
+      "relationship_form": "monotonic",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "spearman",
+      "kendall_tau"
+    ]
+  },
+  {
+    "name": "bentuk hubungan belum diketahui tetap memberi arahan",
+    "answers": {
+      "goal": "associate",
+      "outcome_scale": "numeric_continuous",
+      "predictor_scale": "numeric",
+      "relationship_form": "unknown",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "spearman",
+      "pearson"
+    ]
+  },
+  {
+    "name": "numerik–ordinal",
+    "answers": {
+      "goal": "associate",
+      "outcome_scale": "numeric_continuous",
+      "predictor_scale": "ordinal",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "spearman",
+      "kendall_tau"
+    ]
+  },
+  {
+    "name": "ordinal–numerik",
+    "answers": {
+      "goal": "associate",
+      "outcome_scale": "ordinal",
+      "predictor_scale": "numeric",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "spearman",
+      "kendall_tau"
+    ]
+  },
+  {
+    "name": "ordinal–ordinal",
+    "answers": {
+      "goal": "associate",
+      "outcome_scale": "ordinal",
+      "predictor_scale": "ordinal",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "spearman",
+      "kendall_tau"
+    ]
+  },
+  {
+    "name": "nominal–nominal",
+    "answers": {
+      "goal": "associate",
+      "outcome_scale": "nominal",
+      "predictor_scale": "nominal",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "chi_square",
+      "fisher"
+    ]
+  },
+  {
+    "name": "numerik–nominal diarahkan ke perbandingan kelompok",
+    "answers": {
+      "goal": "associate",
+      "outcome_scale": "numeric_continuous",
+      "predictor_scale": "nominal",
+      "sampling_design": "independent_units"
+    },
+    "expect": [],
+    "status": "no_match"
+  },
+  {
+    "name": "nominal–numerik diarahkan ke perbandingan/prediksi",
+    "answers": {
+      "goal": "associate",
+      "outcome_scale": "nominal",
+      "predictor_scale": "numeric",
+      "sampling_design": "independent_units"
+    },
+    "expect": [],
+    "status": "no_match"
+  },
+  {
+    "name": "regresi sederhana",
+    "answers": {
+      "goal": "predict",
+      "outcome_scale": "numeric_continuous",
+      "predictor_count": "one",
+      "predictor_type": "numeric_only",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "reg_simple"
+    ]
+  },
+  {
+    "name": "regresi berganda",
+    "answers": {
+      "goal": "predict",
+      "outcome_scale": "numeric_continuous",
+      "predictor_count": "many",
+      "predictor_type": "numeric_only",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "reg_multiple"
+    ]
+  },
+  {
+    "name": "regresi dengan prediktor kategorik",
+    "answers": {
+      "goal": "predict",
+      "outcome_scale": "numeric_continuous",
+      "predictor_count": "many",
+      "predictor_type": "includes_categorical",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "reg_categorical"
+    ]
+  },
+  {
+    "name": "outcome hitungan: linear dan Poisson",
+    "answers": {
+      "goal": "predict",
+      "outcome_scale": "numeric_discrete",
+      "predictor_count": "many",
+      "predictor_type": "numeric_only",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "reg_multiple",
+      "poisson_regression"
+    ]
+  },
+  {
+    "name": "outcome biner → logistik",
+    "answers": {
+      "goal": "predict",
+      "outcome_scale": "nominal",
+      "nominal_levels": "binary",
+      "predictor_count": "many",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "logistic"
+    ]
+  },
+  {
+    "name": "outcome multikategori → logistik multinomial",
+    "answers": {
+      "goal": "predict",
+      "outcome_scale": "nominal",
+      "nominal_levels": "multi",
+      "predictor_count": "many",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "multinomial_logistic"
+    ]
+  },
+  {
+    "name": "outcome ordinal → logistik ordinal",
+    "answers": {
+      "goal": "predict",
+      "outcome_scale": "ordinal",
+      "predictor_count": "one",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "ordinal_logistic"
+    ]
+  },
+  {
+    "name": "goodness-of-fit tidak menanyakan skala",
+    "answers": {
+      "goal": "goodness_of_fit",
+      "sampling_design": "independent_units"
+    },
+    "expect": [
+      "chi2_gof",
+      "binomial_test"
+    ]
+  },
+  {
+    "name": "deskriptif tidak memerlukan uji inferensial",
+    "answers": {
+      "goal": "describe"
+    },
+    "expect": [
+      "descriptives"
+    ]
+  },
+  {
+    "name": "desain survei kompleks memblokir inferensi SRS",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "numeric_continuous",
+      "group_count": "2",
+      "observation_design": "independent",
+      "sampling_design": "complex_design"
+    },
+    "expect": [],
+    "status": "blocked"
+  },
+  {
+    "name": "sensus memblokir inferensi",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "numeric_continuous",
+      "group_count": "2",
+      "observation_design": "independent",
+      "sampling_design": "census"
+    },
+    "expect": [],
+    "status": "blocked"
+  },
+  {
+    "name": "desain tidak diketahui memblokir inferensi",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "numeric_continuous",
+      "group_count": "2",
+      "observation_design": "independent",
+      "sampling_design": "unknown"
+    },
+    "expect": [],
+    "status": "blocked"
+  },
+  {
+    "name": "struktur pengamatan tidak diketahui memblokir inferensi",
+    "answers": {
+      "goal": "compare",
+      "outcome_scale": "numeric_continuous",
+      "group_count": "2",
+      "observation_design": "unknown",
+      "sampling_design": "independent_units"
+    },
+    "expect": [],
+    "status": "blocked"
+  }
+]
