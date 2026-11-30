@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { json, fail, readJson, assertAllowedOrigin, HttpError } from "./http.js";
+import { json, fail, readJson, cleanText, HttpError } from "./http.js";
 
 const COOKIE_NAME = "ps_session";
 const TOKEN_TTL_SECONDS = 60 * 60 * 12;
@@ -8,7 +8,6 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SCRYPT_OPTIONS = { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
 
 const normalizeEmail = (value) => String(value || "").trim().toLowerCase();
-const cleanText = (value, max) => String(value ?? "").trim().replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").slice(0, max);
 const base64url = (value) => Buffer.from(value).toString("base64url");
 
 function getSecret(env) {
@@ -184,8 +183,6 @@ async function login(request, env, ctx, url) {
 
 export async function handleAuth(request, env, ctx, url) {
   const route = `${request.method} ${url.pathname}`;
-  if (request.method !== "GET") assertAllowedOrigin(request, env, url);
-
   if (route === "POST /api/auth/register") return register(request, env, url);
   if (route === "POST /api/auth/login") return login(request, env, ctx, url);
   if (route === "POST /api/auth/logout") return json({ ok: true }, 200, { "Set-Cookie": cookie(url, "", 0) });

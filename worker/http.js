@@ -1,4 +1,4 @@
-const MAX_JSON_BYTES = 16 * 1024;
+const MAX_JSON_BYTES = 512 * 1024;
 
 export class HttpError extends Error {
   constructor(status, message) {
@@ -59,3 +59,15 @@ export function assertAllowedOrigin(request, env, url) {
     throw new HttpError(403, "Origin tidak diizinkan.");
   }
 }
+
+export const boundedNumber = (value, fallback, min, max) => {
+  const number = Number(value);
+  return Number.isFinite(number) ? Math.min(max, Math.max(min, Math.floor(number))) : fallback;
+};
+
+export const cleanText = (value, max = 500) =>
+  String(value ?? "").trim().replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").slice(0, max);
+
+export const parseJson = (text, fallback) => {
+  try { return JSON.parse(text) ?? fallback; } catch { return fallback; }
+};

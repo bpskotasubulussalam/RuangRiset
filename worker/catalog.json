@@ -1,0 +1,160 @@
+{
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Kesiapan Meneliti: Berpikir Ilmiah Berbasis Bukti",
+      "phase": "A",
+      "totalActivities": 0
+    },
+    {
+      "id": "m10",
+      "title": "Pemilihan Uji Statistik Melalui Pohon Keputusan",
+      "phase": "C",
+      "totalActivities": 1
+    },
+    {
+      "id": "m11",
+      "title": "Korelasi dan Regresi: Dua Variabel yang Bergerak Bersama",
+      "phase": "C",
+      "totalActivities": 2
+    },
+    {
+      "id": "m12",
+      "title": "Nilai p, Selang Kepercayaan, dan Ukuran Efek",
+      "phase": "C",
+      "totalActivities": 2
+    },
+    {
+      "id": "m13",
+      "title": "Menulis Bagian Hasil dan Interpretasi",
+      "phase": "C",
+      "totalActivities": 1
+    },
+    {
+      "id": "m14",
+      "title": "Naskah Utuh: Merangkai Seluruh Artefak",
+      "phase": "C",
+      "totalActivities": 1
+    },
+    {
+      "id": "m2",
+      "title": "Menentukan Topik dan Merumuskan Masalah Penelitian",
+      "phase": "A",
+      "totalActivities": 1
+    },
+    {
+      "id": "m3",
+      "title": "Pertanyaan, Tujuan, dan Hipotesis yang Selaras",
+      "phase": "B",
+      "totalActivities": 1
+    },
+    {
+      "id": "m4",
+      "title": "Desain Penelitian: Cetak Biru Sebelum Membangun",
+      "phase": "B",
+      "totalActivities": 1
+    },
+    {
+      "id": "m5",
+      "title": "Variabel dan Skala Pengukuran: Semua Harus Terukur",
+      "phase": "B",
+      "totalActivities": 1
+    },
+    {
+      "id": "m6",
+      "title": "Populasi dan Sampel: Dasar Pemilihan Responden",
+      "phase": "B",
+      "totalActivities": 1
+    },
+    {
+      "id": "m7",
+      "title": "Instrumen Penelitian dan Etika: Menyusun Alat Ukur yang Tepat",
+      "phase": "B",
+      "totalActivities": 1
+    },
+    {
+      "id": "m8",
+      "title": "Pengolahan Data: dari Data Mentah ke Data Bersih",
+      "phase": "C",
+      "totalActivities": 1
+    },
+    {
+      "id": "m9",
+      "title": "Statistik Deskriptif: Menyajikan Data secara Tepat",
+      "phase": "C",
+      "totalActivities": 1
+    }
+  ],
+  "skills": [
+    {
+      "id": "kesiapan",
+      "name": "Kesiapan Riset",
+      "group": "Fondasi"
+    },
+    {
+      "id": "topik",
+      "name": "Topik & Masalah",
+      "group": "Fondasi"
+    },
+    {
+      "id": "pertanyaan",
+      "name": "Pertanyaan & Tujuan",
+      "group": "Rancang"
+    },
+    {
+      "id": "hipotesis",
+      "name": "Hipotesis",
+      "group": "Rancang"
+    },
+    {
+      "id": "desain",
+      "name": "Desain Penelitian",
+      "group": "Rancang"
+    },
+    {
+      "id": "variabel",
+      "name": "Variabel & Skala",
+      "group": "Rancang"
+    },
+    {
+      "id": "sampling",
+      "name": "Populasi & Sampel",
+      "group": "Rancang"
+    },
+    {
+      "id": "instrumen",
+      "name": "Instrumen & Etika",
+      "group": "Rancang"
+    },
+    {
+      "id": "deskriptif",
+      "name": "Statistik Deskriptif",
+      "group": "Statistik"
+    },
+    {
+      "id": "distribusi",
+      "name": "Distribusi & Normal",
+      "group": "Statistik"
+    },
+    {
+      "id": "korelasi",
+      "name": "Korelasi",
+      "group": "Statistik"
+    },
+    {
+      "id": "regresi",
+      "name": "Regresi",
+      "group": "Statistik"
+    },
+    {
+      "id": "ujihipotesis",
+      "name": "Uji Hipotesis & p-value",
+      "group": "Statistik"
+    },
+    {
+      "id": "interpretasi",
+      "name": "Interpretasi & Penulisan",
+      "group": "Eksekusi"
+    }
+  ]
+}
