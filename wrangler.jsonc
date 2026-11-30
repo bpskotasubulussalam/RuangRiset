@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ruang-riset",
+  "pages_build_output_dir": "./apps/web/dist",
+  "compatibility_date": "2026-11-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ruang-riset-db",
+      "database_id": "2a4a5f8b-9df6-4084-af36-52dfb5d4eb4b",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MODULE_FILES",
+      "bucket_name": "ruang-riset-files"
+    }
+  ]
+}
