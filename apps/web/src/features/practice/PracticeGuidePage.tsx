@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight, ArrowUpRight, BookOpen, BrainCircuit, BriefcaseBusiness,
   CheckCircle2, ClipboardCheck, Database, ExternalLink, FileCheck2,
-  GraduationCap, HeartPulse, Info, Landmark, Lightbulb, Link2,
+  GraduationCap, HeartPulse, Info, Landmark, Link2,
   Microscope, Scale, MonitorCog, ShieldCheck, Signpost, Sprout, Users,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { Button, Card, Chip, PageHeader } from '@/components/ui';
+import { Button, Card, Chip } from '@/components/ui';
 import { SAMPLE_DATASETS } from '@/features/datalab/sampleDatasets';
+import { stages } from '@/content';
 
 const STEPS = [
   {
@@ -71,6 +72,7 @@ const FIELD_ICONS: Record<string, LucideIcon> = {
 };
 
 const CASES = SAMPLE_DATASETS.filter((dataset) => dataset.name !== 'survei-kontak');
+const FOUNDATIONAL_STAGES = stages.slice(0, 5);
 const CASE_FIELDS = ['Semua bidang', ...new Set(CASES.map((dataset) => dataset.field))];
 
 const QUALITY_CHECKS = [
@@ -203,308 +205,260 @@ const REFERENCES = [
 const TOOL_LIMITS = [
   'Laboratorium Data menyediakan tahap profil dan eksplorasi deskriptif. Runner inferensial StatLab saat ini mendukung Pearson/Spearman, uji t Welch, uji t berpasangan, Wilcoxon signed-rank, Mann–Whitney, ANOVA satu arah, Kruskal–Wallis, chi-kuadrat, Fisher 2×2, serta regresi linear sederhana/berganda.',
   'Belum tersedia sebagai alur otomatis: desain survei kompleks berbobot/berklaster, Welch ANOVA, uji lanjut pasangan (post-hoc), dan pemodelan regresi dengan prediktor kategorik yang dikodekan melalui kontras/dummy.',
-  'StatLab juga memiliki panel Reliabilitas & Validitas Instrumen untuk menghitung Cronbach alpha dan korelasi butir–total terkoreksi. Panel ini tidak menjalankan analisis faktor atau membuktikan validitas konstruk/unidimensionalitas. Ambang alpha 0,70/0,80 yang ditampilkan adalah acuan praktis kontekstual, bukan aturan lulus universal.',
-  'Chi-kuadrat goodness-of-fit di StatLab saat ini mengasumsikan proporsi harapan sama dan belum menyediakan input proporsi harapan khusus. Panel perencanaan sampel di DataLab memberi estimasi awal untuk survei proporsi; itu bukan perhitungan power universal untuk uji beda, korelasi, atau regresi.',
+  'StatLab menyediakan panel Konsistensi Internal & Pemeriksaan Butir untuk menghitung Cronbach alpha konvensional (raw-score) dan korelasi butir–total terkoreksi. Pilih hanya butir skor dari satu konstruk/subskala dan pastikan penskoran butir terbalik sudah diperbaiki. Panel tidak menjalankan analisis faktor, tidak menghitung ordinal alpha atau omega, dan tidak membuktikan validitas konstruk/unidimensionalitas; ambang alpha bukan aturan lulus universal.',
+  'Chi-kuadrat goodness-of-fit di StatLab saat ini mengasumsikan proporsi harapan sama dan belum menyediakan input proporsi harapan khusus. Panel sampel menampilkan pendekatan Slovin/Yamane yang sangat terbatas dan Cochran untuk estimasi satu proporsi; keduanya bukan pengganti power analysis untuk uji beda, korelasi, atau regresi.',
   'Navigator dan StatLab memberi bantuan pembelajaran/komputasi, bukan validasi otomatis bahwa rancangan, instrumen, data, atau kesimpulan penelitian sudah benar.',
 ] as const;
 
 export default function PracticeGuidePage() {
   const [selectedField, setSelectedField] = useState('Semua bidang');
+  const [selectedStepIndex, setSelectedStepIndex] = useState(0);
   const visibleCases = useMemo(
     () => selectedField === 'Semua bidang' ? CASES : CASES.filter((dataset) => dataset.field === selectedField),
     [selectedField],
   );
+  const selectedStep = STEPS[selectedStepIndex];
+  const SelectedIcon = selectedStep.icon;
+  const STEP_HINTS = [
+    'Masih mencari fokus dan pertanyaan penelitian',
+    'Sudah memiliki draf atau beberapa bagian proposal',
+    'Belum yakin metode yang sesuai dengan tujuan',
+    'Dataset sudah tersedia dan siap diperiksa',
+  ];
 
   return (
-    <div className="space-y-7">
-      <PageHeader
-        title="Pusat Praktik"
-        subtitle="Pusat Praktik Penelitian membantu Anda memilih langkah kerja dari rancangan hingga laporan. Ini adalah alur mengerjakan penelitian, bukan urutan kurikulum sertifikasi. Masuk langsung ke alat sesuai posisi pekerjaan Anda."
-        action={<Link to="/datalab" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 dark:text-brand-300 dark:hover:bg-brand-900/30"><Database size={15} /> Dataset latihan <ArrowUpRight size={14} /></Link>}
-      />
-
-      <nav aria-label="Navigasi bagian Pusat Praktik" className="sticky top-[3.85rem] z-20 -mx-1 sm:top-[4.05rem] lg:top-[4.35rem] flex gap-1.5 overflow-x-auto border-y border-line bg-surface/95 px-1 py-2 backdrop-blur">
-        {[
-          ['#alur-kerja', 'Alur kerja'],
-          ['#cek-mutu', 'Cek mutu statistik'],
-          ['#kasus-latihan', 'Kasus latihan'],
-          ['#batas-alat', 'Batas alat'],
-          ['#rujukan', 'Rujukan'],
-        ].map(([href, label]) => (
-          <a key={href} href={href} className="shrink-0 rounded-lg border border-line px-3 py-2 text-xs font-semibold text-muted transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-brand-900/20 dark:hover:text-brand-300">
-            {label}
-          </a>
-        ))}
-      </nav>
-
-      <Card className="border-brand-200 bg-brand-50/50 dark:border-brand-800 dark:bg-brand-900/10">
-        <div className="flex items-start gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-600 text-white"><Lightbulb size={21} /></div>
-          <div className="min-w-0 flex-1">
-            <h2 className="font-display text-base font-bold">Mulai dari posisi pekerjaan Anda</h2>
-            <p className="mt-1 text-sm leading-relaxed text-muted">Belum punya rancangan? Mulai dari Rancang Penelitian. Sudah punya draf? Periksa konsistensinya. Sudah punya data? Profilkan dan periksa kualitasnya sebelum memilih atau menjalankan analisis.</p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-3">
-              <Link to="/riset" className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-brand-200 bg-surface px-3 py-2 text-sm font-semibold text-brand-700 hover:border-brand-400 dark:border-brand-800 dark:text-brand-300">
-                Belum punya rancangan <ArrowRight size={15} />
-              </Link>
-              <Link to="/navigator" className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-brand-200 bg-surface px-3 py-2 text-sm font-semibold text-brand-700 hover:border-brand-400 dark:border-brand-800 dark:text-brand-300">
-                Ragu memilih metode <ArrowRight size={15} />
-              </Link>
-              <Link to="/datalab" className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-brand-200 bg-surface px-3 py-2 text-sm font-semibold text-brand-700 hover:border-brand-400 dark:border-brand-800 dark:text-brand-300">
-                Sudah punya dataset <ArrowRight size={15} />
-              </Link>
-            </div>
-            <p className="mt-2 text-xs leading-relaxed text-muted">Urutan 01–04 adalah alur rekomendasi, bukan kunci akses. Untuk penelitian yang belum mengumpulkan data, rencana analisis idealnya disusun sejak tahap rancangan; untuk data sekunder, sesuaikan setelah memahami dokumentasi dan kualitas dataset.</p>
+    <div className="practice-page">
+      <header className="practice-hero">
+        <div className="practice-hero__copy">
+          <span className="practice-eyebrow">RUANG KERJA PENELITIAN</span>
+          <h1>Pusat Praktik</h1>
+          <p>Temukan langkah berikutnya dalam penelitian Anda. Pilih kondisi yang paling mendekati posisi pekerjaan saat ini, lalu masuk ke alat yang tepat.</p>
+        </div>
+        <div className="practice-hero__flow" aria-label="Alur penelitian: rancang, pilih metode, olah data, dan laporkan">
+          <span className="practice-hero__flow-label">DARI IDE MENJADI HASIL</span>
+          <div className="practice-hero__flow-items">
+            <span><Microscope size={15} /> Rancang</span>
+            <i />
+            <span><Link2 size={15} /> Metode</span>
+            <i />
+            <span><Database size={15} /> Data</span>
+            <i />
+            <span><FileCheck2 size={15} /> Hasil</span>
           </div>
+          <small>Alur yang fleksibel — Anda dapat masuk dari tahap mana pun.</small>
         </div>
-      </Card>
+      </header>
 
-      <section id="alur-kerja" className="scroll-mt-32 space-y-3">
-        <div>
-          <div className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-brand-700 dark:text-brand-300">ALUR KERJA UTAMA</div>
-          <h2 className="mt-1 font-display text-xl font-bold">Empat langkah dari rancangan ke hasil yang dapat dipertanggungjawabkan</h2>
-          <p className="mt-1 max-w-3xl text-sm text-muted">Setiap langkah memiliki tujuan, keluaran, dan alat yang jelas. Anda dapat kembali ke tahap sebelumnya ketika pemeriksaan data menunjukkan rancangan atau keputusan analisis perlu ditinjau ulang.</p>
+      <section className="practice-curriculum" aria-labelledby="practice-curriculum-title">
+        <div className="practice-curriculum__heading">
+          <div>
+            <span className="practice-eyebrow">JALUR PEMBELAJARAN TERSTRUKTUR</span>
+            <h2 id="practice-curriculum-title">Tahap 01–05: bangun fondasi penelitian</h2>
+            <p>Pelajari urutan konsep sebelum mengerjakan proyek penelitian. Setiap tahap memiliki materi, contoh berkelanjutan, bukti kerja, dan refleksi.</p>
+          </div>
+          <Link to="/peta" className="practice-curriculum__all">Lihat seluruh 9 tahap <ArrowUpRight size={14} /></Link>
+        </div>
+        <div className="practice-curriculum__grid">
+          {FOUNDATIONAL_STAGES.map((stage) => (
+            <Link key={stage.id} to={`/tahap/${stage.id}`} className="practice-curriculum__card">
+              <span className="practice-curriculum__number">{String(stage.order).padStart(2, '0')}</span>
+              <span className="practice-curriculum__copy">
+                <strong>{stage.short}</strong>
+                <small>{stage.outcome}</small>
+              </span>
+              <ArrowUpRight size={15} className="practice-curriculum__arrow" />
+            </Link>
+          ))}
+        </div>
+        <p className="practice-curriculum__note"><BookOpen size={13} /> Tahapan ini adalah kurikulum belajar; empat alur di bawahnya adalah pintasan kerja yang dapat digunakan sesuai kebutuhan proyek.</p>
+      </section>
+
+      <section className="practice-start-section" aria-labelledby="practice-start-title">
+        <div className="practice-section-heading">
+          <div>
+            <span className="practice-eyebrow">MULAI DARI KONDISI ANDA</span>
+            <h2 id="practice-start-title">Bagian pekerjaan mana yang ingin Anda lanjutkan?</h2>
+            <p>Pilih alur kerja yang paling sesuai dengan kondisi proyek Anda. Anda tidak harus memulai dari awal bila sebagian pekerjaan sudah selesai.</p>
+          </div>
+          <span className="practice-step-count">4 ALUR PRAKTIK</span>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="practice-stage-picker" role="group" aria-label="Pilih alur praktik">
           {STEPS.map((step, index) => {
             const Icon = step.icon;
+            const active = index === selectedStepIndex;
             return (
-              <Card key={step.number} className="flex h-full flex-col p-4 sm:p-5">
-                <div className="flex items-start gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 font-mono text-sm font-bold text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">{step.number}</span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 text-brand-700 dark:text-brand-300"><Icon size={15} /><span className="text-[0.65rem] font-bold uppercase tracking-wide">LANGKAH {index + 1}</span></div>
-                    <h3 className="mt-1 font-display text-base font-bold leading-snug">{step.title}</h3>
-                  </div>
-                </div>
-                <div className="mt-4 space-y-3">
-                  <div>
-                    <p className="text-xs font-bold text-ink">Gunakan saat</p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-muted">{step.start}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-ink">Yang dikerjakan</p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-muted">{step.task}</p>
-                  </div>
-                  <div className="rounded-xl bg-surface2 px-3 py-2.5">
-                    <p className="text-[0.66rem] font-bold uppercase tracking-wide text-muted">Hasil yang diharapkan</p>
-                    <p className="mt-1 text-sm font-semibold leading-relaxed">{step.output}</p>
-                  </div>
-                </div>
-                <div className="mt-auto pt-4">
-                  <Link to={step.link} className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
-                    {step.action} <ArrowRight size={15} />
-                  </Link>
-                  <p className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-muted"><ArrowRight size={13} className="mt-0.5 shrink-0" /> {step.next}</p>
-                </div>
-              </Card>
+              <button
+                key={step.number}
+                type="button"
+                className={`practice-stage-option${active ? ' is-active' : ''}`}
+                aria-pressed={active}
+                onClick={() => setSelectedStepIndex(index)}
+              >
+                <span className="practice-stage-option__number">{step.number}</span>
+                <span className="practice-stage-option__icon"><Icon size={19} /></span>
+                <span className="practice-stage-option__copy">
+                  <strong>{step.title}</strong>
+                  <small>{STEP_HINTS[index]}</small>
+                </span>
+                <ArrowRight className="practice-stage-option__arrow" size={16} />
+              </button>
             );
           })}
         </div>
+
+        <article className="practice-selected-step" aria-live="polite">
+          <div className="practice-selected-step__main">
+            <div className="practice-selected-step__meta"><span>LANGKAH {selectedStep.number}</span><span>REKOMENDASI UNTUK POSISI ANDA</span></div>
+            <div className="practice-selected-step__title-row">
+              <span className="practice-selected-step__icon"><SelectedIcon size={21} /></span>
+              <h3>{selectedStep.title}</h3>
+            </div>
+            <p className="practice-selected-step__intro">{selectedStep.start}</p>
+            <div className="practice-selected-step__task">
+              <strong>Yang perlu dikerjakan</strong>
+              <p>{selectedStep.task}</p>
+            </div>
+            <div className="practice-selected-step__output">
+              <span>HASIL YANG DIHARAPKAN</span>
+              <p>{selectedStep.output}</p>
+            </div>
+            <p className="practice-selected-step__tip"><Info size={14} /> {selectedStep.next}</p>
+          </div>
+          <div className="practice-selected-step__action">
+            <span>ALAT YANG DISARANKAN</span>
+            <p>Langsung buka alat untuk mulai mengerjakan tahap ini.</p>
+            <Link to={selectedStep.link} className="practice-primary-action">{selectedStep.action} <ArrowRight size={16} /></Link>
+          </div>
+        </article>
       </section>
 
-      <section id="cek-mutu" className="scroll-mt-32 space-y-3">
-        <div>
-          <div className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-brand-700 dark:text-brand-300">KENDALI MUTU METODOLOGI</div>
-          <h2 className="mt-1 font-display text-xl font-bold">Checklist sebelum menerima hasil analisis</h2>
-          <p className="mt-1 max-w-3xl text-sm text-muted">Gunakan daftar ini sebagai pemeriksaan mandiri. Tidak semua pemeriksaan berlaku untuk setiap metode; pilih diagnostik berdasarkan desain dan model yang benar-benar digunakan.</p>
-        </div>
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {QUALITY_CHECKS.map((item, index) => (
-            <Card key={item.title} className="p-4">
-              <div className="flex items-start gap-2.5">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-surface2 text-xs font-bold text-brand-700 dark:text-brand-300">{index + 1}</span>
-                <div>
-                  <h3 className="text-sm font-bold leading-snug">{item.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.detail}</p>
-                </div>
-              </div>
-            </Card>
-          ))}
+      <section className="practice-support-section" aria-labelledby="practice-support-title">
+        <div className="practice-section-heading practice-section-heading--compact">
+          <div>
+            <span className="practice-eyebrow">PANDUAN TAMBAHAN</span>
+            <h2 id="practice-support-title">Informasi lain, saat Anda membutuhkannya.</h2>
+            <p>Bagian berikut tidak harus dibaca sekaligus. Buka hanya topik yang relevan dengan pekerjaan Anda sekarang.</p>
+          </div>
         </div>
 
-        <Card>
-          <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300"><ClipboardCheck size={19} /></div>
-            <div className="min-w-0 flex-1">
-              <h3 className="font-display text-base font-bold">Nuansa penting saat memilih uji statistik</h3>
-              <div className="mt-3 grid gap-3 md:grid-cols-2">
-                {METHOD_NOTES.map((item) => (
-                  <div key={item.title} className="rounded-xl bg-surface2 px-3 py-3">
-                    <h4 className="text-sm font-bold">{item.title}</h4>
-                    <p className="mt-1 text-xs leading-relaxed text-muted">{item.detail}</p>
-                  </div>
+        <div className="practice-accordion-list">
+          <details className="practice-accordion" id="cek-mutu">
+            <summary>
+              <span className="practice-accordion__icon"><ClipboardCheck size={18} /></span>
+              <span className="practice-accordion__copy"><strong>Periksa mutu metode dan hasil analisis</strong><small>Checklist metodologi dan catatan penting saat memilih uji statistik</small></span>
+              <span className="practice-accordion__count">6 pemeriksaan · 7 catatan</span>
+            </summary>
+            <div className="practice-accordion__content">
+              <div className="practice-content-heading"><h3>Checklist sebelum menerima hasil analisis</h3><p>Gunakan sebagai pemeriksaan mandiri. Tidak semua pemeriksaan berlaku untuk setiap metode; pilih diagnostik berdasarkan desain dan model yang benar-benar digunakan.</p></div>
+              <div className="practice-check-grid">
+                {QUALITY_CHECKS.map((item, index) => (
+                  <article className="practice-check-item" key={item.title}>
+                    <span>{index + 1}</span><div><h4>{item.title}</h4><p>{item.detail}</p></div>
+                  </article>
                 ))}
               </div>
+              <div className="practice-method-notes">
+                <div className="practice-content-heading"><h3>Nuansa penting saat memilih uji statistik</h3><p>Ringkasan berikut membantu menghindari pemilihan metode hanya berdasarkan nama uji atau satu hasil pengujian asumsi.</p></div>
+                <div className="practice-method-notes__grid">
+                  {METHOD_NOTES.map((item) => (
+                    <article key={item.title}><h4>{item.title}</h4><p>{item.detail}</p></article>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-        </Card>
-      </section>
+          </details>
 
-      <section id="kasus-latihan" className="scroll-mt-32 space-y-3">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <div className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-brand-700 dark:text-brand-300">CONTOH LINTAS BIDANG</div>
-            <h2 className="mt-1 font-display text-xl font-bold">Latih keputusan metode melalui kasus penelitian</h2>
-            <p className="mt-1 max-w-3xl text-sm text-muted">Pilih kasus berdasarkan bidang. Dataset terkait adalah data sintetis; pertanyaan dan metode di bawah merupakan contoh pembelajaran, bukan rekomendasi otomatis untuk data penelitian Anda.</p>
-          </div>
-          <Chip className="bg-surface2 text-muted">{visibleCases.length} dari {CASES.length} kasus</Chip>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <label htmlFor="practice-field-filter" className="text-xs font-semibold text-muted">Saring bidang</label>
-          <select
-            id="practice-field-filter"
-            value={selectedField}
-            onChange={(event) => setSelectedField(event.target.value)}
-            className="min-h-10 min-w-52 rounded-xl border border-line bg-surface px-3 text-sm text-ink outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-900"
-          >
-            {CASE_FIELDS.map((field) => <option key={field} value={field}>{field}</option>)}
-          </select>
-          {selectedField !== 'Semua bidang' && <button type="button" onClick={() => setSelectedField('Semua bidang')} className="text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300">Reset filter</button>}
-        </div>
-
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {visibleCases.map((example) => {
-            const Icon = FIELD_ICONS[example.field] ?? BookOpen;
-            return (
-              <Card key={example.name} className="flex h-full flex-col p-4">
-                <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface2 text-brand-700 dark:text-brand-300"><Icon size={19} /></span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[0.66rem] font-bold uppercase tracking-wide text-brand-700 dark:text-brand-300">{example.field}</p>
-                    <h3 className="mt-0.5 font-display text-sm font-bold leading-snug">{example.label}</h3>
-                    <p className="mt-1 text-xs text-muted">{example.rowCount} baris · {example.columnCount} kolom · data sintetis</p>
-                  </div>
-                </div>
-                <p className="mt-3 text-xs leading-relaxed text-muted">{example.desc}</p>
-                <div className="mt-3 rounded-xl bg-surface2 px-3 py-2.5">
-                  <p className="text-[0.65rem] font-bold uppercase tracking-wide text-muted">Contoh pertanyaan penelitian</p>
-                  <p className="mt-1 text-sm font-semibold leading-relaxed">{example.question}</p>
-                </div>
-                <div className="mt-3">
-                  <p className="text-[0.68rem] font-bold text-ink">Variabel utama</p>
-                  <p className="mt-0.5 break-words text-xs leading-relaxed text-muted">{example.variables}</p>
-                </div>
-                <div className="mt-3">
-                  <p className="text-[0.68rem] font-bold text-ink">Analisis yang dapat dipelajari</p>
-                  <div className="mt-1 flex flex-wrap gap-1.5">
-                    {example.analyses.map((analysis) => <Chip key={analysis} className="bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300">{analysis}</Chip>)}
-                  </div>
-                </div>
-                <p className="mt-3 text-xs leading-relaxed text-muted"><strong className="text-ink">Catatan metodologis:</strong> {example.caution}</p>
-                <Link to={`/datalab?dataset=${encodeURIComponent(example.name)}`} className="mt-4 inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-brand-200 px-3 py-2 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50 dark:border-brand-800 dark:text-brand-300 dark:hover:bg-brand-900/20">
-                  Praktikkan dataset ini <ArrowRight size={15} />
-                </Link>
-              </Card>
-            );
-          })}
-        </div>
-        {visibleCases.length === 0 && <Card><p className="text-sm text-muted">Tidak ada kasus untuk bidang ini.</p></Card>}
-      </section>
-
-      <section id="batas-alat" className="scroll-mt-32 space-y-3">
-        <div>
-          <div className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-brand-700 dark:text-brand-300">TRANSPARANSI FITUR</div>
-          <h2 className="mt-1 font-display text-xl font-bold">Apa yang dapat dan belum dapat dikerjakan alat?</h2>
-          <p className="mt-1 text-sm text-muted">Keterbatasan fitur perlu diketahui sebelum memilih metode dan menulis hasil.</p>
-        </div>
-        <Card>
-          <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface2 text-brand-700 dark:text-brand-300"><Info size={19} /></div>
-            <div className="min-w-0 flex-1">
-              <ul className="space-y-2.5">
-                {TOOL_LIMITS.map((item) => <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-muted"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />{item}</li>)}
-              </ul>
+          <details className="practice-accordion" id="kasus-latihan">
+            <summary>
+              <span className="practice-accordion__icon"><BookOpen size={18} /></span>
+              <span className="practice-accordion__copy"><strong>Latihan dengan contoh kasus penelitian</strong><small>Dataset sintetis lintas bidang untuk mencoba keputusan analisis</small></span>
+              <span className="practice-accordion__count">{CASES.length} contoh kasus</span>
+            </summary>
+            <div className="practice-accordion__content">
+              <div className="practice-content-heading practice-content-heading--row">
+                <div><h3>Contoh lintas bidang</h3><p>Pilih kasus berdasarkan bidang. Dataset terkait adalah data sintetis; pertanyaan dan metode merupakan contoh pembelajaran, bukan rekomendasi otomatis untuk data penelitian Anda.</p></div>
+                <Chip className="bg-surface2 text-muted">{visibleCases.length} dari {CASES.length} kasus</Chip>
+              </div>
+              <div className="practice-case-filter">
+                <label htmlFor="practice-field-filter">Saring bidang</label>
+                <select id="practice-field-filter" value={selectedField} onChange={(event) => setSelectedField(event.target.value)}>
+                  {CASE_FIELDS.map((field) => <option key={field} value={field}>{field}</option>)}
+                </select>
+                {selectedField !== 'Semua bidang' && <button type="button" onClick={() => setSelectedField('Semua bidang')}>Reset filter</button>}
+              </div>
+              <div className="practice-case-grid">
+                {visibleCases.map((example) => {
+                  const Icon = FIELD_ICONS[example.field] ?? BookOpen;
+                  return (
+                    <Card key={example.name} className="flex h-full flex-col p-4">
+                      <div className="flex items-start gap-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface2 text-brand-700 dark:text-brand-300"><Icon size={19} /></span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[0.66rem] font-bold uppercase tracking-wide text-brand-700 dark:text-brand-300">{example.field}</p>
+                          <h3 className="mt-0.5 font-display text-sm font-bold leading-snug">{example.label}</h3>
+                          <p className="mt-1 text-xs text-muted">{example.rowCount} baris · {example.columnCount} kolom · data sintetis</p>
+                        </div>
+                      </div>
+                      <p className="mt-3 text-xs leading-relaxed text-muted">{example.desc}</p>
+                      <div className="mt-3 rounded-xl bg-surface2 px-3 py-2.5"><p className="text-[0.65rem] font-bold uppercase tracking-wide text-muted">Contoh pertanyaan penelitian</p><p className="mt-1 text-sm font-semibold leading-relaxed">{example.question}</p></div>
+                      <div className="mt-3"><p className="text-[0.68rem] font-bold text-ink">Variabel utama</p><p className="mt-0.5 break-words text-xs leading-relaxed text-muted">{example.variables}</p></div>
+                      <div className="mt-3"><p className="text-[0.68rem] font-bold text-ink">Analisis yang dapat dipelajari</p><div className="mt-1 flex flex-wrap gap-1.5">{example.analyses.map((analysis) => <Chip key={analysis} className="bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300">{analysis}</Chip>)}</div></div>
+                      <p className="mt-3 text-xs leading-relaxed text-muted"><strong className="text-ink">Catatan metodologis:</strong> {example.caution}</p>
+                      <Link to={`/datalab?dataset=${encodeURIComponent(example.name)}`} className="mt-4 inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-brand-200 px-3 py-2 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50 dark:border-brand-800 dark:text-brand-300 dark:hover:bg-brand-900/20">Praktikkan dataset ini <ArrowRight size={15} /></Link>
+                    </Card>
+                  );
+                })}
+              </div>
+              {visibleCases.length === 0 && <Card><p className="text-sm text-muted">Tidak ada kasus untuk bidang ini.</p></Card>}
             </div>
-          </div>
-          <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
-            <Link to="/navigator"><Button size="sm" variant="secondary">Pilih metode <ArrowRight size={14} /></Button></Link>
-            <Link to="/datalab"><Button size="sm">Buka StatLab <ArrowRight size={14} /></Button></Link>
-          </div>
-        </Card>
-      </section>
+          </details>
 
-      <section className="space-y-3">
-        <div>
-          <div className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-brand-700 dark:text-brand-300">JANGAN TERTUKAR</div>
-          <h2 className="mt-1 font-display text-xl font-bold">Bedakan fungsi menu yang saling melengkapi</h2>
-          <p className="mt-1 text-sm text-muted">Peta pembelajaran, alat penelitian, dan ruang penyimpanan memiliki peran yang berbeda.</p>
-        </div>
-        <div className="grid gap-3 md:grid-cols-2">
-          <Card className="p-4">
-            <div className="flex items-center gap-2"><BookOpen size={17} className="text-brand-700 dark:text-brand-300" /><h3 className="text-sm font-bold">Peta Jalur Sertifikasi</h3></div>
-            <p className="mt-2 text-sm leading-relaxed text-muted">Jalur belajar kurikuler untuk memahami konsep dan menyelesaikan sembilan tahap pembelajaran.</p>
-            <p className="mt-2 text-xs"><strong>Bukan:</strong> alat untuk mengelola satu proyek penelitian tertentu.</p>
-            <Link to="/peta" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300">Buka peta belajar <ArrowUpRight size={13} /></Link>
-          </Card>
-          <Card className="p-4">
-            <div className="flex items-center gap-2"><ClipboardCheck size={17} className="text-brand-700 dark:text-brand-300" /><h3 className="text-sm font-bold">Pilih Metode Analisis</h3></div>
-            <p className="mt-2 text-sm leading-relaxed text-muted">Navigator menyaring kandidat metode berdasarkan tujuan, skala data, struktur pengamatan, dan desain sampel.</p>
-            <p className="mt-2 text-xs"><strong>Bukan:</strong> mesin yang menghitung hasil dari dataset.</p>
-            <Link to="/navigator" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300">Buka navigator <ArrowUpRight size={13} /></Link>
-          </Card>
-          <Card className="p-4">
-            <div className="flex items-center gap-2"><Microscope size={17} className="text-brand-700 dark:text-brand-300" /><h3 className="text-sm font-bold">Simulasi Statistik</h3></div>
-            <p className="mt-2 text-sm leading-relaxed text-muted">Tempat mengubah parameter dan mengamati konsep statistik melalui skenario simulasi.</p>
-            <p className="mt-2 text-xs"><strong>Bukan:</strong> pengolahan data penelitian yang Anda unggah.</p>
-            <Link to="/playground" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300">Buka simulasi <ArrowUpRight size={13} /></Link>
-          </Card>
-          <Card className="p-4">
-            <div className="flex items-center gap-2"><FileCheck2 size={17} className="text-brand-700 dark:text-brand-300" /><h3 className="text-sm font-bold">Ruang Kerja dan Proposal</h3></div>
-            <p className="mt-2 text-sm leading-relaxed text-muted">Ruang Kerja menyimpan rencana analisis, artefak, dan catatan proses; Proposal merangkai bagian yang tersedia menjadi draf untuk diperiksa.</p>
-            <p className="mt-2 text-xs"><strong>Bukan:</strong> pengganti evaluasi akademik, pedoman kampus, atau arahan pembimbing.</p>
-            <div className="mt-3 flex flex-wrap gap-3">
-              <Link to="/workspace" className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300">Ruang Kerja <ArrowUpRight size={13} /></Link>
-              <Link to="/proposal" className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300">Proposal <ArrowUpRight size={13} /></Link>
+          <details className="practice-accordion" id="batas-alat">
+            <summary>
+              <span className="practice-accordion__icon"><Info size={18} /></span>
+              <span className="practice-accordion__copy"><strong>Kenali kemampuan dan batas alat</strong><small>Fitur yang tersedia, batas penggunaan, serta perbedaan fungsi menu</small></span>
+              <span className="practice-accordion__count">Transparansi fitur</span>
+            </summary>
+            <div className="practice-accordion__content">
+              <div className="practice-content-heading"><h3>Apa yang dapat dan belum dapat dikerjakan alat?</h3><p>Keterbatasan fitur perlu diketahui sebelum memilih metode dan menulis hasil.</p></div>
+              <ul className="practice-limit-list">{TOOL_LIMITS.map((item) => <li key={item}>{item}</li>)}</ul>
+              <div className="practice-content-heading"><h3>Bedakan fungsi menu yang saling melengkapi</h3><p>Peta pembelajaran, alat penelitian, dan ruang penyimpanan memiliki peran yang berbeda.</p></div>
+              <div className="practice-menu-grid">
+                <article><div><BookOpen size={17} /><h4>Peta Jalur Sertifikasi</h4></div><p>Jalur belajar kurikuler untuk memahami konsep dan menyelesaikan sembilan tahap pembelajaran.</p><p><strong>Bukan:</strong> alat untuk mengelola satu proyek penelitian tertentu.</p><Link to="/peta">Buka peta belajar <ArrowUpRight size={13} /></Link></article>
+                <article><div><ClipboardCheck size={17} /><h4>Pilih Metode Analisis</h4></div><p>Navigator menyaring kandidat metode berdasarkan tujuan, skala data, struktur pengamatan, dan desain sampel.</p><p><strong>Bukan:</strong> mesin yang menghitung hasil dari dataset.</p><Link to="/navigator">Buka navigator <ArrowUpRight size={13} /></Link></article>
+                <article><div><Microscope size={17} /><h4>Simulasi Statistik</h4></div><p>Tempat mengubah parameter dan mengamati konsep statistik melalui skenario simulasi.</p><p><strong>Bukan:</strong> pengolahan data penelitian yang Anda unggah.</p><Link to="/playground">Buka simulasi <ArrowUpRight size={13} /></Link></article>
+                <article><div><FileCheck2 size={17} /><h4>Ruang Kerja dan Proposal</h4></div><p>Ruang Kerja menyimpan rencana analisis, artefak, dan catatan proses; Proposal merangkai bagian yang tersedia menjadi draf untuk diperiksa.</p><p><strong>Bukan:</strong> pengganti evaluasi akademik, pedoman kampus, atau arahan pembimbing.</p><div className="practice-menu-grid__links"><Link to="/workspace">Ruang Kerja <ArrowUpRight size={13} /></Link><Link to="/proposal">Proposal <ArrowUpRight size={13} /></Link></div></article>
+              </div>
+              <div className="practice-ethics-note"><ShieldCheck size={19} /><div><h3>Dataset sintetis, etika, dan privasi</h3><p>Seluruh dataset latihan lintas bidang dibuat secara sintetis untuk pembelajaran, bukan hasil survei atau temuan empiris. Jangan menuliskan hasil latihan sebagai temuan skripsi. Untuk penelitian nyata, gunakan data yang diperoleh secara sah, ikuti persetujuan etik dan ketentuan institusi yang berlaku, minimalkan data identitas, serta lindungi kerahasiaan partisipan.</p></div></div>
+              <div className="practice-inline-actions"><Link to="/navigator"><Button size="sm" variant="secondary">Pilih metode <ArrowRight size={14} /></Button></Link><Link to="/datalab"><Button size="sm">Buka Laboratorium Data <ArrowRight size={14} /></Button></Link></div>
             </div>
-          </Card>
+          </details>
+
+          <details className="practice-accordion" id="rujukan">
+            <summary>
+              <span className="practice-accordion__icon"><ExternalLink size={18} /></span>
+              <span className="practice-accordion__copy"><strong>Rujukan metodologi dan statistik</strong><small>Sumber dari asosiasi profesi, lembaga standar, universitas, dan pedoman pelaporan</small></span>
+              <span className="practice-accordion__count">{REFERENCES.length} sumber</span>
+            </summary>
+            <div className="practice-accordion__content">
+              <div className="practice-content-heading"><h3>Bacaan pendukung</h3><p>Baca bagian yang relevan dengan metode penelitian Anda.</p></div>
+              <div className="practice-reference-grid">
+                {REFERENCES.map((reference) => (
+                  <article key={reference.title}><span>{reference.organisation}</span><h4>{reference.title}</h4><p>{reference.use}</p><a href={reference.href} target="_blank" rel="noopener noreferrer">Buka sumber <ExternalLink size={13} /></a></article>
+                ))}
+              </div>
+              <p className="practice-reference-note">Rujukan internasional ini merupakan bahan metodologis, bukan pengganti peraturan Indonesia, pedoman fakultas, arahan pembimbing, atau persetujuan komite etik yang berlaku pada institusi Anda.</p>
+            </div>
+          </details>
         </div>
       </section>
 
-      <Card>
-        <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ok/10 text-ok"><ShieldCheck size={20} /></div>
-          <div>
-            <h2 className="font-display text-base font-bold">Dataset sintetis, etika, dan privasi</h2>
-            <p className="mt-1 text-sm leading-relaxed text-muted">Seluruh dataset latihan lintas bidang dibuat secara sintetis untuk pembelajaran, bukan hasil survei atau temuan empiris. Jangan menuliskan hasil latihan sebagai temuan skripsi. Untuk penelitian nyata, gunakan data yang diperoleh secara sah, ikuti persetujuan etik dan ketentuan institusi yang berlaku, minimalkan data identitas, serta lindungi kerahasiaan partisipan.</p>
-          </div>
-        </div>
-      </Card>
-
-      <section id="rujukan" className="scroll-mt-32 space-y-3">
-        <div>
-          <div className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-brand-700 dark:text-brand-300">BACAAN PENDUKUNG</div>
-          <h2 className="mt-1 font-display text-xl font-bold">Rujukan metodologi dan statistik</h2>
-          <p className="mt-1 text-sm text-muted">Rujukan dipilih dari asosiasi profesi, lembaga standar, universitas, dan pedoman pelaporan. Baca bagian yang relevan dengan metode penelitian Anda.</p>
-        </div>
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {REFERENCES.map((reference) => (
-            <Card key={reference.title} className="flex h-full flex-col p-4">
-              <div className="text-[0.68rem] font-bold uppercase tracking-wide text-muted">{reference.organisation}</div>
-              <h3 className="mt-1 font-display text-sm font-bold">{reference.title}</h3>
-              <p className="mt-2 flex-1 text-xs leading-relaxed text-muted">{reference.use}</p>
-              <a href={reference.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300">Buka sumber <ExternalLink size={13} /></a>
-            </Card>
-          ))}
-        </div>
-        <p className="text-xs leading-relaxed text-muted">Rujukan internasional ini merupakan bahan metodologis, bukan pengganti peraturan Indonesia, pedoman fakultas, arahan pembimbing, atau persetujuan komite etik yang berlaku pada institusi Anda.</p>
-      </section>
-
-      <Card className="bg-surface2/60">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-brand-700 dark:text-brand-300"><CheckCircle2 size={20} /></div>
-          <div className="flex-1">
-            <h2 className="font-display text-sm font-bold">Simpan alasan dan proses pengambilan keputusan</h2>
-            <p className="mt-1 text-xs leading-relaxed text-muted">Simpan bukan hanya tabel hasil, tetapi juga alasan memilih metode, keputusan pembersihan, pemeriksaan asumsi, jumlah data yang dianalisis, dan batas interpretasi agar pekerjaan dapat ditinjau ulang.</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Link to="/workspace"><Button size="sm" variant="secondary">Buka Ruang Kerja</Button></Link>
-            <Link to="/proposal"><Button size="sm" variant="ghost">Lihat Proposal <ArrowRight size={14} /></Button></Link>
-          </div>
-        </div>
-      </Card>
+      <footer className="practice-footer-note">
+        <CheckCircle2 size={17} />
+        <p>Catat alasan pemilihan metode, keputusan pembersihan, pemeriksaan asumsi, jumlah data yang dianalisis, dan batas interpretasi di Ruang Kerja agar proses penelitian dapat ditinjau ulang.</p>
+        <Link to="/workspace">Buka Ruang Kerja <ArrowRight size={14} /></Link>
+      </footer>
     </div>
   );
 }

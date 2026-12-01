@@ -1,12 +1,11 @@
-import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, AlertTriangle, BadgeCheck, BookOpen, Check, CheckCircle2, Clock, FileText, FlaskConical, Database, ListChecks, ShieldCheck, Signpost, PenLine, Target } from 'lucide-react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { AlertTriangle, ArrowLeft, ArrowRight, BadgeCheck, BookOpen, Check, CheckCircle2, Clock, FileText, FlaskConical, Database, ListChecks, ShieldCheck, Signpost, PenLine, Target } from 'lucide-react';
 import { PHASES, skippableStageIds, stageById, stageModules, stageProgress, stageRefleksiId, stages } from '@/content';
 import { useStore } from '@/lib/store';
 import { XP } from '@/lib/engine';
 import { ARTIFACT_META, upsertBlock } from '@/lib/artifacts';
 import { Button, Card, Chip, PageHeader, ProgressBar } from '@/components/ui';
-import { JourneyNavigator } from '@/components/JourneyNavigator';
 import type { ActivityDef, StageDef } from '@/content/types';
 import type { Block } from '@/lib/types';
 import {
@@ -33,26 +32,28 @@ const ACT_ICON: Record<ActivityDef['type'], typeof BookOpen> = {
 export default function StagePage() {
   const { stageId } = useParams();
   const stage = stageById.get(stageId ?? '');
-  const progress = useStore((s) => s.progress);
-  const recommendedStart = useStore((s) => s.profile.diagnostic?.recommendedStart);
+  const progress = useStore((state) => state.progress);
+  const recommendedStart = useStore((state) => state.profile.diagnostic?.recommendedStart);
   const navigate = useNavigate();
 
-  if (!stage) return <PageHeader title="Tahap tidak ditemukan" subtitle="Kembali ke Peta Kurikulum." />;
+  if (!stage) return <PageHeader title="Tahap tidak ditemukan" subtitle="Kembali ke Jalur Belajar." />;
 
   const mods = stageModules(stage.id);
   const phase = PHASES[stage.phase];
-  const idx = stages.findIndex((s) => s.id === stage.id);
+  const idx = stages.findIndex((item) => item.id === stage.id);
   const next = stages[idx + 1];
   const prog = stageProgress(stage.id, progress);
-  const doneModules = mods.filter((mod) => progress[`module:${mod.id}`]?.state === 'done').length;
-  const requiredActivities = mods.flatMap((mod) => mod.activities);
+  const doneModules = mods.filter((module) => progress[`module:${module.id}`]?.state === 'done').length;
+  const requiredActivities = mods.flatMap((module) => module.activities);
   const doneActivities = requiredActivities.filter((activity) => progress[activity.id]?.state === 'done').length;
   const reflectionDone = progress[stageRefleksiId(stage.id)]?.state === 'done';
-  const nextIncompleteModule = mods.find((module) => progress[`module:${module.id}`]?.state !== 'done');
+  const nextIncompleteModule = mods.find((module) =>
+    progress[`module:${module.id}`]?.state !== 'done' || module.activities.some((activity) => progress[activity.id]?.state !== 'done'),
+  );
   const continueLabel = nextIncompleteModule
-    ? `Lanjutkan ${nextIncompleteModule.title}`
+    ? `Lanjutkan: ${nextIncompleteModule.title}`
     : !reflectionDone
-      ? 'Isi refleksi keputusan'
+      ? 'Isi refleksi tahap'
       : next
         ? `Lanjut ke Tahap ${next.order}`
         : 'Buka draf proposal';
@@ -69,112 +70,90 @@ export default function StagePage() {
   };
 
   return (
-    <div>
-      <Link to="/peta" className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-ink"><ArrowLeft size={15} /> Kembali ke ringkasan jalur</Link>
-      <JourneyNavigator activeStageId={stage.id} />
-      <PageHeader
-        title={`Tahap ${stage.order}: ${stage.short}`}
-        subtitle={stage.description}
-        action={
-          <Chip className="text-white" >
-            <span style={{ color: phase.color }}>●</span> Fase {stage.phase} · {phase.name}
-          </Chip>
-        }
-      />
+    <div className="learning-stage-page">
+      <Link to="/peta" className="learning-back-link"><ArrowLeft size={15} /> Jalur Belajar</Link>
+      <header className="learning-stage-heading">
+        <div>
+          <span className="learning-eyebrow">FASE {stage.phase} · {phase.name}</span>
+          <h1>Tahap {stage.order} <span>·</span> {stage.short}</h1>
+          <p>{stage.description}</p>
+        </div>
+        <span className="learning-stage-counter">{String(stage.order).padStart(2, '0')} <i>/ {String(stages.length).padStart(2, '0')}</i></span>
+      </header>
 
-      <Card className="mb-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <ProgressBar value={prog} className="w-44" color={phase.color} />
-            <span className="font-mono text-sm font-semibold">{Math.round(prog * 100)}%</span>
-          </div>
-          <div className="text-sm text-muted">Hasil tahap ini: <strong className="text-ink">{stage.outcome}</strong></div>
+      <section className="learning-stage-overview">
+        <div className="learning-stage-overview__progress">
+          <div><span>Progres tahap</span><strong>{Math.round(prog * 100)}%</strong></div>
+          <ProgressBar value={prog} color={phase.color} />
+          <small>{doneModules} dari {mods.length} modul · {doneActivities} dari {requiredActivities.length} aktivitas · Refleksi {reflectionDone ? 'selesai' : 'belum diisi'}</small>
         </div>
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          <div className="rounded-xl bg-surface2 px-3 py-2">
-            <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-muted">Modul selesai</p>
-            <p className="mt-0.5 font-display text-lg font-extrabold">{doneModules}/{mods.length}</p>
+        <div className="learning-stage-overview__next">
+          <div className="learning-stage-overview__next-copy">
+            <span className="learning-eyebrow">LANGKAH BERIKUTNYA</span>
+            <strong>{continueLabel}</strong>
+            <small>{nextIncompleteModule
+              ? 'Selesaikan materi dan aktivitas pada modul berikutnya.'
+              : !reflectionDone
+                ? 'Simpan refleksi untuk merangkum keputusan yang Anda buat pada tahap ini.'
+                : next
+                  ? 'Tahap ini selesai. Lanjutkan ke tahap berikutnya.'
+                  : 'Seluruh tahap selesai. Periksa kembali draf proposal Anda.'}</small>
           </div>
-          <div className="rounded-xl bg-surface2 px-3 py-2">
-            <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-muted">Aktivitas selesai</p>
-            <p className="mt-0.5 font-display text-lg font-extrabold">{doneActivities}/{requiredActivities.length}</p>
-          </div>
-          <div className="rounded-xl bg-surface2 px-3 py-2">
-            <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-muted">Refleksi</p>
-            <p className={`mt-0.5 font-display text-lg font-extrabold ${reflectionDone ? 'text-ok' : 'text-warn'}`}>{reflectionDone ? 'Selesai' : 'Wajib'}</p>
-          </div>
+          <Button onClick={continueStage} size="md"><ArrowRight size={16} /> Lanjutkan</Button>
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-muted">Tahap mencapai 100% setelah seluruh modul dan aktivitas wajib dituntaskan serta refleksi keputusan disimpan. Status ini mengukur penyelesaian aktivitas belajar, bukan validasi otomatis atas mutu ilmiah rancangan atau proposal Anda.</p>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50/70 p-3 dark:border-brand-800 dark:bg-brand-900/20">
-          <div className="min-w-0">
-            <div className="text-[0.65rem] font-extrabold uppercase tracking-wide text-brand-700 dark:text-brand-300">Langkah berikutnya yang disarankan</div>
-            <p className="mt-1 text-sm font-bold">{continueLabel}</p>
-            <p className="mt-0.5 text-xs leading-relaxed text-muted">{nextIncompleteModule ? 'Lanjutkan materi dan selesaikan aktivitas di dalam modul ini.' : !reflectionDone ? 'Rangkum keputusan penelitian Anda agar dapat dibawa ke draf proposal.' : next ? 'Keputusan tahap ini sudah tersimpan. Lanjutkan ke tahap berikutnya.' : 'Tahap terakhir selesai. Periksa kelengkapan dan hubungan antarbagian proposal.'}</p>
-          </div>
-          <Button onClick={continueStage} size="sm"><ArrowRight size={15} /> {continueLabel}</Button>
-        </div>
-        {prog < 1 && skippableStageIds(recommendedStart).includes(stage.id) && (
-          <p className="mt-3 rounded-xl bg-brand-50 px-3 py-2 text-xs text-ink/80 dark:bg-brand-900/30">
-            Asesmen awal merekomendasikan titik mulai yang lebih lanjut. Anda boleh mempelajari tahap lain terlebih dahulu, tetapi tahap ini tetap wajib dituntaskan untuk memperoleh sertifikat fase terkait.
-          </p>
-        )}
-        {prog < 1 && idx > 0 && stageProgress(stages[idx - 1].id, progress) < 1 && !skippableStageIds(recommendedStart).includes(stages[idx - 1].id) && (
-          <p className="mt-3 rounded-xl bg-phase-b/10 px-3 py-2 text-xs text-ink/80">
-            Tahap sebelumnya belum Anda selesaikan. Semua tahap terbuka, tetapi mengerjakan sesuai urutan menjaga konsistensi hasil penelitian Anda.
-          </p>
-        )}
-      </Card>
+      </section>
+
+      {prog < 1 && skippableStageIds(recommendedStart).includes(stage.id) && (
+        <p className="learning-stage-note">Asesmen awal menyarankan titik mulai yang lebih lanjut. Anda tetap dapat mempelajari tahap ini kapan saja; penyelesaiannya tetap diperlukan untuk memperoleh sertifikat fase terkait.</p>
+      )}
+      {prog < 1 && idx > 0 && stageProgress(stages[idx - 1].id, progress) < 1 && !skippableStageIds(recommendedStart).includes(stages[idx - 1].id) && (
+        <p className="learning-stage-note">Tahap sebelumnya belum selesai. Semua tahap tetap dapat dibuka, tetapi mengikuti urutan membantu menjaga keterkaitan hasil penelitian.</p>
+      )}
 
       <StageDecisionGuide stage={stage} />
 
-      <div className="space-y-4">
-        {mods.map((m, moduleIndex) => {
-          const doneActs = m.activities.filter((a) => progress[a.id]?.state === 'done').length;
-          const moduleDone = progress[`module:${m.id}`]?.state === 'done';
-          const mProg = moduleDone ? 1 : m.activities.length ? (doneActs / m.activities.length) * 0.85 : 0;
-          return (
-            <Card key={m.id}>
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <div className="mb-1 text-[0.65rem] font-extrabold uppercase tracking-wide text-brand-700 dark:text-brand-300">Materi {moduleIndex + 1} dari {mods.length}</div>
-                  <h3 className="font-display text-lg font-bold">{m.title}</h3>
-                  <div className="mt-1 flex items-center gap-3 text-xs text-muted">
-                    <span className="flex items-center gap-1"><Clock size={12} /> ±{m.estMinutes} menit</span>
-                    <span>{m.steps.length} bagian materi</span>
-                    <span>{m.activities.length} aktivitas</span>
-                  </div>
+      <section className="learning-modules-section">
+        <div className="learning-section-heading">
+          <div><span className="learning-eyebrow">MATERI DAN PRAKTIK</span><h2>Yang akan Anda kerjakan</h2><p>Ikuti modul dari atas ke bawah. Satu modul akan dibuka sebagai langkah berikutnya.</p></div>
+          <span className="learning-modules-total">{doneModules}/{mods.length} selesai</span>
+        </div>
+        <div className="learning-module-list">
+          {mods.map((module, moduleIndex) => {
+            const doneActs = module.activities.filter((activity) => progress[activity.id]?.state === 'done').length;
+            const moduleDone = progress[`module:${module.id}`]?.state === 'done';
+            const active = nextIncompleteModule?.id === module.id;
+            return (
+              <article key={module.id} className={`learning-module-row${moduleDone ? ' is-done' : active ? ' is-active' : ''}`}>
+                <span className="learning-module-row__index">{moduleDone ? <CheckCircle2 size={18} /> : String(moduleIndex + 1).padStart(2, '0')}</span>
+                <div className="learning-module-row__content">
+                  <div className="learning-module-row__title"><strong>{module.title}</strong><span className={`learning-module-status${moduleDone ? ' is-done' : active ? ' is-active' : ''}`}>{moduleDone ? 'Selesai' : active ? 'Berikutnya' : 'Dalam urutan'}</span></div>
+                  <div className="learning-module-row__meta"><span><Clock size={12} /> {module.estMinutes} menit</span><span>{module.steps.length} bagian materi</span><span>{doneActs}/{module.activities.length} aktivitas</span></div>
+                  {moduleDone && <Link to={`/modul/${module.id}`} className="learning-module-review">Tinjau ulang materi <ArrowRight size={12} /></Link>}
+                  {module.activities.length > 0 && (
+                    <div className="learning-module-activities">
+                      {module.activities.map((activity) => {
+                        const Icon = ACT_ICON[activity.type];
+                        const done = progress[activity.id]?.state === 'done';
+                        return <span key={activity.id} className={done ? 'is-done' : ''}><Icon size={12} /> {activity.title}{done && <Check size={11} />}</span>;
+                      })}
+                    </div>
+                  )}
                 </div>
-                <span className={`shrink-0 rounded-full px-2.5 py-1 text-[0.65rem] font-bold ${moduleDone ? 'bg-ok/10 text-ok' : nextIncompleteModule?.id === m.id ? 'bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300' : 'bg-surface2 text-muted'}`}>
-                  {moduleDone ? 'Selesai' : nextIncompleteModule?.id === m.id ? 'Langkah aktif' : 'Menunggu urutan'}
-                </span>
-              </div>
-              <ProgressBar value={mProg} className="mt-3" color={phase.color} />
-              <p className="mt-1.5 text-xs text-muted">{moduleDone ? 'Materi dan aktivitas modul telah dituntaskan.' : m.activities.length > 0 && doneActs === m.activities.length ? 'Seluruh aktivitas sudah dikerjakan; modul masih perlu ditandai selesai melalui langkah berikutnya di atas.' : nextIncompleteModule?.id === m.id ? 'Modul ini akan dibuka melalui tombol langkah berikutnya di bagian atas.' : 'Modul ini dikerjakan setelah modul sebelumnya dituntaskan.'}</p>
-              {moduleDone && <Link to={`/modul/${m.id}`} className="mt-2 inline-flex text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300">Tinjau ulang materi <ArrowRight size={12} className="ml-1" /></Link>}
-              <div className="mt-3 flex flex-wrap gap-2">
-                {m.activities.map((a) => {
-                  const Icon = ACT_ICON[a.type];
-                  const done = progress[a.id]?.state === 'done';
-                  return (
-                    <Chip key={a.id} className={done ? 'bg-ok/10 text-ok' : 'bg-surface2 text-muted'}>
-                      <Icon size={13} /> {a.title} {done && <CheckCircle2 size={12} />}
-                    </Chip>
-                  );
-                })}
-              </div>
-            </Card>
-          );
-        })}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <div className="learning-reflection-section">
+        <StageReflection stageId={stage.id} />
       </div>
 
-      <StageReflection stageId={stage.id} />
-
       {stage.artifactType && (
-        <Card className="mt-5 border-dashed">
-          <div className="font-display text-sm font-bold">Hasil kerja tahap ini</div>
-          <div className="mt-1 text-xs text-muted">{ARTIFACT_META[stage.artifactType].title} — {ARTIFACT_META[stage.artifactType].desc}</div>
-          <p className="mt-2 text-xs leading-relaxed text-muted">Hasil yang Anda simpan akan masuk ke Ruang Kerja dan digunakan sebagai bahan penyusunan draf proposal.</p>
-        </Card>
+        <div className="learning-output-note">
+          <FileText size={16} />
+          <span><strong>Hasil tahap ini:</strong> {ARTIFACT_META[stage.artifactType].title}. Hasil yang disimpan akan masuk ke Ruang Kerja dan dapat digunakan sebagai bahan draf proposal.</span>
+        </div>
       )}
     </div>
   );

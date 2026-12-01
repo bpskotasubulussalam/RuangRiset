@@ -100,12 +100,14 @@ export function Dialog({
   title,
   children,
   wide,
+  panelClassName,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   children: ReactNode;
   wide?: boolean;
+  panelClassName?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -139,7 +141,7 @@ export function Dialog({
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className={clsx('card ui-dialog max-h-[88vh] w-full overflow-y-auto rounded-b-none p-6 sm:rounded-3xl', wide ? 'sm:max-w-2xl' : 'sm:max-w-md')}
+            className={clsx('card ui-dialog max-h-[88vh] w-full overflow-y-auto rounded-b-none p-6 sm:rounded-3xl', wide ? 'sm:max-w-2xl' : 'sm:max-w-md', panelClassName)}
             initial={{ y: 40, opacity: 0, scale: 0.98 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 30, opacity: 0, scale: 0.98 }}

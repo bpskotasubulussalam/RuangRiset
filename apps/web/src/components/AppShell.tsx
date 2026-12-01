@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { clsx } from 'clsx';
 import {
-  Award, BookOpen, Compass, Database, FileText, FlaskConical, FolderOpen, Home, Map, Menu, Microscope,
+  Award, BookOpen, Database, FileText, FlaskConical, FolderOpen, Home, Map, Menu, Microscope,
   Moon, RefreshCw, Settings, Signpost, Sun, User, Wifi, WifiOff, ExternalLink, Link2,
-  CirclePlay, FileDown, MessageCircle, LayoutDashboard, LogOut,
+  CirclePlay, FileDown, MessageCircle, LayoutDashboard, LogOut, Search, ChevronDown, X,
 } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { levelFromXp } from '@/lib/engine';
-import { currentStageId, stageById, stageProgress, stages } from '@/content';
+import { stageProgress, stages } from '@/content';
 import { loadState, saveState } from '@/lib/db';
 import { Dialog } from '@/components/ui';
 import type { AppUser } from '@/lib/api';
@@ -41,10 +41,10 @@ const byPath = (path: string) => NAV.find((item) => item.to === path)!;
 
 const NAV_GROUPS: { label: string; items: NavEntry[] }[] = [
   { label: 'RINGKASAN', items: [{ item: byPath('/') }] },
+  { label: 'JALUR BELAJAR', items: [{ item: byPath('/peta') }] },
   {
-    label: 'JALUR BELAJAR',
+    label: 'MATERI PENDUKUNG',
     items: [
-      { item: byPath('/peta') },
       { item: byPath('/playground') },
       { item: byPath('/video-pembelajaran') },
       { item: byPath('/modul-pembelajaran') },
@@ -93,12 +93,12 @@ function getMobileNav(pathname: string, search: string): NavItem[] {
   if (pathname === '/workspace' && params.get('tab') === 'keselarasan') return [home, byPath('/praktik'), byPath('/workspace?tab=keselarasan'), byPath('/navigator')];
   if (pathname === '/workspace') return [home, byPath('/riset'), byPath('/workspace'), byPath('/proposal')];
   if (pathname === '/proposal') return [home, byPath('/workspace'), byPath('/proposal'), byPath('/navigator')];
-  if (pathname === '/komunitas') return [home, byPath('/praktik'), byPath('/peta'), byPath('/workspace')];
+  if (pathname === '/komunitas') return [home, byPath('/komunitas'), byPath('/peta'), byPath('/praktik')];
+  if (pathname === '/profil') return [home, byPath('/peta'), byPath('/profil'), byPath('/pengaturan')];
+  if (pathname === '/pengaturan') return [home, byPath('/profil'), byPath('/pengaturan'), byPath('/praktik')];
+  if (pathname === '/tinjauan') return [home, byPath('/peta'), byPath('/tinjauan'), byPath('/profil')];
+  if (pathname === '/admin') return [home, byPath('/komunitas'), byPath('/admin'), byPath('/profil')];
   return [home, byPath('/praktik'), byPath('/peta'), byPath('/workspace')];
-}
-
-function isResearchWorkflowPath(pathname: string) {
-  return ['/praktik', '/riset', '/navigator', '/datalab', '/workspace', '/proposal'].includes(pathname);
 }
 
 function isNavigationItemActive(item: NavItem, pathname: string, search: string) {
@@ -207,11 +207,11 @@ function NavigationBadge({ to, petaBaru, dueCount }: { to: string; petaBaru: num
 
 export function AppShell({ children, user, onLogout }: { children: ReactNode; user: AppUser; onLogout: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileMenuQuery, setMobileMenuQuery] = useState('');
+  const [expandedMobileGroups, setExpandedMobileGroups] = useState<string[]>([]);
   const location = useLocation();
   const dueCount = useStore((s) => s.review.filter((r) => r.dueAt <= Date.now()).length);
   const progress = useStore((s) => s.progress);
-  const activeProject = useStore((s) => s.projects[0]);
-  const profile = useStore((s) => s.profile);
   const doneStages = stages.filter((st) => stageProgress(st.id, progress) >= 1).length;
   const [petaSeen, setPetaSeen] = useState<number | null>(null);
 
@@ -239,6 +239,7 @@ export function AppShell({ children, user, onLogout }: { children: ReactNode; us
 
   useEffect(() => {
     setMenuOpen(false);
+    setMobileMenuQuery('');
     window.scrollTo({ top: 0 });
   }, [location.pathname, location.search]);
 
@@ -247,10 +248,33 @@ export function AppShell({ children, user, onLogout }: { children: ReactNode; us
   const activeGroup = visibleNavGroups.find((group) => group.items.some((entry) => entry.item.to === activeItem.to))?.label ?? 'RUANG RISET';
   const ActiveIcon = activeItem.icon;
   const mobileNav = getMobileNav(location.pathname, location.search);
-  const recommendedStageId = currentStageId(progress, profile.diagnostic?.recommendedStart);
-  const recommendedStage = stageById.get(recommendedStageId);
-  const contextNextTo = activeItem.to === '/peta' ? `/tahap/${recommendedStageId}` : activeItem.nextTo;
-  const contextNextLabel = activeItem.to === '/peta' && recommendedStage ? `Buka ${recommendedStage.short}` : activeItem.nextLabel;
+  const normalizedMenuQuery = mobileMenuQuery.trim().toLocaleLowerCase('id-ID');
+  const filteredMobileGroups = visibleNavGroups
+    .map((group) => ({
+      ...group,
+      items: group.items.filter(({ item, step, suffix }) => {
+        if (!normalizedMenuQuery) return true;
+        const searchable = `${group.label} ${item.label} ${item.short} ${item.description} ${step ?? ''} ${suffix ?? ''}`.toLocaleLowerCase('id-ID');
+        return searchable.includes(normalizedMenuQuery);
+      }),
+    }))
+    .filter((group) => group.items.length > 0);
+  const mobileMenuResultCount = filteredMobileGroups.reduce((total, group) => total + group.items.length, 0);
+
+  const openMobileMenu = useCallback(() => {
+    setMobileMenuQuery('');
+    setExpandedMobileGroups([activeGroup]);
+    setMenuOpen(true);
+  }, [activeGroup]);
+  const closeMobileMenu = useCallback(() => {
+    setMenuOpen(false);
+    setMobileMenuQuery('');
+  }, []);
+  const toggleMobileGroup = (label: string) => {
+    setExpandedMobileGroups((current) => current.includes(label)
+      ? current.filter((entry) => entry !== label)
+      : [...current, label]);
+  };
 
   return (
     <div className="min-h-dvh">
@@ -318,21 +342,6 @@ export function AppShell({ children, user, onLogout }: { children: ReactNode; us
       </header>
 
       <main className="app-main mx-auto w-full max-w-5xl px-4 pb-28 pt-6 sm:px-6 lg:pb-12 lg:pl-70">
-        {location.pathname !== '/' && (
-          <section className="page-context-strip" aria-label="Konteks halaman">
-            <div className="page-context-strip__main">
-              <span className="page-context-strip__location">{activeGroup}</span>
-              <p><strong>{activeItem.label}.</strong> {activeItem.description}</p>
-              {isResearchWorkflowPath(location.pathname) && activeProject && (
-                <span className="page-context-strip__project"><FolderOpen size={13} /> Proyek aktif: {activeProject.title}</span>
-              )}
-            </div>
-            <NavLink to={contextNextTo} className="page-context-strip__next">
-              <span><small>LANGKAH SELANJUTNYA</small>{contextNextLabel}</span>
-              <ExternalLink size={15} />
-            </NavLink>
-          </section>
-        )}
         {children}
       </main>
 
@@ -394,55 +403,119 @@ export function AppShell({ children, user, onLogout }: { children: ReactNode; us
           );
         })}
         <button
-          onClick={() => setMenuOpen(true)}
+          onClick={openMobileMenu}
           className={clsx('mobile-dock-link', menuOpen && 'is-active')}
           aria-label="Buka semua menu"
           aria-expanded={menuOpen}
+          aria-haspopup="dialog"
         >
           <span className="mobile-dock-link__icon-wrap"><Menu size={20} strokeWidth={1.9} /></span>
           <span>Menu</span>
         </button>
       </nav>
 
-      <Dialog open={menuOpen} onClose={() => setMenuOpen(false)} title="Semua menu" wide>
-        <div className="mobile-menu-intro">
-          <div className="mobile-menu-intro__icon"><Compass size={18} /></div>
-          <div>
-            <p className="mobile-menu-intro__title">Jelajahi Ruang Riset</p>
-            <p className="mobile-menu-intro__copy">Pilih area belajar atau lanjutkan alur praktik penelitian.</p>
+      <Dialog
+        open={menuOpen}
+        onClose={closeMobileMenu}
+        title="Jelajahi Ruang Riset"
+        wide
+        panelClassName="mobile-menu-dialog"
+      >
+        <div className="mobile-menu-content">
+          <div className="mobile-menu-current">
+            <span className="mobile-menu-current__icon"><ActiveIcon size={15} /></span>
+            <span className="mobile-menu-current__copy">
+              <span className="mobile-menu-current__eyebrow">HALAMAN SAAT INI</span>
+              <strong>{activeItem.label}</strong>
+            </span>
+            <span className="mobile-menu-current__status">Aktif</span>
           </div>
-        </div>
-        <div className="mobile-menu-groups">
-          {visibleNavGroups.map((group) => (
-            <section key={group.label} className="mobile-menu-group">
-              <h3>{group.label}</h3>
-              <div className="mobile-menu-group__items">
-                {group.items.map(({ item, step, suffix }) => {
-                  const selected = isNavigationItemActive(item, location.pathname, location.search);
-                  return (
-                    <NavLink
-                      key={item.to}
-                      to={item.to}
-                      end={item.to === '/'}
-                      title={`${item.label}. ${item.description}${suffix ? ` · ${suffix}` : ''}`}
-                      aria-label={`${item.label}. ${item.description}`}
-                      data-step={step}
-                      onClick={() => setMenuOpen(false)}
-                      aria-current={selected ? 'page' : undefined}
-                      className={clsx('mobile-menu-link', selected && 'is-active')}
-                    >
-                      <span className="mobile-menu-link__icon"><item.icon size={18} strokeWidth={1.9} /></span>
-                      <span className="mobile-menu-link__copy">
-                        <span className="mobile-menu-link__label">{item.label}</span>
-                        <span className="mobile-menu-link__description">{item.description}</span>
-                      </span>
-                      <NavigationBadge to={item.to} petaBaru={petaBaru} dueCount={dueCount} />
-                    </NavLink>
-                  );
-                })}
+
+          <div className="mobile-menu-search">
+            <Search size={18} aria-hidden="true" />
+            <input
+              type="search"
+              value={mobileMenuQuery}
+              onChange={(event) => setMobileMenuQuery(event.target.value)}
+              placeholder="Cari menu atau fitur..."
+              aria-label="Cari menu atau fitur"
+              autoComplete="off"
+            />
+            {mobileMenuQuery && (
+              <button type="button" onClick={() => setMobileMenuQuery('')} aria-label="Hapus pencarian">
+                <X size={16} />
+              </button>
+            )}
+          </div>
+          <div className="mobile-menu-search-meta" aria-live="polite">
+            {normalizedMenuQuery
+              ? `${mobileMenuResultCount} menu ditemukan`
+              : 'Pilih kelompok untuk melihat menu di dalamnya'}
+          </div>
+
+          <div className="mobile-menu-groups">
+            {filteredMobileGroups.length > 0 ? filteredMobileGroups.map((group, groupIndex) => {
+              const expanded = Boolean(normalizedMenuQuery) || expandedMobileGroups.includes(group.label);
+              const groupId = `mobile-menu-group-${groupIndex}`;
+              return (
+                <section key={group.label} className={clsx('mobile-menu-group', expanded && 'is-expanded')}>
+                  <button
+                    type="button"
+                    className="mobile-menu-group__toggle"
+                    onClick={() => toggleMobileGroup(group.label)}
+                    aria-expanded={expanded}
+                    aria-controls={groupId}
+                    disabled={Boolean(normalizedMenuQuery)}
+                    title={normalizedMenuQuery ? 'Hapus pencarian untuk mengubah kelompok' : undefined}
+                  >
+                    <span className="mobile-menu-group__heading-copy">
+                      <span className="mobile-menu-group__title">{group.label}</span>
+                      <span className="mobile-menu-group__count">{group.items.length} {group.items.length === 1 ? 'tujuan' : 'tujuan'}</span>
+                    </span>
+                    <ChevronDown size={17} className="mobile-menu-group__chevron" aria-hidden="true" />
+                  </button>
+                  {expanded && (
+                    <div id={groupId} className="mobile-menu-group__items" hidden={!expanded}>
+                      {group.items.map(({ item, step, suffix }) => {
+                        const selected = isNavigationItemActive(item, location.pathname, location.search);
+                        return (
+                          <NavLink
+                            key={item.to}
+                            to={item.to}
+                            end={item.to === '/'}
+                            title={`${item.label}. ${item.description}${suffix ? ` · ${suffix}` : ''}`}
+                            aria-label={`${item.label}. ${item.description}`}
+                            data-step={step}
+                            onClick={closeMobileMenu}
+                            aria-current={selected ? 'page' : undefined}
+                            className={clsx('mobile-menu-link', selected && 'is-active')}
+                          >
+                            <span className="mobile-menu-link__icon"><item.icon size={18} strokeWidth={1.9} /></span>
+                            <span className="mobile-menu-link__copy">
+                              <span className="mobile-menu-link__label">{item.label}</span>
+                              <span className="mobile-menu-link__description">{item.description}</span>
+                            </span>
+                            <NavigationBadge to={item.to} petaBaru={petaBaru} dueCount={dueCount} />
+                          </NavLink>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+              );
+            }) : (
+              <div className="mobile-menu-empty">
+                <Search size={21} />
+                <strong>Menu tidak ditemukan</strong>
+                <span>Coba kata kunci lain, misalnya “data”, “modul”, atau “proposal”.</span>
+                <button type="button" onClick={() => setMobileMenuQuery('')}>Tampilkan semua kelompok</button>
               </div>
-            </section>
-          ))}
+            )}
+          </div>
+          <div className="mobile-menu-footer">
+            <span>Ruang Riset · BPS Kota Jakarta Timur</span>
+            <button type="button" onClick={closeMobileMenu}>Tutup menu</button>
+          </div>
         </div>
       </Dialog>
     </div>

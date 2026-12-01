@@ -52,26 +52,26 @@
       "skill": "hipotesis",
       "type": "mcq",
       "difficulty": 2,
-      "prompt": "H0 untuk pertanyaan 'apakah ada hubungan tidur dan konsentrasi' adalah…",
+      "prompt": "Untuk menguji korelasi linear populasi dua arah antara durasi tidur dan skor konsentrasi, rumusan H0 yang tepat adalah…",
       "options": [
         {
           "id": "a",
-          "text": "Tidak ada hubungan antara durasi tidur dan konsentrasi",
+          "text": "ρ = 0 (tidak ada korelasi linear pada populasi)",
           "correct": true,
-          "explain": "H0 selalu berupa pernyataan 'tidak ada efek, hubungan, atau perbedaan' — posisi netral yang akan diuji."
+          "explain": "H0 merujuk parameter korelasi populasi ρ, bukan koefisien sampel r. Ini tidak meniadakan kemungkinan hubungan non-linear."
         },
         {
           "id": "b",
-          "text": "Ada hubungan positif antara tidur dan konsentrasi",
-          "explain": "Itu H1 (hipotesis kerja), bukan H0."
+          "text": "ρ > 0 (hubungan positif pada populasi)",
+          "explain": "Ini bentuk hipotesis alternatif satu arah, bukan hipotesis nol."
         },
         {
           "id": "c",
-          "text": "Tidur menyebabkan konsentrasi naik",
-          "explain": "Itu juga H1, dan kata 'menyebabkan' terlalu kuat untuk desain korelasional."
+          "text": "Durasi tidur menyebabkan konsentrasi meningkat",
+          "explain": "Pernyataan kausal tidak sesuai dengan uji korelasi dan tidak ditunjukkan hanya oleh koefisien korelasi."
         }
       ],
-      "explain": "H0 menyatakan tidak adanya efek. Kita menguji apakah data cukup mengejutkan untuk menolaknya."
+      "explain": "Untuk uji Pearson dua arah, bentuk sederhananya H0: ρ = 0 dan H1: ρ ≠ 0. Koefisien r adalah hasil sampel; ρ adalah parameter populasi."
     },
     {
       "id": "m3q4",
@@ -177,22 +177,22 @@
       "options": [
         {
           "id": "a",
-          "text": "Peneliti memberi perlakuan dan mengacak pembagian kelompok",
+          "text": "Peneliti secara sengaja menetapkan atau memberikan perlakuan/intervensi",
           "correct": true,
-          "explain": "Perlakuan, randomisasi, dan kelompok kontrol merupakan syarat klaim sebab-akibat."
+          "explain": "Pembeda pokok eksperimen dari observasional adalah peneliti memanipulasi atau menetapkan intervensi. Randomisasi membedakan eksperimen acak dari rancangan tanpa randomisasi penuh seperti kuasi-eksperimen."
         },
         {
           "id": "b",
           "text": "Menggunakan kuesioner",
-          "explain": "Kuesioner dapat dipakai pada kedua desain. Hal itu merupakan alat ukur, bukan pembeda desain."
+          "explain": "Kuesioner dapat dipakai pada desain observasional maupun eksperimental. Itu alat ukur, bukan pembeda desain."
         },
         {
           "id": "c",
           "text": "Jumlah responden yang banyak",
-          "explain": "Jumlah responden yang besar tidak mengubah desain observasional menjadi eksperimen."
+          "explain": "Jumlah responden tidak mengubah studi observasional menjadi eksperimen."
         }
       ],
-      "explain": "Eksperimen = perlakuan + randomisasi + kontrol. Observasional = mengamati apa adanya."
+      "explain": "Eksperimen melibatkan intervensi yang ditetapkan peneliti. Pengacakan alokasi menghasilkan eksperimen acak; tanpa pengacakan penuh, desain dapat berupa kuasi-eksperimen."
     },
     {
       "id": "m4q2",
@@ -252,7 +252,7 @@
           "id": "a",
           "text": "Menyeimbangkan faktor perancu (yang diketahui maupun tidak) antarkelompok",
           "correct": true,
-          "explain": "Melalui pengacakan, kedua kelompok diharapkan setara dalam segala hal kecuali perlakuannya."
+          "explain": "Random assignment membuat faktor perancu cenderung seimbang dalam pengulangan, bukan menjamin setiap karakteristik pasti sama pada satu sampel. Periksa juga pelaksanaan, kehilangan peserta, dan kepatuhan."
         },
         {
           "id": "b",
@@ -262,10 +262,10 @@
         {
           "id": "c",
           "text": "Memilih partisipan terbaik",
-          "explain": "Randomisasi justru tidak memilih-milih. Setiap partisipan memiliki peluang yang sama untuk masuk kelompok mana pun."
+          "explain": "Random assignment bukan seleksi peserta terbaik; pengacakan dilakukan untuk menetapkan kelompok setelah peserta masuk penelitian."
         }
       ],
-      "explain": "Randomisasi menetralkan perancu secara rata-rata — itulah kekuatan eksperimen."
+      "explain": "Random assignment mengurangi perbedaan sistematis antarkelompok secara rata-rata; ia tidak sama dengan random sampling dari populasi."
     },
     {
       "id": "m4q5",
@@ -346,13 +346,13 @@
       "skill": "variabel",
       "type": "mcq",
       "difficulty": 1,
-      "prompt": "Dalam 'pengaruh jam tidur terhadap konsentrasi', variabel dependennya adalah…",
+      "prompt": "Dalam penelitian observasional yang menelaah hubungan durasi tidur dengan konsentrasi, variabel hasil (Y) yang ingin dijelaskan adalah…",
       "options": [
         {
           "id": "a",
           "text": "Konsentrasi",
           "correct": true,
-          "explain": "Variabel dependen adalah hasil yang diukur, yaitu yang diduga dipengaruhi."
+          "explain": "Konsentrasi adalah outcome/variabel hasil yang diamati. Istilah ini tidak dengan sendirinya menyatakan bahwa durasi tidur terbukti menyebabkan perubahan konsentrasi."
         },
         {
           "id": "b",
@@ -376,9 +376,9 @@
       "options": [
         {
           "id": "a",
-          "text": "Skor total kuesioner kecemasan 12 butir (skala 1–5) yang telah diuji validitasnya",
+          "text": "Skor dari kuesioner kecemasan 12 butir (skala 1–5), dengan aturan penskoran dan bukti validitas yang sesuai untuk populasi serta konteks penelitian",
           "correct": true,
-          "explain": "Konkret, terukur, dan dapat diulang oleh orang lain — itulah definisi operasional."
+          "explain": "Definisi operasional menjelaskan bagaimana skor dibentuk dan konteks penggunaannya. Bukti validitas tidak bersifat universal; kesesuaiannya perlu ditinjau pada populasi dan tujuan penggunaan."
         },
         {
           "id": "b",
@@ -404,7 +404,7 @@
           "id": "true",
           "text": "Benar",
           "correct": true,
-          "explain": "Untuk per butir, skalanya ordinal. Total skor dari beberapa butir sering diperlakukan sebagai interval — dengan catatan dan kehati-hatian."
+          "explain": "Benar. Satu butir Likert bersifat ordinal. Skor gabungan beberapa butir kadang diperlakukan mendekati numerik/interval bila dasar pengukuran, struktur skala, dan karakter skor mendukungnya; keputusan itu tidak otomatis."
         },
         {
           "id": "false",
@@ -412,7 +412,7 @@
           "explain": "Jarak antarkategori Likert tidak dijamin sama, sehingga untuk per butir skalanya ordinal."
         }
       ],
-      "explain": "Likert per butir adalah ordinal; skor komposit sering diasumsikan interval. Sadari asumsi tersebut."
+      "explain": "Pisahkan skala butir tunggal dari skor komposit. Perlakuan skor komposit harus dijustifikasi, bukan diasumsikan selalu interval."
     },
     {
       "id": "m5q5",
@@ -425,7 +425,7 @@
           "id": "a",
           "text": "Chi-square",
           "correct": true,
-          "explain": "Hubungan dua variabel kategorik diuji dengan chi-square (tabel kontingensi)."
+          "explain": "Chi-square dapat dipertimbangkan untuk hubungan dua variabel kategorik pada unit independen dan frekuensi harapan yang memadai. Untuk tabel 2×2 dengan frekuensi kecil, Fisher exact dapat dipertimbangkan."
         },
         {
           "id": "b",
@@ -438,7 +438,7 @@
           "explain": "Regresi linear memerlukan luaran (outcome) numerik, sedangkan lulus/tidak lulus bersifat kategorik."
         }
       ],
-      "explain": "Kategorik dengan kategorik → chi-square. Ini aturan skala yang membantu menyaring metode analisis."
+      "explain": "Kategorik × kategorik sering dianalisis dengan chi-square, tetapi periksa independensi dan frekuensi harapan; Fisher exact 2×2 tersedia sebagai alternatif pada kondisi tertentu."
     },
     {
       "id": "m5q6",
@@ -523,58 +523,78 @@
       "skill": "distribusi",
       "type": "mcq",
       "difficulty": 2,
-      "prompt": "Menurut CLT, distribusi rata-rata sampel akan mendekati normal apabila…",
+      "prompt": "Menurut CLT, kapan distribusi sampling rata-rata dapat mendekati normal?",
       "options": [
         {
           "id": "a",
-          "text": "Ukuran sampel cukup besar, terlepas dari bentuk distribusi populasinya",
+          "text": "Ketika pengamatan independen, berasal dari distribusi/proses yang sama dengan varians hingga, dan ukuran sampel bertambah",
           "correct": true,
-          "explain": "Inilah inti Teorema Limit Pusat. Pedoman umumnya n ≥ 30; semakin miring distribusi populasi, semakin besar ukuran sampel yang dibutuhkan."
+          "explain": "Ini menyebutkan kondisi penting CLT untuk rata-rata. Pendekatan menjadi lebih baik seiring n bertambah, tetapi kecepatan pendekatan bergantung pada bentuk distribusi."
         },
         {
           "id": "b",
-          "text": "Distribusi populasi harus normal terlebih dahulu",
-          "explain": "Tidak demikian. CLT tetap berlaku pada populasi dengan bentuk miring atau seragam selama ukuran sampel mencukupi."
+          "text": "Hanya ketika data mentah pada populasi sudah berdistribusi normal",
+          "explain": "Populasi normal merupakan satu kondisi khusus, bukan syarat umum CLT."
         },
         {
           "id": "c",
-          "text": "Sampel diambil tanpa prosedur acak",
-          "explain": "CLT mengasumsikan sampel acak dan saling bebas. Tanpa asumsi tersebut, jaminan teorema tidak berlaku."
+          "text": "Selalu ketika n ≥ 30, termasuk bila pengamatan saling bergantung dalam klaster",
+          "explain": "Tidak ada ambang n universal. Ketergantungan antarpengamatan perlu dimodelkan; angka 30 bukan jaminan."
         }
       ],
-      "explain": "CLT: rata-rata sampel mendekati distribusi normal pada ukuran sampel yang besar, apa pun bentuk distribusi populasinya, dengan syarat pengamatan saling bebas."
+      "explain": "CLT membahas distribusi sampling rata-rata pada kondisi tertentu. Jangan menyamakan distribusi rata-rata sampel dengan distribusi data mentah, dan jangan menggunakan n = 30 sebagai jaminan universal."
     },
     {
       "id": "m6q4",
       "skill": "sampling",
-      "type": "tf",
+      "type": "mcq",
       "difficulty": 2,
-      "prompt": "Sampel 100 responden yang dipilih secara acak selalu lebih baik daripada 1.000 responden yang diambil dari rekan terdekat.",
+      "prompt": "Pernyataan paling tepat tentang ukuran dan pemilihan sampel adalah…",
       "options": [
         {
-          "id": "true",
-          "text": "Benar",
-          "correct": true,
-          "explain": "Untuk keperluan generalisasi, pernyataan ini benar: sampel acak yang kecil lebih mewakili populasi daripada sampel besar yang bias — kecuali pertanyaan penelitian Anda memang terbatas pada kalangan rekan terdekat."
+          "id": "a",
+          "text": "Sampel yang sangat besar selalu menghilangkan bias pemilihan",
+          "explain": "Menambah n dapat memperkecil galat acak, tetapi tidak otomatis memperbaiki bias seleksi atau cakupan."
         },
         {
-          "id": "false",
-          "text": "Salah",
-          "explain": "Dari segi keterwakilan, prosedur acak lebih bernilai daripada jumlah; inilah prinsip dasar sampling."
+          "id": "b",
+          "text": "Sampel probabilitas mendukung inferensi berbasis desain bila kerangka dan pelaksanaannya memadai; ukuran sampel memengaruhi presisi",
+          "correct": true,
+          "explain": "Peluang pemilihan yang diketahui memungkinkan perhitungan ketidakpastian berbasis desain. Kerangka, nonrespons, dan kesalahan pengukuran tetap perlu diperiksa; n memengaruhi presisi."
+        },
+        {
+          "id": "c",
+          "text": "Sampel kemudahan dapat memakai margin of error desain yang sama seperti sampel acak sederhana",
+          "explain": "Margin of error berbasis desain tidak otomatis berlaku ketika peluang pemilihan tidak diketahui."
         }
       ],
-      "explain": "Keterwakilan lahir dari cara pemilihan, bukan dari jumlah semata."
+      "explain": "Prosedur probabilitas dan ukuran sampel menjawab dua hal berbeda: mekanisme pemilihan mendukung inferensi, sedangkan jumlah sampel terutama memengaruhi presisi. Keduanya tidak memperbaiki semua sumber bias."
     },
     {
       "id": "m6q5",
       "skill": "sampling",
-      "type": "numeric",
+      "type": "mcq",
       "difficulty": 2,
-      "prompt": "Ukuran sampel minimum yang umum dipersyaratkan agar CLT berlaku pada populasi yang tidak terlalu miring adalah…",
-      "answer": 30,
-      "tolerance": 0,
-      "unit": "orang",
-      "explain": "n ≥ 30 merupakan pedoman umum. Populasi dengan kemiringan tinggi memerlukan ukuran sampel yang lebih besar."
+      "prompt": "Dalam simulasi CLT, apa yang paling tepat terjadi ketika ukuran sampel per pengambilan (n) bertambah?",
+      "explain": "Membedakan dua akibat penting peningkatan n: galat baku rata-rata menyusut, dan distribusi sampling dapat mendekati normal pada kondisi CLT. Data mentah/populasi tidak berubah dan bias seleksi tidak otomatis hilang.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Distribusi data mentah pada populasi ikut berubah menjadi normal",
+          "explain": "Populasi/data mentah tidak berubah karena kita mengubah banyaknya unit dalam setiap sampel."
+        },
+        {
+          "id": "b",
+          "text": "Distribusi rata-rata sampel cenderung lebih rapat di sekitar μ, dengan galat baku σ/√n, dan dapat makin mendekati normal pada kondisi CLT",
+          "correct": true,
+          "explain": "Benar. Variabilitas rata-rata sampel mengecil seiring n bertambah, sedangkan bentuknya mendekati normal pada kondisi CLT. Tidak ada ambang n universal."
+        },
+        {
+          "id": "c",
+          "text": "Bias seleksi otomatis hilang dan sampel pasti mewakili populasi",
+          "explain": "CLT tidak memperbaiki kerangka sampel yang buruk atau pemilihan nonprobabilitas yang bias."
+        }
+      ]
     },
     {
       "id": "m6q6",
@@ -585,9 +605,9 @@
       "options": [
         {
           "id": "a",
-          "text": "Setiap anggota populasi memiliki peluang yang sama untuk terpilih",
+          "text": "Setiap unit dalam kerangka sampel memiliki peluang terpilih yang sama, dan setiap kombinasi sampel berukuran n memiliki peluang yang sama",
           "correct": true,
-          "explain": "Inilah definisi sampling acak sederhana: seperti mengundi nama tanpa memilih-milih."
+          "explain": "Ini menjelaskan simple random sampling tanpa pengembalian: setiap subset berukuran n dari kerangka memiliki peluang pemilihan yang sama."
         },
         {
           "id": "b",
@@ -600,7 +620,7 @@
           "explain": "Itu merupakan quota sampling; dapat berguna, namun bukan simple random sampling karena peluang terpilihnya tidak sama."
         }
       ],
-      "explain": "Sampling acak sederhana berarti peluang yang sama bagi seluruh anggota populasi; prosedur ini menjadi fondasi inferensi yang aman."
+      "explain": "Simple random sampling memilih subset dari kerangka dengan peluang yang sama untuk setiap kombinasi sampel berukuran n."
     },
     {
       "id": "m7q1",
@@ -665,7 +685,7 @@
           "id": "true",
           "text": "Benar",
           "correct": true,
-          "explain": "Hal tersebut merupakan hak fundamental dalam informed consent: partisipan dapat mengundurkan diri kapan saja tanpa konsekuensi apa pun."
+          "explain": "Hak untuk menolak atau mengundurkan diri tanpa sanksi harus dijelaskan dalam informed consent. Cara menangani data yang sudah terkumpul setelah penarikan diri mengikuti penjelasan persetujuan, protokol etik, dan ketentuan yang berlaku."
         },
         {
           "id": "false",
@@ -673,7 +693,7 @@
           "explain": "Partisipan memang berhak mengundurkan diri. Persetujuan bukan kontrak yang mengikat partisipan hingga penelitian selesai."
         }
       ],
-      "explain": "Informed consent mencakup hak untuk mengundurkan diri kapan saja, dan hak tersebut wajib dihormati oleh peneliti."
+      "explain": "Informed consent menjelaskan sifat sukarela, hak untuk berhenti, serta prosedur yang berlaku untuk data yang telah dikumpulkan."
     },
     {
       "id": "m7q4",
@@ -686,7 +706,7 @@
           "id": "a",
           "text": "Lakukan anonimisasi atau hapus kolom tersebut apabila tidak diperlukan dalam analisis, dan simpan dengan akses terbatas",
           "correct": true,
-          "explain": "Minimisasi data pribadi merupakan prinsip UU PDP. Analisis penelitian hampir tidak pernah memerlukan NIK."
+          "explain": "Terapkan minimisasi data: hapus identitas bila tidak diperlukan. Bila identitas perlu dipertahankan, pisahkan kunci identitas dari data analisis, batasi akses, dan lindungi penyimpanannya; penggantian nama dengan kode saja adalah pseudonimisasi, bukan anonimisasi penuh."
         },
         {
           "id": "b",
@@ -699,18 +719,33 @@
           "explain": "Transparansi metode tidak berarti membuka data pribadi; keduanya merupakan hal yang berbeda."
         }
       ],
-      "explain": "Sesuai UU PDP: kumpulkan seperlunya, lindungi, dan hapus ketika tidak lagi dibutuhkan. Fitur Olah & Analisis Data membantu mendeteksi keberadaan data pribadi (PII)."
+      "explain": "Transparansi metode tidak berarti membuka identitas. Minimisasi, pseudonimisasi/anonimisasi yang tepat, pembatasan akses, dan masa simpan perlu direncanakan."
     },
     {
       "id": "m7q5",
       "skill": "instrumen",
-      "type": "numeric",
+      "type": "mcq",
       "difficulty": 2,
-      "prompt": "Nilai ambang Cronbach's alpha yang umum digunakan agar suatu skala dianggap reliabel adalah… (tulis angka desimal, mis. 0,5)",
-      "answer": 0.7,
-      "tolerance": 0.05,
-      "unit": "",
-      "explain": "α ≥ 0,7 umum digunakan, sebagian literatur memakai 0,6 untuk studi eksploratori. Nilai yang terlalu tinggi (>0,95) dapat mengindikasikan butir yang redundan."
+      "prompt": "Anda memperoleh Cronbach’s alpha = 0,82 untuk 18 butir. Interpretasi yang paling tepat adalah…",
+      "explain": "Alpha 0,82 bisa menjadi informasi konsistensi internal, bukan ambang lulus universal atau bukti tunggal validitas. Pastikan butir memang mengukur subskala yang sama.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Instrumen pasti valid karena alpha lebih besar dari 0,70",
+          "explain": "Alpha tidak membuktikan validitas dan tidak menjadi bukti bahwa konstruk diukur dengan tepat."
+        },
+        {
+          "id": "b",
+          "text": "Ada indikasi konsistensi internal, tetapi struktur konstruk dan kesesuaian butir tetap perlu diperiksa",
+          "correct": true,
+          "explain": "Alpha perlu ditafsirkan pada satu skala/subskala yang sesuai. Periksa unidimensionalitas, butir terbalik, redundansi, dan tujuan penggunaan skor."
+        },
+        {
+          "id": "c",
+          "text": "Semua butir harus dipertahankan karena nilai alpha sudah cukup tinggi",
+          "explain": "Butir tidak dipertahankan atau dihapus hanya berdasarkan alpha; tinjau isi, validitas, dan kualitas pengukuran."
+        }
+      ]
     },
     {
       "id": "m7q6",
@@ -743,12 +778,12 @@
       "skill": "sampling",
       "type": "numeric",
       "difficulty": 2,
-      "prompt": "Populasi mahasiswa tingkat akhir di kampus Anda berjumlah 400 orang. Dengan rumus Slovin dan taraf kesalahan 5% (e = 0,05), ukuran sampel minimum yang dibutuhkan adalah… (bulatkan ke bawah, dalam orang)",
-      "answer": 200,
+      "prompt": "Anda ingin mengestimasi satu proporsi dari populasi terbatas N = 400 dengan acak sederhana tanpa pengembalian. Tingkat kepercayaan 95%, batas galat ±5 poin persentase, dan belum ada perkiraan proporsi awal (gunakan p = 0,5). Tanpa efek desain dan dengan respons lengkap, berapa kebutuhan sampel minimum setelah koreksi populasi terbatas? Bulatkan ke atas.",
+      "answer": 197,
       "tolerance": 0,
-      "unit": "orang",
-      "hint": "n = N / (1 + N·e²) = 400 / (1 + 400 × 0,0025)",
-      "explain": "n = 400 / (1 + 400 × 0,05²) = 400 / 2 = 200 responden. Rumus Slovin mengecilkan sampel yang dibutuhkan saat populasi membesar."
+      "unit": "unit",
+      "hint": "n₀ = z²p(1−p)/d² = 1,96² × 0,5 × 0,5 / 0,05². Koreksi: n = n₀ / [1 + (n₀−1)/N].",
+      "explain": "n₀ ≈ 384,16. Setelah koreksi populasi terbatas: n ≈ 196,21 sehingga dibulatkan ke atas menjadi 197 respons lengkap. Asumsi ini khusus untuk estimasi satu proporsi dengan acak sederhana; nonrespons, efek desain, atau tujuan uji hipotesis mengubah perhitungan."
     },
     {
       "id": "fq-b2",

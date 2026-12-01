@@ -73,8 +73,8 @@ export const SIM_GUIDES: Record<string, SimGuide> = {
     ],
   },
   'sampling-clt': {
-    question: 'Mengapa kurva normal boleh dipakai walau datanya tidak normal?',
-    useInResearch: 'Menjadi alasan di balik selang kepercayaan dan uji rata-rata pada sampel yang cukup besar.',
+    question: 'Dalam kondisi apa distribusi rata-rata sampel mendekati normal walau data individu tidak normal?',
+    useInResearch: 'Membantu memahami distribusi sampling rata-rata; penerapan inferensi tetap memerlukan desain, independensi, dan asumsi yang sesuai.',
     howToRead: [
       'Grafik atas adalah data populasi; grafik bawah adalah kumpulan rata-rata sampel.',
       'Kedua grafik memakai rentang sumbu yang sama sehingga lebarnya dapat dibandingkan langsung.',
@@ -86,9 +86,9 @@ export const SIM_GUIDES: Record<string, SimGuide> = {
     ],
     experiments: [
       { label: 'n = 2', params: { n: 2 }, observe: 'Rata-rata sampel masih jelas miring ke kanan.' },
-      { label: 'n = 30', params: { n: 30 }, observe: 'Bentuknya sudah mendekati lonceng dan jauh lebih rapat.' },
+      { label: 'n = 30 (amati kondisi)', params: { n: 30 }, observe: 'Bandingkan kemencengan dan lebar distribusi. n = 30 bukan jaminan normalitas untuk semua populasi.' },
       { label: 'Dua puncak, n = 2', params: { shape: 'bimodal', n: 2 }, observe: 'Muncul tiga puncak, jelas belum normal.' },
-      { label: 'Dua puncak, n = 30', params: { shape: 'bimodal', n: 30 }, observe: 'Puncak-puncaknya melebur menjadi satu lonceng.' },
+      { label: 'Dua puncak, n = 30 (amati)', params: { shape: 'bimodal', n: 30 }, observe: 'Lihat apakah distribusi rata-rata lebih halus/mendekati normal; hasil bergantung pada bentuk populasi dan kondisi simulasi.' },
     ],
   },
   'ci-capture': {

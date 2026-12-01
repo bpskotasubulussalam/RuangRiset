@@ -201,9 +201,9 @@
       "options": [
         {
           "id": "a",
-          "text": "Menyesuaikan desain: meminta partisipan melaporkan IPK sendiri secara sukarela dan anonim, atau mengganti ukuran kinerja",
+          "text": "Menyesuaikan cara ukur: meminta partisipan melaporkan IPK secara sukarela dengan penjelasan penggunaan data dan perlindungan kerahasiaan, atau memilih ukuran kinerja lain yang dapat diakses",
           "correct": true,
-          "explain": "Utamakan kelayakan. Sesuaikan cara ukur dengan akses yang realistis, lalu sampaikan keterbatasannya secara jujur."
+          "explain": "Utamakan kelayakan dan etika. Data laporan diri memiliki keterbatasan pengukuran; jangan menjanjikan anonim bila formulir/platform merekam identitas atau metadata. Jelaskan prosedur kerahasiaan dan keterbatasannya."
         },
         {
           "id": "b",
@@ -216,7 +216,7 @@
           "explain": "Tidak perlu meninggalkan topik yang Anda pedulikan; sesuaikan cara ukurnya, bukan buang kegelisahan Anda."
         }
       ],
-      "explain": "Kelayakan adalah penyaring utama: topik yang baik dengan akses yang mustahil tetap harus disesuaikan."
+      "explain": "Sesuaikan pengukuran dengan akses yang sah dan transparan. Laporan diri dapat menjadi alternatif, tetapi perlu informed consent, perlindungan kerahasiaan, dan pengakuan atas potensi bias ingatan/pelaporan."
     },
     {
       "id": "m2q5",
@@ -271,13 +271,13 @@
       "skill": "topik",
       "type": "mcq",
       "difficulty": 2,
-      "prompt": "Seorang mahasiswa mengamati banyak pelaku UMKM di sekitar rumahnya tidak mencatat penjualan, tetapi rajin berpromosi di media sosial. Langkah pertama yang paling tepat untuk mengubah pengamatan itu menjadi topik penelitian adalah…",
+      "prompt": "Seorang mahasiswa mengamati banyak pelaku UMKM di sekitar rumahnya rajin berpromosi di media sosial, tetapi belum jelas apakah aktivitas itu berkaitan dengan penjualan. Rumusan topik awal yang paling dapat diteliti adalah…",
       "options": [
         {
           "id": "a",
-          "text": "Merumuskan pertanyaan yang spesifik: bagaimana hubungan promosi media sosial dengan volume penjualan pada UMKM yang tidak mencatat penjualan di kelurahan X",
+          "text": "Hubungan intensitas promosi media sosial dengan nilai omzet bulanan (rupiah) yang dilaporkan pelaku UMKM di kelurahan X selama periode tertentu",
           "correct": true,
-          "explain": "Pengamatan menjadi topik setelah dipertajam dengan formula Fenomena + Kelompok + Konteks sehingga dapat diteliti."
+          "explain": "Topik menyebut fenomena, kelompok, konteks, outcome yang spesifik, dan periode rujukan. Pada rancangan lanjut, tentukan apakah omzet diambil dari catatan usaha atau laporan diri serta akui keterbatasan pengukurannya."
         },
         {
           "id": "b",
@@ -290,7 +290,7 @@
           "explain": "Topik yang membumi justru layak diteliti. Kesederhanaan objek bukan alasan untuk meninggalkan kegelisahan Anda."
         }
       ],
-      "explain": "Penelitian dimulai dari pengamatan yang dipertajam menjadi pertanyaan spesifik, bukan dari alat ukur yang dipilih lebih dulu."
+      "explain": "Topik perlu menyebut fenomena, kelompok, konteks, dan outcome yang dapat diukur. Tentukan sumber data serta periode rujukan agar penjualan tidak menjadi konsep yang kabur."
     },
     {
       "id": "fq-a2",

@@ -10,7 +10,6 @@ import { XP, clampLessonPos } from '@/lib/engine';
 import { ARTIFACT_META, upsertBlock } from '@/lib/artifacts';
 import type { Block, BlockType } from '@/lib/types';
 import { Button, Card, Chip, ProgressBar } from '@/components/ui';
-import { JourneyNavigator } from '@/components/JourneyNavigator';
 import { WritingAssist } from '@/components/WritingAssist';
 import { Markdown } from '@/components/Markdown';
 import { celebrate } from '@/lib/celebrate';
@@ -97,18 +96,19 @@ function LessonPlayer() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <Link to={`/tahap/${mod.stageId}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-ink"><ArrowLeft size={15} /> {stage.short}</Link>
-        <button onClick={() => setNotesOpen(!notesOpen)} className={clsx('chip transition-colors', notesOpen ? 'bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300' : 'bg-surface2 text-muted hover:text-ink')} aria-expanded={notesOpen}>
-          <NotebookPen size={13} /> Catatan
+    <div className="learning-lesson-page mx-auto">
+      <div className="learning-lesson-top">
+        <Link to={`/tahap/${mod.stageId}`} className="learning-back-link"><ArrowLeft size={15} /> Tahap {stage.order} · {stage.short}</Link>
+        <button onClick={() => setNotesOpen(!notesOpen)} className={clsx('learning-notes-toggle', notesOpen && 'is-open')} aria-expanded={notesOpen}>
+          <NotebookPen size={14} /> {notesOpen ? 'Tutup catatan' : 'Catatan pribadi'}
         </button>
       </div>
-
-      <JourneyNavigator activeStageId={mod.stageId} compact />
-      <div className="mb-1 text-xs font-semibold text-muted">Tahap {stage.order} · {stage.short}</div>
-      <h1 className="mb-2 font-display text-lg font-extrabold leading-snug">{mod.title}</h1>
-      <ProgressBar value={(idx + 1) / deck.length} className="mb-5" />
+      <header className="learning-lesson-heading">
+        <span className="learning-eyebrow">MATERI PEMBELAJARAN</span>
+        <h1>{mod.title}</h1>
+        <div className="learning-lesson-progress-meta"><span>Bagian {idx + 1} dari {deck.length}</span><strong>{Math.round(((idx + 1) / deck.length) * 100)}%</strong></div>
+        <ProgressBar value={(idx + 1) / deck.length} />
+      </header>
 
       {resumeBannerOpen && resumedFrom > 0 && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-brand-50 px-4 py-2.5 text-sm dark:bg-brand-900/30">
@@ -184,16 +184,12 @@ function LessonPlayer() {
         </motion.div>
       </AnimatePresence>
 
-      <div className="mt-5 flex items-center justify-between">
+      <div className="learning-lesson-footer">
         <Button variant="ghost" disabled={idx === 0} onClick={() => setIdx(idx - 1)}><ArrowLeft size={16} /> Sebelumnya</Button>
-        <div className="flex gap-1.5" aria-hidden>
-          {deck.map((_, i) => (
-            <button key={i} disabled={i > idx + 1} onClick={() => setIdx(i)} className={clsx('h-2 rounded-full transition-all disabled:cursor-not-allowed disabled:opacity-40', i === idx ? 'w-6 bg-brand-500' : i < idx ? 'w-2 bg-brand-300' : 'w-2 bg-line')} aria-label={`Kartu ${i + 1}`} aria-current={i === idx ? 'step' : undefined} />
-          ))}
-        </div>
+        <span>{idx + 1} <i>/ {deck.length}</i></span>
         {card.kind !== 'finish' ? (
-          <Button variant="secondary" onClick={() => setIdx(Math.min(idx + 1, deck.length - 1))}>Berikutnya <ArrowRight size={16} /></Button>
-        ) : <span className="w-24" />}
+          <Button onClick={() => setIdx(Math.min(idx + 1, deck.length - 1))}>Berikutnya <ArrowRight size={16} /></Button>
+        ) : <span className="learning-lesson-footer__spacer" />}
       </div>
     </div>
   );

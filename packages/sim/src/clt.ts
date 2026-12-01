@@ -80,9 +80,9 @@ export const cltSim: SimModule<CltParams, CltState> = {
         { value: 'exponential', label: 'Miring kanan (exponential)' },
         { value: 'bimodal', label: 'Dua puncak (bimodal)' },
       ],
-      explain: 'Teorema Limit Pusat berlaku untuk seluruh bentuk sebaran ini, sepanjang sampel diambil secara acak dan n memadai.',
+      explain: 'Simulasi mengambil observasi secara independen dengan pengembalian dari populasi buatan yang sama dan bervarians hingga. Kedekatan ke normal bergantung pada bentuk populasi serta n; tidak ada batas n universal.',
     },
-    { key: 'n', label: 'Ukuran sampel (n)', type: 'range', min: 2, max: 60, step: 1, default: 5, explain: 'Banyak nilai per sampel. Semakin besar n, distribusi rata-rata sampel semakin mendekati normal dan semakin rapat.' },
+    { key: 'n', label: 'Ukuran sampel (n)', type: 'range', min: 2, max: 60, step: 1, default: 5, explain: 'Banyak nilai dalam setiap sampel. Ketika n bertambah, galat baku rata-rata mengecil; pendekatan normal bergantung pada bentuk populasi dan asumsi CLT.' },
     { key: 'draws', label: 'Jumlah sampel diambil', type: 'range', min: 10, max: 2000, step: 10, default: 500, explain: 'Banyaknya pengulangan pengambilan sampel. Semakin banyak, histogram semakin halus.' },
   ],
   defaults: { shape: 'exponential', n: 5, draws: 500 },
@@ -146,7 +146,7 @@ export const cltSim: SimModule<CltParams, CltState> = {
   ],
   misconceptions: [
     { trigger: 'populasi-normal', text: 'Teorema Limit Pusat tidak mensyaratkan populasi berdistribusi normal. Syarat pokoknya: pengamatan acak dan saling bebas, serta ragam populasi berhingga.' },
-    { trigger: 'n-30', text: 'Ambang n ≥ 30 merupakan pedoman umum. Populasi yang sangat miring memerlukan n lebih besar, sedangkan yang simetris dapat lebih kecil.' },
+    { trigger: 'n-30', text: 'Tidak ada batas n ≥ 30 yang berlaku untuk semua populasi. Kedekatan distribusi rata-rata sampel ke normal bergantung pada bentuk/ekor populasi, ukuran sampel, independensi, dan varians.' },
     { trigger: 'data-jadi-normal', text: 'Yang mendekati normal adalah distribusi RATA-RATA sampel, bukan data mentahnya. Memperbesar n tidak mengubah bentuk populasi.' },
   ],
 };

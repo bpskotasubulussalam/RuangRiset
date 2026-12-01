@@ -1102,7 +1102,9 @@ type InstrumentOutcome =
 
 export function InstrumentPanel({ rows, numericCols }: { rows: Rows; numericCols: string[] }) {
   const [itemCols, setItemCols] = useState<string[]>([]);
-  const selectedItemCols = useMemo(() => itemCols.filter((column) => numericCols.includes(column)), [itemCols, numericCols]);
+  // ID numerik bukan butir pengukuran; sembunyikan yang dapat dikenali dari namanya.
+  const instrumentCandidates = useMemo(() => numericCols.filter((column) => !isLikelyIdentifierColumn(column)), [numericCols]);
+  const selectedItemCols = useMemo(() => itemCols.filter((column) => instrumentCandidates.includes(column)), [itemCols, instrumentCandidates]);
 
   const analysis = useMemo<InstrumentOutcome | null>(() => {
     if (selectedItemCols.length < 2) return null;
@@ -1110,7 +1112,7 @@ export function InstrumentPanel({ rows, numericCols }: { rows: Rows; numericCols
     // per kolom lalu menggeser posisi responden karena itu merusak pasangan antar-item.
     const prepared = prepareAnalysisData(rows, selectedItemCols, selectedItemCols);
     const n = prepared.rows.length;
-    if (n < 5) return { kind: 'error', error: `Hanya ${n} responden yang memiliki jawaban lengkap pada seluruh butir. Minimal 5 untuk perhitungan teknis; kecukupan sampel harus dinilai tersendiri.` };
+    if (n < 3) return { kind: 'error', error: `Hanya ${n} responden yang memiliki jawaban lengkap pada seluruh butir. Panel ini juga menghitung korelasi butir-total yang memerlukan minimal 3 pasangan; alpha dengan sampel sekecil ini tetap tidak layak ditafsirkan sebagai bukti reliabilitas.` };
     try {
       const alignedItems = selectedItemCols.map((column) => prepared.rows.map((row) => parseNumericCell(row[column]) as number));
       const ca = cronbachAlpha(alignedItems);
@@ -1124,10 +1126,10 @@ export function InstrumentPanel({ rows, numericCols }: { rows: Rows; numericCols
 
   return (
     <Card>
-      <h3 className="font-display text-base font-bold">Reliabilitas &amp; validitas instrumen</h3>
-      <p className="mt-1 text-xs text-muted">Pilih butir dalam satu konstruk yang sama (mis. p1–p5). StatLab memakai hanya responden yang memiliki jawaban valid pada seluruh butir terpilih agar pasangan antar-jawaban tidak bergeser.</p>
+      <h3 className="font-display text-base font-bold">Konsistensi internal &amp; pemeriksaan butir</h3>
+      <p className="mt-1 text-xs text-muted">Pilih butir dari satu konstruk/subskala yang secara teori mengukur dimensi yang sama (mis. p1–p5). Kolom ID yang dikenali dari namanya disembunyikan otomatis. Kode kategori angka (mis. 1 = Ya, 2 = Tidak), nomor urut, atau variabel numerik lain tetap harus dikeluarkan secara manual karena bukan otomatis skor instrumen. Pastikan butir negatif sudah di-reverse-code dan struktur dimensi diperiksa terlebih dahulu. StatLab memakai responden dengan jawaban lengkap pada seluruh butir terpilih.</p>
       <div className="mt-3 flex flex-wrap gap-1.5">
-        {numericCols.map((c) => {
+        {instrumentCandidates.map((c) => {
           const on = selectedItemCols.includes(c);
           return (
             <button key={c} onClick={() => setItemCols((previous) => (on ? previous.filter((x) => x !== c) : [...selectedItemCols, c]))} className={`chip ${on ? 'bg-brand-500 text-white' : 'bg-surface2 text-muted'}`}>
@@ -1143,20 +1145,19 @@ export function InstrumentPanel({ rows, numericCols }: { rows: Rows; numericCols
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <Chip className="bg-brand-50 font-mono text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">α = {fmt(analysis.ca.alpha, 3)}</Chip>
             <Chip className="bg-surface2 font-mono text-muted">n = {analysis.n} · k = {analysis.ca.k} butir</Chip>
-            <Chip className="bg-surface2 font-mono text-muted">r kritis ≈ {fmt(analysis.rc, 3)}</Chip>
-            <span className={analysis.ca.alpha >= 0.7 ? 'font-semibold text-ok' : 'font-semibold text-warn'}>
-              {analysis.ca.alpha >= 0.8 ? 'Di atas acuan praktis 0,80' : analysis.ca.alpha >= 0.7 ? 'Di atas acuan praktis 0,70' : 'Di bawah acuan praktis 0,70'}
-            </span>
+            <Chip className="bg-surface2 font-mono text-muted">r kritis (α = 0,05) ≈ {fmt(analysis.rc, 3)}</Chip>
+            <span className="text-xs text-muted">Interpretasikan α sesuai tujuan, konstruk, dan konteks; tidak ada ambang lulus universal.</span>
           </div>
           <p className="text-xs text-muted">Audit responden: {analysis.n} dari {analysis.totalRows} baris dianalisis; {analysis.excluded} baris dikeluarkan karena ada jawaban kosong atau tidak numerik pada butir terpilih.</p>
-          <p className="rounded-lg bg-surface2 px-3 py-2 text-xs text-muted">Korelasi butir–total memakai <strong>corrected item-total correlation</strong> (skor total pembanding tidak memasukkan butir yang sedang diuji). Korelasi negatif ditandai tidak lolos; periksa apakah pernyataan negatif perlu di-reverse-code sebelum menghitung ulang. Hasil ini tidak menggantikan uji struktur faktor atau validitas konstruk. Analisis setiap konstruk secara terpisah dan jangan menilai instrumen hanya dari ambang alpha.</p>
+          <p className="rounded-lg bg-surface2 px-3 py-2 text-xs text-muted">Korelasi butir–total memakai <strong>corrected item-total correlation</strong> (skor total pembanding tidak memasukkan butir yang sedang diuji). Korelasi negatif merupakan tanda untuk meninjau arah penskoran dan kesesuaian butir; periksa apakah pernyataan negatif perlu di-reverse-code sebelum menghitung ulang. Ini hanya pemeriksaan korelasi butir-total, bukan bukti tunggal validitas konstruk. Periksa struktur faktor/unidimensionalitas, cakupan isi, proses respons, dan konteks penggunaan. StatLab menghitung alpha konvensional berbasis varians skor numerik (raw-score alpha), bukan ordinal alpha berbasis korelasi polikorik; untuk butir ordinal dengan sedikit kategori, interpretasikan hati-hati dan pertimbangkan koefisien ordinal yang sesuai di perangkat lain. Kecukupan sampel harus dinilai sesuai tujuan dan model, bukan dari ambang n tunggal. Alpha tidak memiliki ambang lulus universal; jangan menghapus butir hanya untuk menaikkan alpha.</p>
           <div className="overflow-x-auto rounded-xl border border-line">
             <table className="w-full text-left text-sm">
               <thead className="bg-surface2 text-xs uppercase tracking-wide text-muted">
                 <tr>
                   <th className="px-3 py-2">Butir</th>
                   <th className="px-3 py-2">r item-total terkoreksi</th>
-                  <th className="px-3 py-2">Lolos r/p?</th>
+                  <th className="px-3 py-2">p-value</th>
+                  <th className="px-3 py-2">Screening r/p (α = 0,05)</th>
                   <th className="px-3 py-2">α jika dibuang</th>
                 </tr>
               </thead>
@@ -1168,8 +1169,9 @@ export function InstrumentPanel({ rows, numericCols }: { rows: Rows; numericCols
                     <tr key={c} className="border-t border-line">
                       <td className="px-3 py-1.5 font-mono font-semibold">{c}</td>
                       <td className="px-3 py-1.5 font-mono">{fmt(v.r)}</td>
+                      <td className="px-3 py-1.5 font-mono">{fmtP(v.p)}</td>
                       <td className="px-3 py-1.5">
-                        {v.valid ? <span className="font-semibold text-ok">Lolos</span> : <span className="font-semibold text-warn">Belum lolos</span>}
+                        {v.valid ? <span className="font-semibold text-ok">Korelasi positif signifikan</span> : <span className="font-semibold text-warn">Belum terdukung / perlu ditinjau</span>}
                       </td>
                       <td className="px-3 py-1.5 font-mono text-muted">{fmt(a.alphaIfDeleted)}</td>
                     </tr>
@@ -1211,16 +1213,16 @@ export function SampleSizePanel() {
       <p className="mt-1 text-xs text-muted">Gunakan kalkulator ini sebagai estimasi awal untuk survei proporsi, bukan sebagai pengganti perhitungan power berdasarkan hipotesis, besar efek, dan model analisis. Sesuaikan pula dengan desain sampel, design effect, dan nonrespons.</p>
       <div className="mt-4 grid gap-5 sm:grid-cols-2">
         <div className="rounded-xl border border-line p-3">
-          <h4 className="text-sm font-bold">Taro Yamane / pendekatan Slovin</h4>
-          <p className="mt-1 text-xs text-muted">n = N / (1 + N·e²), dengan populasi terbatas dan toleransi galat e.</p>
+          <h4 className="text-sm font-bold">Pendekatan sederhana (sering disebut Slovin/Yamane)</h4>
+          <p className="mt-1 text-xs text-muted">n = N / (1 + N·e²). Gunakan hanya sebagai pendekatan awal ketika asumsi dan sumber rumus dapat dipertanggungjawabkan; bukan dasar tunggal ukuran sampel.</p>
           <div className="mt-3 flex flex-wrap items-end gap-3">
             <label className="w-28"><span className="text-sm font-medium">Populasi (N)</span><input type="number" min="1" step="1" inputMode="numeric" value={pop} onChange={(event) => setPop(event.target.value)} className="min-h-11 w-full rounded-xl border border-line bg-surface px-3 font-mono" /></label>
             <label className="w-24"><span className="text-sm font-medium">Galat e (%)</span><input type="number" min="0.01" max="99.99" step="0.1" inputMode="decimal" value={slovinErr} onChange={(event) => setSlovinErr(event.target.value)} className="min-h-11 w-full rounded-xl border border-line bg-surface px-3 font-mono" /></label>
           </div>
           <p className="mt-3 text-sm">
-            {n1 !== null ? <>Perkiraan minimum: <strong className="font-mono text-brand-700 dark:text-brand-300">{n1} unit</strong> (dibulatkan ke atas).</> : <span className="text-warn">N harus bilangan bulat positif dan galat harus lebih dari 0% serta kurang dari 100%.</span>}
+            {n1 !== null ? <>Perkiraan awal: <strong className="font-mono text-brand-700 dark:text-brand-300">{n1} unit</strong> (dibulatkan ke atas).</> : <span className="text-warn">N harus bilangan bulat positif dan galat harus lebih dari 0% serta kurang dari 100%.</span>}
           </p>
-          <p className="mt-2 text-[11px] text-muted">Rumus ini tidak memasukkan besar efek untuk uji beda/korelasi, power statistik, struktur klaster, atau tingkat nonrespons.</p>
+          <p className="mt-2 text-[11px] text-muted">Rumus ini tidak secara eksplisit memasukkan tingkat kepercayaan, variasi/proporsi, besar efek, power statistik, struktur klaster, atau nonrespons. Hasilnya dapat berbeda dari Cochran karena asumsi dan masukan rumusnya berbeda; jangan memilih angka yang lebih kecil hanya karena praktis. Jangan gunakan sebagai dasar tunggal proposal atau publikasi. Untuk estimasi proporsi, pertimbangkan Cochran; untuk uji beda, korelasi, atau regresi, rencanakan ukuran sampel berbasis power dan efek minimum yang relevan.</p>
         </div>
         <div className="rounded-xl border border-line p-3">
           <h4 className="text-sm font-bold">Cochran — estimasi proporsi</h4>
@@ -1243,7 +1245,7 @@ export function SampleSizePanel() {
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <Button size="sm" variant="ghost" onClick={() => { setPop('400'); setSlovinErr('5'); setCochranErr('5'); setConf('95'); setProp('50'); setCochranPopulation(''); }}>
-          <Calculator size={13} /> Setel ulang asumsi umum (N 400 · 95% · galat 5% · p 50%)
+          <Calculator size={13} /> Pulihkan nilai awal (Slovin N=400; Cochran 95%, p=50%, d=5%; N Cochran kosong)
         </Button>
       </div>
     </Card>
